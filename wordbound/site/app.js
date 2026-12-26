@@ -288,7 +288,7 @@ function routeMap(){
  if(special)return tripMap()
  let s=total(game),r=R()
  show('map',head('map',r.title,'Route map · '+r.en)+
- `<div class="ribbon"><strong>Lv. ${s.level}　${r.job}</strong><span>${s.xp} XP</span><span>${s.earned} / ${special?8:r.chapters.length*4} 词</span><span>${r.emblem} ${s.secret} / ${r.chapters.length}</span><span>${pal().name} · ${s.bonds} / 6</span></div>
+ `<div class="ribbon"><strong>Lv. ${s.level}　${r.job}</strong><span>${s.xp} XP</span><span>${s.earned} / ${r.chapters.length*4} 词</span><span>${r.emblem} ${s.secret} / ${r.chapters.length}</span><span>${pal().name} · ${s.bonds} / 6</span></div>
  <div class="route-map">${r.chapters.map((c,j)=>{
  const p=ref().levels[c.id],ok=unlocked(game,game.route,j)
  return `<button type="button" data-act="chapter" data-j="${j}" class="chapter ${J()===j?'active':''}" ${ok?'':'disabled'}><b>${num(j+1)}</b>
@@ -585,7 +585,7 @@ function wordbook(){
  const r=special?V():R(),s=special?{learned:tripLearned()}:total(game)
  if(special)Object.assign(s,{earned:s.learned.length,clean:s.learned.filter(x=>!x.weak).length,revised:s.learned.filter(x=>x.done).length})
  const weak=s.learned.filter(v=>v.weak&&!v.done)
- let report=`<div class="ribbon"><strong>${s.earned} / ${r.chapters.length*4} 词</strong><span>${s.clean} 词独立拼对</span><span>${weak.length} 词待巩固</span><span>${s.revised} 词已复习</span></div>`
+ let report=`<div class="ribbon"><strong>${s.earned} / ${special?r.places.reduce((n,p)=>n+p.items.length,0):r.chapters.length*4} 词</strong><span>${s.clean} 词独立拼对</span><span>${weak.length} 词待巩固</span><span>${s.revised} 词已复习</span></div>`
  let cards=s.learned.map((v,k)=>`<button class="plain" data-act="entry" data-i="${k}">${ic(v.done?'check':v.weak?'lamp':'book')}<span><b>${v.word}</b><small>${v.gloss} · ${v.done?'已复习':v.weak?'待巩固':'已收录'}</small></span></button>`).join('')
  const cmds=s.learned.length?`<div class="inline" style="margin-bottom:16px">${weak.length?button('weak','复习易错词','lamp'):''}${button('recall','全部重拼','pen')+button('dictate','听写练习','sound','primary')}</div>`:''
  show('wordbook',head('book',r.title+' · 词册','My wordbook')+report+cmds+

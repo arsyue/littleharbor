@@ -30,7 +30,7 @@ const load=async(w,h,phone=true,q='')=>{
  mobile=phone
  ctx=await browser.newContext({viewport:{width:w,height:h},deviceScaleFactor:1,hasTouch:mobile,isMobile:mobile,locale:'zh-CN',reducedMotion:phone?'reduce':'no-preference'})
  p=await ctx.newPage()
- p.on('pageerror',e=>{report.errors.push(e.message);console.error('PAGE_ERROR',e.message)})
+ p.on('pageerror',e=>{report.errors.push(e.message);console.error('PAGE_ERROR',e.stack||e.message)})
  p.on('console',msg=>{if(msg.type()==='error'){report.errors.push(msg.text().slice(0,200));console.log('ERR',msg.text().slice(0,200))}})
  p.on('response',r=>{if(r.status()>399)report.errors.push(r.status()+' '+r.url())})
  p.setDefaultTimeout(17500)
@@ -178,6 +178,7 @@ async function expedition(ri){
  assert(save.trips[ri].cleared)
  assert.deepEqual(restore(JSON.stringify(save)).paths,origin)
  await press('wordbook');await btn('weak').waitFor()
+ await panel('8 / 8 词');await snap('vocabulary-'+ri);await press('entry',1);await panel(v.places[0].items[1].word);await press('close');await btn('weak').waitFor()
  await press('weak');await answer(v.places[0].items[0].word,true);await press('next-review');await panel('复习完成')
  await press('close');await press('home');await press('profiles');await press('select-profile',1)
  await press('route',ri);await press('voyage');await panel(v.opening);await press('close');await press('home')
