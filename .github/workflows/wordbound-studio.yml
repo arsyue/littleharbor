@@ -1,0 +1,105 @@
+name: Wordbound studio
+on:
+  push:
+    branches: [wordbound-studio]
+    paths:
+      - '.github/workflows/wordbound-studio.yml'
+      - 'wordbound/tools/export.mjs'
+      - 'wordbound/tools/blender.py'
+      - 'wordbound/tools/voices.py'
+      - 'wordbound/site/world.js'
+      - 'wordbound/site/quests.js'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: wordbound-art
+  cancel-in-progress: false
+jobs:
+  studio:
+    strategy:
+      fail-fast: false
+      matrix:
+        task: [cycles, english]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: wordbound
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Prepare the model and narrative
+        run: |
+          npm install --no-save --no-audit --no-fund three@0.180.0
+          mkdir -p wordbound/site/vendor
+          cp node_modules/three/build/three.{core,module}.js wordbound/site/vendor/
+          node wordbound/tools/export.mjs wordbound/build/geometry
+      - name: Render all islands and chapter scenes in Blender Cycles
+        if: matrix.task == 'cycles'
+        run: |
+          python -m pip install --disable-pip-version-check 'numpy<2' bpy==4.3.0
+          python -u wordbound/tools/blender.py
+          mkdir -p wordbound/studio
+          cd wordbound/build/blend
+          zip -q -0 ../../studio/Wordbound-Blender.zip *.blend
+      - name: Voice the field radio and all reading and spelling prompts
+        if: matrix.task == 'english'
+        env:
+          HF_HUB_DISABLE_TELEMETRY: '1'
+          TOKENIZERS_PARALLELISM: 'false'
+          HF_HUB_DISABLE_XET: '1'
+        run: |
+          python -m pip install --disable-pip-version-check torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install --disable-pip-version-check kokoro==0.9.4 'misaki[en]==0.9.4' soundfile imageio-ffmpeg 'transformers<5'
+          python -u wordbound/tools/voices.py
+      - name: Stage the processed assets
+        run: |
+          mkdir -p transfer/site
+          if [ "${{ matrix.task }}" = cycles ]; then
+            cp -r wordbound/site/art transfer/site/
+            cp -r wordbound/studio transfer/
+          else
+            cp -r wordbound/site/audio transfer/site/
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wordbound-${{ matrix.task }}
+          path: transfer/
+          if-no-files-found: error
+          retention-days: 5
+  collect:
+    if: always() && !cancelled()
+    needs: studio
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: wordbound
+          ref: wordbound-studio
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: wordbound-*
+          merge-multiple: true
+          path: wordbound
+      - name: Keep the studio files on the isolated branch
+        run: |
+          set -eu
+          test -e wordbound/site/art/manifest.json || test -e wordbound/site/audio/manifest.json
+          git config user.name 'Wordbound Studio'
+          git config user.email 'wordbound@users.noreply.github.com'
+          for path in wordbound/site/art wordbound/site/audio wordbound/studio; do
+            if [ -d "$path" ]; then git add -f -- "$path"; fi
+          done
+          if ! git diff --cached --quiet; then
+            git commit -m 'Store Wordbound renders, Blender projects and narration [skip ci]'
+            git push origin HEAD:wordbound-studio
+          fi
