@@ -1,0 +1,39 @@
+name: Wordbound classroom check
+on:
+  push:
+    branches: [wordbound-studio]
+    paths: ['wordbound/qa/classroom.mjs','.github/workflows/wordbound-classroom.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: wordbound-classroom-check
+  cancel-in-progress: true
+jobs:
+  journey:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: wordbound
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Prepare WebKit and Chromium
+        run: |
+          npm install --no-save --no-audit --no-fund playwright@1.55.0
+          npx playwright install --with-deps webkit chromium
+          if ! fc-list :lang=zh | grep -q .; then
+            sudo apt-get install --no-install-recommends -y fonts-noto-cjk
+          fi
+      - name: Test the published game from a fresh browser
+        run: node wordbound/qa/classroom.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: classroom-check
+          path: classroom/
+          if-no-files-found: ignore
+          retention-days: 5
