@@ -1,5 +1,6 @@
 import fs from 'node:fs'
 import assert from 'node:assert/strict'
+import {voyages,allItems,linesFor} from '../site/voyages.js'
 import {routes} from '../site/quests.js'
 import {trails} from '../site/trail.js'
 import path from 'node:path'
@@ -31,9 +32,17 @@ for(const r of routes){
  }
  expected.push(r.chapters.at(-1).id+'-ending')
 }
+const districts=voyages.flatMap(v=>v.places)
+for(const v of voyages){
+ for(const p of v.places)assert(slugs.includes(p.id),'Missing render '+p.id)
+ expected.push(...Object.keys(linesFor(v)))
+ words.push(...allItems(v).map(x=>x.word))
+}
+assert.equal(slugs.length,chapters.length+routes.length+districts.length)
+assert.equal(Object.keys(voice.clips).length,expected.length)
 for(let k of expected)assert(voice.clips[k]?.duration>.3,'Missing recording '+k)
 assert.equal(new Set(words).size,words.length,'Check for duplicate target words')
-for(let item of ['index.html','style.css','app.js','world.js','engine.js','buddy.js','trail.js','distance.js','devices.js','phone.svg',...routes.map(r=>r.id+'.svg')])assert(fs.statSync(path.join(dest,item)).size>0)
+for(let item of ['index.html','style.css','app.js','world.js','engine.js','places.js','voyages.js','travel.js','buddy.js','trail.js','distance.js','devices.js','phone.svg',...routes.map(r=>r.id+'.svg')])assert(fs.statSync(path.join(dest,item)).size>0)
 const playtime=Math.round(Object.values(voice.clips).reduce((s,v)=>s+v.duration,0))
-fs.writeFileSync(path.join(dest,'release.json'),JSON.stringify({game:'Wordbound',routes:routes.map(r=>r.id),chapters:chapters.length,words:words.length,voiceSeconds:playtime,source:process.env.GITHUB_SHA||'development',frames:frames.scenes.length,voices:Object.keys(voice.clips).length,renderer:frames.engine,version:frames.version}))
+fs.writeFileSync(path.join(dest,'release.json'),JSON.stringify({game:'Wordbound',routes:routes.map(r=>r.id),chapters:chapters.length,voyages:voyages.length,places:districts.length,words:words.length,voiceSeconds:playtime,source:process.env.GITHUB_SHA||'development',frames:frames.scenes.length,voices:Object.keys(voice.clips).length,renderer:frames.engine,version:frames.version}))
 console.log('Wordbound',frames.engine,frames.version,frames.scenes.length,'renders,',Object.keys(voice.clips).length,'recordings')

@@ -1,5 +1,6 @@
 import * as T from './vendor/three.module.js'
 import {makeHero,makePlayer,makeRoom} from './world.js'
+import {makeDistrict} from './places.js'
 import {gridFor} from './path.js'
 import {paintWorld} from './soft.js'
 
@@ -69,11 +70,22 @@ function emitLight(o){
  }
 }
 function advanceMoves(moves,t){
+ const a=clamp((t-.12)/2.95,0,1),travel=a*a*(3-2*a)
  for(const {o,p,r,kind,speed,range,phase} of moves){
  const k=t*speed+phase
  switch(kind){
  case 'bob':o.position.y=p.y+sin(k)*range;break
  case 'float':o.position.y=p.y+sin(k)*range;o.rotation.z=r.z+cos(k)*.039;break
+ case 'flap':o.rotation.z=r.z+Math.sign(p.x)*sin(t*speed)*range;break
+ case 'sail':
+   o.position.x=p.x+5.6*travel;o.position.z=p.z-.33*sin(PI*travel)
+   o.position.y=p.y+sin(k*3.1)*range;o.rotation.z=r.z+.042*sin(k*3.1);break
+ case 'rise':
+   o.position.x=p.x+1.36*travel;o.position.y=p.y+5.66*travel
+   o.rotation.z=r.z+sin(t*2.2)*range*.49;break
+ case 'swim':
+   o.position.z=p.z+3.24*travel;o.position.x=p.x-.26*travel
+   o.position.y=p.y+sin(k)*range;o.rotation.y=r.y+.129*sin(k*1.5);break
  case 'prop':o.rotation.x=r.x+t*speed;break
  case 'orbit':o.rotation.y=r.y+t*speed+phase;break
  case 'pendulum':o.rotation.z=r.z+sin(k)*range;break
@@ -156,7 +168,7 @@ export class AdventureStage{
  if(!keep){this.yaw=this.hero?.505:.314;this.el=this.hero?.384:.567;this.scale=1}
  if(this.hero)this.world=makeHero(route)
  else{
- const {root,spots,spawn}=makeRoom(chapter,route,progress);this.world=root;this.spots=spots
+ const {root,spots,spawn}=(chapter.journey?makeDistrict:makeRoom)(chapter,route,progress);this.world=root;this.spots=spots
  this.grid=gridFor(chapter.id,spots,progress)
  this.actor=makePlayer(route)
  const rank=this.cb.rank?.()||0
@@ -217,7 +229,7 @@ export class AdventureStage{
  frameCamera(time){
  const {cam,w,h,hero}=this;if(!w||!h)return
  const shape=w/h
- let H=hero?Math.max(this.route===2?9.33:10.12,10.77/shape):Math.max(11.64,13.964/shape)
+ let H=hero?Math.max(this.route===2?9.33:10.12,10.77/shape):this.chapter?.journey?Math.max(10.24,14.1/shape):Math.max(11.64,13.964/shape)
  H/=this.scale
  Object.assign(cam,{left:-H*shape/2,right:H*shape/2,top:H/2,bottom:-H/2})
  let turn=this.yaw+(hero&&!this.reduced&&!this.low&&!this.down.size?.099*sin(time*.26):0)
@@ -263,7 +275,7 @@ export class AdventureStage{
  const id=this.chapter.id
  if(id==='creek'&&(index===4||index===3)&&!this.grid.allowed(0,0)){this.cb.info('木桥还没修好，先调查这侧的木板和工具箱。');return}
  let target=[s.x,s.z+.935]
- if(index===4)target=[s.x,s.z]
+ if(index===4&&!this.chapter.journey)target=[s.x,s.z]
  if(id==='creek'&&index===2)target=[0,2.15]
  if(id==='dock'&&index===2)target=[-.084,1.38]
  if(id==='creek'&&index===3)target=[1.623,-2.576]

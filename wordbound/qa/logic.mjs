@@ -76,3 +76,83 @@ for(const [key,wrong] of [['temperature','heat'],['moisture','humidity'],['accur
  assert(!test.ok&&test.msg.includes(wrong))
 }
 console.log('PASS',counts)
+
+import {voyages,allItems,linesFor} from '../site/voyages.js'
+import {makeDistrict} from '../site/places.js'
+import {emptyTrip,recoverTrip,tripView,replyTo,found,recordReply,canLearn,handOver,decide} from '../site/travel.js'
+const baseGame=state.newGame()
+delete baseGame.trips
+baseGame.paths[0].levels.post.visits=3
+baseGame.paths[0].levels.post.mask=1
+const upgraded=state.restore(JSON.stringify(baseGame))
+assert.equal(upgraded.paths[0].levels.post.visits,3)
+assert.equal(upgraded.paths[0].levels.post.mask,1)
+assert.deepEqual(upgraded.trips,voyages.map(emptyTrip))
+let paths=0,checks=0,gates=0
+for(const [ri,v] of voyages.entries()){
+ assert.equal(allItems(v).length,8)
+ assert.equal(Object.keys(linesFor(v)).length,32)
+ for(const [index,p] of v.places.entries()){
+   for(const complete of [false,true]){
+     const phase={index,complete,tasks:p.items.map(()=>complete),met:complete,read:complete}
+     const {root,spots,spawn}=makeDistrict(p,ri,phase)
+     root.updateMatrixWorld(true)
+     root.traverse(n=>{if(n.isMesh)assert(n.matrixWorld.elements.every(Number.isFinite),p.id+' invalid transform')})
+     const grid=gridFor(p.id,spots,phase)
+     assert(grid.allowed(...spawn))
+     for(const s of spots){
+       let steps=grid.path(spawn,[s.x,s.z+.935])
+       let pos=steps.at(-1)||spawn
+       assert(steps.every(q=>grid.allowed(...q)))
+       assert(Math.hypot(s.x-pos[0],s.z-pos[1])<1.78,p.id+' unreachable '+s.i)
+       paths++
+     }
+   }
+ }
+ for(const first of [1,2])for(const hubFirst of [true,false]){
+   let q=emptyTrip();q.started=true
+   const persist=()=>{
+     const restored=recoverTrip(JSON.parse(JSON.stringify(q)),v)
+     for(const k of ['at','uses','met','read','given','cleared','wrongTurns'])assert.deepEqual(restored[k],q[k])
+     q=restored;checks++
+   }
+   const meet=at=>{
+     q.at=at
+     assert(!canLearn(q,v,at,0))
+     assert(!recordReply(q,ri,(replyTo(ri,at)+1)%3))
+     assert(recordReply(q,ri,replyTo(ri,at)))
+     q.read[at]=true
+     persist()
+   }
+   const puzzle=j=>{
+     const p=v.places[q.at],w=p.items[j]
+     assert(canLearn(q,v,q.at,j))
+     const solved=state.solve({uses:q.uses,hints:q.hints,errors:q.errors,applied:3,mask:0},{steps:p.items},j,w.word)
+     assert(solved.ok);persist()
+     assert(found(q,v,q.at,j))
+   }
+   const hub=()=>{meet(0);puzzle(0)}
+   if(hubFirst){hub();assert(!canLearn(q,v,0,1))}
+   for(const i of [first,3-first]){meet(i);puzzle(1);puzzle(0);assert(!canLearn(q,v,i,2))}
+   for(const i of [3-first,first]){
+     q.at=i
+     assert(!handOver(q,v,v.places[i].items[0].word))
+     assert(handOver(q,v,v.places[3-i].items[0].word))
+     persist()
+     assert(!handOver(q,v,v.places[3-i].items[0].word))
+     puzzle(2)
+   }
+   if(!hubFirst)hub()
+   q.at=0;puzzle(1)
+   let accepted=0
+   for(const i of v.finale.options.keys())for(const j of v.finale.options.keys()){
+     if(decide({...q},v,[i,j]))accepted++
+     gates++
+   }
+   assert.equal(accepted,1)
+   assert(decide(q,v,v.finale.order))
+   persist()
+   assert(tripView(q,v).complete&&Object.keys(q.uses).length===8)
+ }
+}
+console.log('JOURNEY LOGIC PASS',{paths,checks,gates})

@@ -1,3 +1,5 @@
+import {emptyTrip,recoverTrip} from './travel.js'
+import {voyages} from './voyages.js'
 import {routes} from './quests.js'
 export const SPECIAL={
  post:['Thread the loose end through the hook. Then attach the tool that attracts iron.','把绳端放到挂钩上，再装上能吸铁的工具。',[1,0],'rope','magnet'],
@@ -38,7 +40,7 @@ export const transitions={
 }
 export const keyName='wordbound.adventure.1'
 export function newChapter(){return {mask:0,applied:0,secret:false,trail:false,cleared:false,radio:false,note:false,visits:0,failures:0,hints:{},errors:{},uses:{}}}
-export function newGame(){return {ver:1,route:0,settings:{sound:true,slow:false,ambient:true,labels:true},paths:routes.map(r=>({current:0,levels:Object.fromEntries(r.chapters.map(c=>[c.id,newChapter()]))})),reviewed:{},badges:{}}}
+export function newGame(){return {ver:1,route:0,trips:voyages.map(emptyTrip),settings:{sound:true,slow:false,ambient:true,labels:true},paths:routes.map(r=>({current:0,levels:Object.fromEntries(r.chapters.map(c=>[c.id,newChapter()]))})),reviewed:{},badges:{}}}
 export function restore(raw){
  let dest=newGame()
  if(!raw)return dest
@@ -47,6 +49,7 @@ export function restore(raw){
  if([0,1,2].includes(data.route))dest.route=data.route
  for(let k of Object.keys(dest.settings))if(typeof data.settings?.[k]==='boolean')dest.settings[k]=data.settings[k]
  for(let i=0;i<routes.length;i++){
+ dest.trips[i]=recoverTrip(data.trips?.[i],voyages[i])
  let q=dest.paths[i],p=data.paths[i],prev=true
  if(!p)continue
  for(const chapter of routes[i].chapters){

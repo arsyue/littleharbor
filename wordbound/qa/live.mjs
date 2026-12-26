@@ -1,5 +1,6 @@
 import {chromium} from 'playwright'
 import assert from 'node:assert/strict'
+import {voyages} from '../site/voyages.js'
 import {routes} from '../site/quests.js'
 const root='https://arsyue.github.io/littleharbor/',url=root+'wordbound/'
 const expected=process.env.GITHUB_SHA,wait=ms=>new Promise(resolve=>setTimeout(resolve,ms))
@@ -13,8 +14,8 @@ for(let i=0;i<18;i++){
  try{
  const release=await read(url+'release.json?verify='+Date.now(),'json')
  assert.equal(release.source,expected,'latest deployment is not visible yet')
- assert.equal(release.frames,routes.reduce((v,r)=>v+r.chapters.length,3))
- assert(release.voices>=291)
+ assert.equal(release.frames,routes.reduce((v,r)=>v+r.chapters.length,3)+9)
+ assert.equal(release.voices,387);assert.equal(release.words,96);assert.equal(release.places,9)
  const original=await read(root+query,'text')
  assert(!original.includes('wordbound.adventure'))
  assert(original.includes('app.mjs'))
@@ -53,6 +54,23 @@ try{
  assert.equal((await p.locator('#panel .vocab').textContent()),r.chapters[0].steps[0].word)
  await at('close').tap()
  if(ri===0)await p.screenshot({path:'mobile-room.jpg',type:'jpeg',quality:92})
+ const voyage=target+'&mode=voyage'
+ await p.goto(voyage,{waitUntil:'domcontentloaded'})
+ const intro=p.locator('#panel .entry h2')
+ await intro.waitFor();assert.equal(await intro.textContent(),voyages[ri].title)
+ await at('close').tap()
+ await p.locator('#pins [data-i="0"]').tap();await at('trip-answer').waitFor()
+ assert.equal(await p.locator('#panel .lang').textContent(),voyages[ri].places[0].person.line)
+ await at('trip-hear').tap();await p.locator('body.speaking').waitFor()
+ await p.locator('#panel [data-act="trip-answer"][data-i="'+ri+'"]').tap()
+ await at('trip-repeat').waitFor();await at('close').tap()
+ await p.locator('#foot .port[data-i="2"]').tap()
+ await p.locator('#pins [data-i="2"]').waitFor()
+ assert.equal(await p.locator('#brand strong').textContent(),voyages[ri].places[2].title)
+ await p.reload();await p.locator('#pins [data-i="2"]').waitFor()
+ assert.equal(await p.locator('#brand strong').textContent(),voyages[ri].places[2].title)
+ await p.screenshot({path:'mobile-'+voyages[ri].id+'.jpg',type:'jpeg',quality:90})
+ console.log('EXPEDITION PASS',voyage,'voice, NPC reply, travel, continue')
  console.log('PUBLIC PLAY PASS',target,info,'touch, radio, first word, local save')
  }
  assert.equal(errors.length,0,JSON.stringify(errors))

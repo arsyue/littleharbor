@@ -2,6 +2,9 @@
 const size=.25,NX=41,NZ=29
 const index=(x,z)=>(x+20)+(z+14)*NX
 function walkable(id,x,z,spots,progress) {
+ const trip=progress?.index!=null
+ if(trip&&(Math.abs(x)>3.73||z< -2.21||z>2.94))return false
+ if(trip&&['quay','summit','sanctuary'].includes(id)&&x>1.52&&z<-.704)return false
  if(Math.abs(x)>4.78||Math.abs(z)>3.37)return false
  if(id==='creek'){
    if(z<1.98&&z>-2.19)return !!(progress.mask&4)&&Math.abs(x)<.56
@@ -18,7 +21,7 @@ function walkable(id,x,z,spots,progress) {
  if(id==='tram'&&z< -2.06)return false
  if(['beacon','dome'].includes(id)&&z<0&&(x*x/21.63+z*z/9.82)>1)return false
  for(const s of spots){
- if(s.i===4||id==='creek'&&s.i===2||id==='dock'&&s.i===2)continue
+ if(s.i===4&&!trip||id==='creek'&&s.i===2||id==='dock'&&s.i===2)continue
  const dx=x-s.x,dz=z-s.z
  if(Math.abs(dx)<.874&&Math.abs(dz)<.757)return false
  }

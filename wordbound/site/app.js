@@ -1,3 +1,5 @@
+import {voyages} from './voyages.js'
+import {found,crafted,ready,known,recordReply,canLearn,handOver,decide,tripView,tripGoal} from './travel.js'
 import {horizon} from './distance.js'
 import {face,reading} from './devices.js'
 import {companions,trails,makeTrail} from './trail.js'
@@ -29,8 +31,8 @@ function save(){
 function profiles(){
  const deck=[0,1,2].map(n=>{
  const g=readSlot(n),all=routes.map((r,i)=>total(g,i))
- const sum=k=>all.reduce((s,o)=>s+o[k],0),played=g.paths.some(p=>Object.values(p.levels).some(a=>a.visits))
- return button('select-profile',`<span>${ic(n===profile?'check':'compass')} 档案 ${num(n+1)}</span><strong>${played?sum('completed')+' 章 · '+sum('earned')+' 词':'新旅程'}</strong><small>${played?routes[g.route].title+' · '+sum('xp')+' XP':'使用独立进度'}</small>`,null,'profile-item '+(profile===n?'active':''),`data-i="${n}"`)
+ const sum=k=>all.reduce((s,o)=>s+o[k],0),extras=g.trips.reduce((n,q,i)=>n+known(q,voyages[i]).length,0),played=g.trips.some(q=>q.started)||g.paths.some(p=>Object.values(p.levels).some(a=>a.visits))
+ return button('select-profile',`<span>${ic(n===profile?'check':'compass')} 档案 ${num(n+1)}</span><strong>${played?sum('completed')+' 章 · '+(sum('earned')+extras)+' 词':'新旅程'}</strong><small>${played?routes[g.route].title+' · '+sum('xp')+' XP':'使用独立进度'}</small>`,null,'profile-item '+(profile===n?'active':''),`data-i="${n}"`)
  }).join('')
  show('profiles',head('compass','冒险档案','Choose a traveller')+`<p class="bodycopy">${ephemeral?'浏览器存储不可用，临时进度仅在当前页面保留。':'进度保存在当前浏览器。三份档案互相独立，可供不同学生轮流使用。'}</p><div class="profile-list">${deck}</div>`+
  row(Object.values(ref().levels).some(p=>p.visits)?button('reset-prompt','重玩本路线','restore'):'',continueBtn('close','返回选线')))
@@ -45,7 +47,7 @@ function chooseProfile(n){
 }
 function resetPrompt(){
  show('reset',head('restore','从第一章重新开始','Replay route')+
- `<div class="story bodycopy">这会清空档案 ${num(profile+1)} 内「${R().title}」的章节进度、词册和伙伴记录，无法撤销。另两条路线与其他档案会保留。</div>`+
+ `<div class="story bodycopy">这会清空档案 ${num(profile+1)} 内「${R().title}」的章节进度、词册和伙伴记录，无法撤销。特别篇、另两条路线与其他档案会保留。</div>`+
  row(button('reset-route','确认清空这条路线','restore'),continueBtn('profiles','保留进度')))
 }
 function replayRoute(){
@@ -76,7 +78,7 @@ function toast(t,ms=2600){
 }
 const stageRoot=$('#stage'),veil=$('#veil'),panel=$('#panel'),hud=$('#hud')
 const isHome=()=>document.body.dataset.screen==='home'
-let selected=null,lockAttempt=[],mode='',quizIndex=null,currentQuiz=null,review=null,whichNote='',onExit=null,asmError='',msgError='',quizRetry=0,started=0,lastChoice=-1,tabReturn=null,celebration=0,keyboardMode=false
+let special=false,selected=null,lockAttempt=[],mode='',quizIndex=null,currentQuiz=null,review=null,whichNote='',onExit=null,asmError='',msgError='',quizRetry=0,started=0,lastChoice=-1,tabReturn=null,celebration=0,keyboardMode=false
 const stage=new AdventureStage(stageRoot,{interact,positions,rank:()=>total(game).bonds,info:toast,target:walkIndicator,lost:()=>toast('图形连接暂时中断。已保存进度，刷新可继续。')},new URLSearchParams(location.search).get('graphics')==='basic')
 const ringstar=b=>`<svg class="icon" viewBox="0 0 48 48" stroke="currentColor" fill="none" aria-hidden="true"><circle cx="24" cy="24" r="18"/><circle cx="24" cy="24" r="15" opacity=".65" stroke-dasharray="1 4"/><path d="m24 1 4 18 18 5-18 4-4 18-4-18-18-4 18-5z" fill="currentColor"/><path d="m24 13 3 9 8 2-8 2-3 9-2-9-9-2 9-2z" fill="#122539" stroke="none"/><path d="m9 9 7 7m16 16 7 7m0-30-7 7M16 32l-7 7"/></svg>`
 const button=(a,label,ico,css='plain',extra='')=>`<button type="button" class="${css}" data-act="${a}" ${extra}>${ico?ic(ico):''}${label}</button>`
@@ -103,7 +105,7 @@ function sky(){
  sag([[.027,.629],[.049,.543],[.022,.403],[.075,.345],[.102,.225,4]],.24)
  sag([[.476,.113],[.54,.079],[.595,.131,5],[.556,.157],[.523,.267]],.25)
  sag([[.872,.244],[.924,.314,4],[.974,.376],[.953,.5],[.965,.592,6]],.24)
- if(!isHome())horizon(ctx,w,h,game.route,C().id)
+ if(!isHome())horizon(ctx,w,h,game.route,special?place().id:C().id)
  if(game.route!==2)for(const [x,y,s] of [[.345,.113,57],[.919,.146,93],[.51,.731,49]]){
  const grad=ctx.createLinearGradient(x*w,y*h,x*w+s,y*h-s*.52);grad.addColorStop(0,'#f2d29c98');grad.addColorStop(1,'#a4caec00');ctx.strokeStyle=grad;ctx.beginPath();ctx.moveTo(x*w,y*h);ctx.lineTo(x*w+s,y*h-s*.52);ctx.stroke()
  }
@@ -166,10 +168,12 @@ stage.c.addEventListener('pointerdown',wakeHero);stage.c.addEventListener('wheel
 function toolbar(){
  const audio=round('audio',game.settings.sound?'sound':'mute',game.settings.sound?'关闭声音':'开启声音')
  const full=round('full',document.fullscreenElement?'restore':'fullscreen',document.fullscreenElement?'退出全屏':'全屏')
+ if(special)return tripToolbar(audio,full)
  $('#tools').innerHTML=(isHome()?round('share','qr','手机扫码')+round('help','help','玩法说明'):round('map','map','章节地图'))+audio+full+(isHome()?'':round('help','gear','设置与玩法'))
  $('#brand').innerHTML=isHome()?`<button data-act="profiles" class="switcher" title="切换冒险档案" aria-label="切换冒险档案"><span class="signet">${ringstar()}</span><span class="logotype">WORD ATLAS<span>冒险档案 · ${num(profile+1)}</span></span><small>${num(profile+1)}</small></button>`:round('home','home','选择路线')+`<button class="chapter-label" data-act="map"><strong>${C().title}</strong><small>${R().title} · 第 ${J()+1} / ${R().chapters.length} 章</small></button>`
 }
 function home(route=game.route){
+ leaveTrip()
  clearRun()
  dismiss(false);game.route=route;selected=null;review=null
  document.body.dataset.screen='home';document.body.dataset.route=route;$('#home').hidden=false;hud.hidden=true;$('#pins').innerHTML='';$('#walkmark').hidden=true
@@ -178,9 +182,11 @@ function home(route=game.route){
  const begun=Object.values(ref().levels).some(p=>p.visits>0)
  $('#enter').innerHTML=button('start',s.finished?'重温旅程':begun?'继续冒险':'开始冒险','compass','primary')+(begun?button('map','','map','plain','title="章节地图" aria-label="章节地图"'):'')
  $('#caption').innerHTML=`<div>${ic('star')}${R().en.toUpperCase()}${ic('star')}</div><small>${begun?'已完成 '+s.completed+' / '+R().chapters.length+' 章 · 收集 '+s.earned+' 词':R().chapters.length+' 个章节  ·  '+R().chapters.length*4+' 个目标词'}</small>`
+ $('#caption').innerHTML+=tripHome()
  save();sky();toolbar();stage.sleep=false;stage.show(route);artCover(route)
 }
 function setPins(){
+ if(special)return tripPins()
  let p=P(),c=C(),i0=p.mask&1?p.mask&2?p.mask&4?3:2:1:0
  $('#pins').className=game.settings.labels?'':'quiet'
  $('#pins').innerHTML=stage.spots.map(s=>{
@@ -197,7 +203,7 @@ function positions(data,w,h){
  const b=$('#pins [data-i="'+i+'"]');if(!b)return
  let dx=x,dy=y
  const wide=innerWidth>innerHeight,hw=b.offsetWidth/2+3
- dy=Math.max(wide?49:61,Math.min(h-(trail?wide?75:150:wide?47:119),y));dx=Math.min(w-hw,Math.max(hw,x))
+ dy=Math.max(wide?49:61,Math.min(h-(special?wide?68:130:trail?wide?75:150:wide?47:119),y));dx=Math.min(w-hw,Math.max(hw,x))
  for(let prior of used){
  if(Math.abs(dx-prior.x)<hw+prior.hw-5&&Math.abs(dy-prior.y)<42){
  dy=prior.y+48;if(dy>h-42)dy=prior.y-48
@@ -229,6 +235,7 @@ function updateHud(){
  setPins()
 }
 function start(j=J(),showIntro=true){
+ leaveTrip()
  clearRun()
  if(!unlocked(game,game.route,j)){toast('先完成前一章。');return}
  dismiss(false);review=null;selected=null;started=Date.now();ref().current=j;P().visits++;save()
@@ -238,7 +245,7 @@ function start(j=J(),showIntro=true){
  if(showIntro&&P().visits===1)intro()
  else if(showIntro)toast('已回到「'+C().title+'」')
 }
-function syncWorld(){save();stage.show(game.route,C(),P(),true);updateHud()}
+function syncWorld(){if(special)return tripRender();save();stage.show(game.route,C(),P(),true);updateHud()}
 function show(name,html,kind='',exit=null){
  if(trail)endRun(false)
  stage.endFocus()
@@ -272,14 +279,16 @@ function help(){
  ['compass','移动与观察','手机横屏体验最佳。点地面移动，拖动旋转，双指缩放。电脑可以用 WASD 移动，E 调查最近物件，Esc 关闭窗口。'],
  ['book','保留进度',ephemeral?'当前浏览器禁用了存储，关闭页面后进度会丢失。':'每条路线在当前浏览器单独保存。可随时切换、返回已通过的章节，或打开词册复习。']
  ]
+ if(special)lines.splice(0,3,['radio','先认识这里的人','点名字听英语，选择一句符合情境的回应。再点桌上的手记，读出线索。'],['map','在三地往返','点下方地名即可出发。在两地分别找齐物品，按照对方的英文要求互换材料。'],['gear','把成品带回起点','完成两件成品，回到起点解决最后一个单词和推理机关。背包里可重读手记。'])
  show('help',head('compass','冒险指南','Field guide')+
  `<div class="list">${lines.map(([i,h,t])=>`<div>${ic(i)}<section><h3>${h}</h3><p class="bodycopy">${t}</p></section></div>`).join('')}</div>
  <div class="actions">${mini('toggleLabels',opts.labels?'物件名称已开':'物件名称已关','search',opts.labels)}${mini('toggleFx',opts.ambient?'音效已开':'音效已关','sound',opts.ambient)}${button('close','知道了','check','primary')}</div>`)
 }
 function routeMap(){
+ if(special)return tripMap()
  let s=total(game),r=R()
  show('map',head('map',r.title,'Route map · '+r.en)+
- `<div class="ribbon"><strong>Lv. ${s.level}　${r.job}</strong><span>${s.xp} XP</span><span>${s.earned} / ${r.chapters.length*4} 词</span><span>${r.emblem} ${s.secret} / ${r.chapters.length}</span><span>${pal().name} · ${s.bonds} / 6</span></div>
+ `<div class="ribbon"><strong>Lv. ${s.level}　${r.job}</strong><span>${s.xp} XP</span><span>${s.earned} / ${special?8:r.chapters.length*4} 词</span><span>${r.emblem} ${s.secret} / ${r.chapters.length}</span><span>${pal().name} · ${s.bonds} / 6</span></div>
  <div class="route-map">${r.chapters.map((c,j)=>{
  const p=ref().levels[c.id],ok=unlocked(game,game.route,j)
  return `<button type="button" data-act="chapter" data-j="${j}" class="chapter ${J()===j?'active':''}" ${ok?'':'disabled'}><b>${num(j+1)}</b>
@@ -311,6 +320,7 @@ function documentView(which,back=false){
  if(radio&&game.settings.sound)speak(c.id+'-radio',c.voice)
 }
 function bag(){
+ if(special)return tripBag()
  let c=C(),p=P(),r=R(),records=[]
  for(let j=0;j<r.chapters.length;j++){const q=r.chapters[j];if(ref().levels[q.id].cleared)records.push([q.lock.reward,q.title,'key'])}
  c.steps.forEach((q,i)=>{if(p.mask&(1<<i))records.unshift([q.product,q.word+' · '+(i<2&&p.applied&(1<<i)?'已装配':'已获得'),i===2?'key':'bag'])})
@@ -321,6 +331,7 @@ function bag(){
 }
 function interact(index){
  if(isHome()||!veil.hidden)return
+ if(special){if(!document.body.classList.contains('departing'))tripSpot(index);return}
  if(trail){answerRun(index);return}
  selected=index;let p=P(),c=C()
  if(index===3){if(p.cleared)after();else gate();return}
@@ -357,7 +368,7 @@ function quizPrompt(item){
 }
 function openQuiz(i,check=null){
  quizIndex=i;quizRetry=0;keyboardMode=false
- const c=check?.c||C(),p=ref().levels[c.id],s=check||((i===4)?c.bonus:c.steps[i])
+ const c=check?.c||(special?place():C()),p=special?Q():ref().levels[c.id],s=check||(special?c.items[i]:i===4?c.bonus:c.steps[i])
  currentQuiz=s
  const label=check?'词汇回顾':s.label,task=check?'Recall':i===4?'Bonus · 隐藏词':i===2?'Action · 行动词':'Discover · 线索词'
  show(check?'review':'quiz',`<div class="question-grid">
@@ -377,7 +388,7 @@ function openQuiz(i,check=null){
  else if(!check&&p.hints[s.word])hint(false)
 }
 function hint(advance=true){
- const s=currentQuiz,p=P()
+ const s=currentQuiz,p=special?Q():P()
  let n=(mode==='review'?quizRetry:p.hints[s.word]||0)
  if(advance)n=Math.min(3,n+1)
  if(mode==='review')quizRetry=n
@@ -396,8 +407,10 @@ function enterLetter(v){
 }
 function submit(){
  const el=$('#spelling');if(!el)return
- const check=mode==='review',p=P(),item=currentQuiz,i=quizIndex
- const result=check?{ok:cleanInput(el.value)===item.word,msg:'还没拼对，试试重听或查看提示。'}:solve(p,C(),i,el.value)
+ const check=mode==='review',p=special?Q():P(),item=currentQuiz,i=quizIndex
+ if(special&&!check&&!canLearn(p,V(),p.at,i))return
+ const marks=special?Q().recalled:game.reviewed
+ const result=check?{ok:cleanInput(el.value)===item.word,msg:'还没拼对，试试重听或查看提示。'}:special?solve({hints:p.hints,errors:p.errors,uses:p.uses,mask:0,applied:3},{steps:place().items},i,el.value):solve(p,C(),i,el.value)
  save()
  if(!result.ok){
  if(check&&review)review.failed=true
@@ -407,31 +420,31 @@ function submit(){
  el.select();return
  }
  if(check){
- const first=!game.reviewed[item.word]
- if(!review.failed&&!quizRetry){game.reviewed[item.word]=true;review.score++}
+ const first=!marks[item.word]
+ if(!review.failed&&!quizRetry){marks[item.word]=true;review.score++}
  save();sfx('goal')
  show('recall',head('check','回顾成功',`${review.index+1} / ${review.list.length}`)+
- `<div class="result"><div class="vocab">${item.word}</div><div class="phrase">${item.gloss}</div><div class="example" lang="en">${item.usage}</div><div class="loottag">${review.failed||quizRetry?'已纠正，下次再试一次':first?'独立拼写 +5 XP':'独立拼写成功'}</div></div>`+row(button('read-q','听例句','sound'),continueBtn('next-review',review.index+1===review.list.length?'查看结果':'下一个词')),'',()=>{review=null;wordbook()})
+ `<div class="result"><div class="vocab">${item.word}</div><div class="phrase">${item.gloss}</div><div class="example" lang="en">${item.usage}</div><div class="loottag">${review.failed||quizRetry?'已纠正，下次再试一次':first&&!special?'独立拼写 +5 XP':'独立拼写成功'}</div></div>`+row(button('read-q','听例句','sound'),continueBtn('next-review',review.index+1===review.list.length?'查看结果':'下一个词')),'',()=>{review=null;wordbook()})
  return
  }
  syncWorld();sfx('goal')
- const reward=`<div class="loottag">${ic('star')} +${result.xp} XP · ${item.product}</div>`
+ const reward=special?'<div class="loottag">'+ic("star")+' '+(i===2?'获得'+V().products[Q().at-1]:known(Q(),V()).length+' / 8 词')+'</div>':`<div class="loottag">${ic('star')} +${result.xp} XP · ${item.product}</div>`
  const tip=result.variant?`<p class="sub">你输入的 ${esc(result.answer)} 也可以。本关收录的目标词是</p>`:''
  show('success',`<div class="result">${reward}${tip}<div class="vocab" style="margin-top:12px" lang="en">${item.word}</div>
  <div class="phrase">${item.gloss}</div><p class="example" lang="en">${item.usage}</p><p class="bodycopy">${item.after}</p></div>`+
- `<div class="actions center">${button('read-q','听例句','sound')}${trailButton()}${continueBtn('close','回到场景')}</div>`)
+ `<div class="actions center">${button('read-q','听例句','sound')}${special?'':trailButton()}${continueBtn('close','回到场景')}</div>`)
  celebrate(13)
- if(game.settings.sound)speak(C().id+'-use'+(i===4?3:i),item.word+'. '+item.usage)
+ if(game.settings.sound)speak((special?place():C()).id+'-use'+(i===4?3:i),item.word+'. '+item.usage)
 }
 function readQuiz(){
  let reviewMode=mode==='review'||mode==='recall'
  let q=currentQuiz,idx=quizIndex===4?3:quizIndex,ex=mode==='success'||mode==='recall'||mode==='word'||reviewMode&&review?.listen
- let id=q.c?.id||C().id
+ let id=q.c?.id||(special?place():C()).id
  speak(id+(ex?'-use':'-q')+idx,ex?q.word+'. '+q.usage:q.prompt,true)
 }
 function wordDetail(c,i){
- const s=i===4?c.bonus:c.steps[i];currentQuiz={...s,c};quizIndex=i
- const s1=ref().levels[c.id]
+ const s=special?c.items[i]:i===4?c.bonus:c.steps[i];currentQuiz={...s,c};quizIndex=i
+ const s1=special?Q():ref().levels[c.id]
  const back=mode==='wordbook'
  show('word',head('book',c.title,'Field dictionary')+`<div class="result"><div class="vocab">${s.word}</div><div class="phrase">${s.gloss}</div><div class="example" lang="en">${s.usage}</div>
  <p class="sub">${s1.errors[s.word]?'尝试纠正 '+s1.errors[s.word]+' 次':'拼写无误'} · ${s1.hints[s.word]?'用过提示':'未使用提示'}</p></div>`+
@@ -484,7 +497,7 @@ function ending(){
  <p class="bodycopy">${['最后一封信里只有一行字。“Thank you for bringing us home.”','七十六年后，下一位观星者会翻开你的日志。“Look up. You might see it too.”','海底安静下来。水面上的电台传来答复。“Both whales are safe.”'][game.route]}</p>
  <div class="stats"><div><b>${s.earned}</b><small>收录单词</small></div><div><b>${s.clean}</b><small>独立拼对</small></div><div><b>${s.secret}/${r.chapters.length}</b><small>${r.emblem}</small></div></div>
  <p class="sub">Lv. ${s.level}　${s.xp} XP · ${pal().name} ${s.bonds}/6 · ${s.secret===r.chapters.length?'全收藏达成':'可回访补齐收藏'}</p>
- <div class="actions">${button('wordbook','复习词汇','book')+button('map','地图','map')+button('home','切换路线','compass','primary')}</div></div></div>`,'wide')
+ <div class="actions">${button('wordbook','复习词汇','book')+button('voyage','特别篇 · '+V().title,'star')+button('home','切换路线','compass','primary')}</div></div></div>`,'wide')
  celebrate(34)
  if(game.settings.sound)speak(r.chapters.at(-1).id+'-ending',pal().en)
 }
@@ -569,7 +582,9 @@ function celebrate(count){
  const f=$('#confetti');f.innerHTML=Array.from({length:count},(_,j)=>`<i style="--x:${Math.random()*92-46}vw;--y:${Math.random()*100-36}vh;animation-delay:${Math.random()*.24}s;background:${['#76dfd1','#ffe08a','#ed9855','#eaf0ff'][j%4]}"></i>`).join('')
 }
 function wordbook(){
- const r=R(),s=total(game),weak=s.learned.filter(v=>v.weak&&!v.done)
+ const r=special?V():R(),s=special?{learned:tripLearned()}:total(game)
+ if(special)Object.assign(s,{earned:s.learned.length,clean:s.learned.filter(x=>!x.weak).length,revised:s.learned.filter(x=>x.done).length})
+ const weak=s.learned.filter(v=>v.weak&&!v.done)
  let report=`<div class="ribbon"><strong>${s.earned} / ${r.chapters.length*4} 词</strong><span>${s.clean} 词独立拼对</span><span>${weak.length} 词待巩固</span><span>${s.revised} 词已复习</span></div>`
  let cards=s.learned.map((v,k)=>`<button class="plain" data-act="entry" data-i="${k}">${ic(v.done?'check':v.weak?'lamp':'book')}<span><b>${v.word}</b><small>${v.gloss} · ${v.done?'已复习':v.weak?'待巩固':'已收录'}</small></span></button>`).join('')
  const cmds=s.learned.length?`<div class="inline" style="margin-bottom:16px">${weak.length?button('weak','复习易错词','lamp'):''}${button('recall','全部重拼','pen')+button('dictate','听写练习','sound','primary')}</div>`:''
@@ -577,7 +592,7 @@ function wordbook(){
  (cards?`<div class="inventory">${cards}</div>`:`<p class="bodycopy">解开物件的谜题后，目标词、发音和例句会保存在这里。</p>`)+row(continueBtn('close',isHome()?'返回选线':'回到场景')),'wide')
 }
 function beginReview(kind){
- let list=total(game).learned
+ let list=special?tripLearned():total(game).learned
  if(kind==='weak')list=list.filter(x=>x.weak&&!x.done)
  if(!list.length){wordbook();return}
  for(let i=list.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[list[i],list[j]]=[list[j],list[i]]}
@@ -621,6 +636,7 @@ document.addEventListener('click',e=>{
  let b=e.target.closest('button[data-act]');if(!b||b.disabled)return
  const a=b.dataset.act,i=Number(b.dataset.i)
  if(!['audio','listen','read-q','slow','submit','unlock','use'].includes(a))sfx('tap')
+ if(a==='voyage'||a.startsWith('trip-')){tripClick(a,i,b);return}
  switch(a){
  case 'profiles':profiles();break
  case 'select-profile':chooseProfile(i);break
@@ -677,7 +693,7 @@ document.addEventListener('click',e=>{
  case 'reason':msgError=C().lock.reason;gate(false);break
  case 'unlock':tryLock();break
  case 'wordbook':wordbook();break
- case 'entry':{const w=total(game).learned[i];wordDetail(w.c,w.i);break}
+ case 'entry':{const w=(special?tripLearned():total(game).learned)[i];wordDetail(w.c,w.i);break}
  case 'weak':case 'recall':case 'dictate':beginReview(a);break
  case 'next-review':nextReview();break
  }
@@ -694,6 +710,8 @@ window.addEventListener('keydown',e=>{
  }else if(mode==='success'&&e.key==='Enter'){e.preventDefault();dismiss()}
  else if(mode==='recall'&&e.key==='Enter'){e.preventDefault();nextReview()}
  else if(veil.hidden&&!isHome()){
+ if(special&&document.body.classList.contains('departing'))return
+ if(special&&e.code==='KeyR'){stage.inspect(0);return}
  if(e.code==='KeyM')routeMap()
  if(e.code==='KeyB')bag()
  if(e.code==='KeyR'){if(trail)readRun();else documentView('radio')}
@@ -703,5 +721,219 @@ window.addEventListener('keydown',e=>{
 document.addEventListener('fullscreenchange',toolbar)
 window.addEventListener('resize',()=>{sky();stage.resize()})
 document.addEventListener('visibilitychange',()=>{if(document.hidden){silence();save()}})
-home()
+// Three optional, non-linear stories share movement, the voice player and the spelling keyboard.
+const V=()=>voyages[game.route], Q=()=>game.trips[game.route], place=()=>V().places[Q().at]
+const gateTitles=['辨认小船','设置航线','选择水道']
+const lastAction=['点亮河灯','放飞气球','开启闸门']
+let tripTrack,flightTimer,tripAnswer=[],tripTries=0
+function tripSpeak(key,line,auto=true){
+ tripTrack=[key,line]
+ if(auto)speak(key,line)
+}
+function tripAudio(translate=false){
+ return '<div class="inline trip-audio">'+mini('trip-hear','听英语','sound')+mini('slow',game.settings.slow?'0.75×':'1.0×',null,game.settings.slow)+(translate?mini('translate','查看中文','globe'):'')+'</div>'
+}
+function tripHome(){
+ const q=Q(),v=V()
+ return button('voyage','<span><small>特别篇 · '+(q.cleared?'已完成':q.started?known(q,v).length+' / 8 词':'3 个地点')+'</small><strong>'+v.title+'</strong></span>'+ic('compass'),'star','expedition')
+}
+function tripToolbar(audio,full){
+ $('#brand').innerHTML=round('home','home','选择路线')+button('map','<strong>'+place().title+'</strong><small>'+V().title+' · '+known(Q(),V()).length+' / 8 词</small>',null,'chapter-label')
+ $('#tools').innerHTML=round('map','map','特别篇地图')+round('center','target','恢复视角')+audio+full+round('help','gear','设置与玩法')
+}
+function tripPins(){
+ const q=Q(),v=V(),p=place(),i=q.at,hub=i===0,view=tripView(q,v)
+ const action=p.items.at(-1)
+ const next=!q.met[i]?0:!q.read[i]?4:!view.tasks[0]?1:!hub&&!view.tasks[1]?2:3
+ const text={0:p.person.name,4:'手记',1:p.items[0].label,2:p.items[1].label,3:hub&&view.tasks[1]?gateTitles[game.route]:action.label}
+ $('#pins').className=game.settings.labels?'':'quiet'
+ $('#pins').innerHTML=stage.spots.map(({i:k,done})=>{
+   const locked=k!==0&&k!==4&&(!q.met[i]||!q.read[i]||(k===3&&(hub?!ready(q,v):!(view.tasks[0]&&view.tasks[1]))))
+   const type=done?'check':locked?'lock':['radio','search','search',hub?'key':'gear','note'][k]
+   const classes='pin '+(done?'fixed ':locked?'locked ':next===k?'current ':'')+(k===0?'person':'')
+   return button('spot','<b>'+ic(type)+'</b><span>'+text[k]+'</span>',null,classes,'data-i="'+k+'" aria-label="'+text[k]+(done?'，已完成':'')+'"')
+ }).join('')
+ stage.dirty=true;stage.placeMarkers()
+}
+function tripHud(){
+ const q=Q(),v=V(),n=q.at
+ toolbar()
+ let task=tripGoal(q,v)
+ if(n&&crafted(q,v,n))task=crafted(q,v,3-n)?'返回'+v.places[0].title:'去'+v.places[3-n].title
+ $('#objectives').innerHTML=button('map',ic(q.cleared?'medal':'flag')+'<span><strong>'+ (q.cleared?'获得'+v.badge:'当前任务')+'</strong>'+task+'</span>',null,'task')
+ const footer=v.places.map((p,i)=>button('trip-go','<span>'+p.title+'</span>',(i?crafted(q,v,i):q.cleared)?'check':null,'port'+(n===i?' active':''),'data-i="'+i+'" aria-current="'+(i===n?'location':'false')+'"')).join('')
+ $('#foot').innerHTML='<div class="ports">'+footer+'</div><div class="group">'+button('bag','背包','bag','hudcmd')+button('wordbook','词册','book','hudcmd')+'</div>'
+ tripPins()
+}
+function leaveTrip(){
+ clearTimeout(flightTimer)
+ document.body.classList.remove('journey','departing')
+ special=false
+}
+function tripRender(keep=true){
+ save();sky();stage.show(game.route,place(),tripView(Q(),V()),keep);tripHud()
+}
+function enterTrip(i=Q().at){
+ const q=Q(),fresh=!q.started
+ if(![0,1,2].includes(i))return
+ leaveTrip();clearRun();dismiss(false);review=null;selected=null
+ q.at=i;q.started=special=true
+ document.body.dataset.screen='play';document.body.dataset.route=game.route
+ document.body.classList.add('journey')
+ hud.hidden=false;$('#home').hidden=true;$('#walkmark').hidden=true
+ stageRoot.classList.remove('art-loaded','hand');stage.sleep=false
+ tripRender(false)
+ if(fresh)tripIntro()
+}
+function tripIntro(){
+ const v=V(),p=place()
+ show('trip-intro','<div class="entry"><div class="entry-art"><img src="'+art(p.id)+'" alt="'+p.title+'"></div><div><div class="kicker">'+v.english+'</div><h2>'+v.title+'</h2><p class="bodycopy">'+v.opening+'</p><p class="mission">'+v.goal+'</p>'+row(continueBtn('close','进入'+p.title))+'</div></div>','wide')
+}
+function tripMap(){
+ const q=Q(),v=V()
+ const cards=v.places.map((p,i)=>button('trip-go','<img src="'+art(p.id)+'" alt=""><strong>'+p.title+'</strong><small>'+tripGoal(q,v,i)+'</small><b>0'+(i+1)+'</b>'+(q.at===i?'<span class="corner">'+ic('compass')+'</span>':''),null,'chapter'+(q.at===i?' here':''),'data-i="'+i+'"')).join('')
+ show('trip-map',head('map',v.title,q.cleared?'Complete · '+v.badge:v.english)+'<p class="bodycopy">'+v.goal+'</p><div class="trip-cards">'+cards+'</div><p class="sub">可随时往返。和每个人对话，翻阅手记，把材料带到另一处，再带两件成品回来。</p>'+row(button('bag','查看背包','bag'),q.cleared?continueBtn('trip-ending','查看结局'):continueBtn('close','继续探索')),'wide')
+}
+function tripSpot(k){
+ const q=Q(),v=V(),p=place(),i=q.at
+ if(k===0){tripTalk();return}
+ if(k===4){tripNote(i);return}
+ if(!q.met[i]||!q.read[i]){
+   const need=q.met[i]?4:0
+   const msg=need===4?'去桌边读手记':'先和 '+p.person.name+' 对话'
+   show('need',head('lamp',msg,'First clue')+'<p class="bodycopy">'+(need===4?'手记记录了任务要求，也藏着最终机关的线索。':'听听对方需要什么，选一句合适的英文回应。')+'</p>'+row(button('locate',msg,'compass','primary','data-i="'+need+'"')))
+   return
+ }
+ if(k===3){
+   if(i===0){
+     if(q.cleared){tripEnding();return}
+     if(!ready(q,v)){tripBag();return}
+     if(found(q,v,0,1)){tripGate(true);return}
+   }else{
+     if(!found(q,v,i,0)||!found(q,v,i,1)){
+       let j=found(q,v,i,0)?1:0
+       show('need',head('bag','先调查这两处','Local supplies')+'<div class="list">'+p.items.slice(0,2).map((x,l)=>button('locate',x.label+' · '+(found(q,v,i,l)?x.word:'还未调查'),found(q,v,i,l)?'check':'search','plain','data-i="'+(l+1)+'"')).join('')+'</div>'+row(button('locate','前往'+p.items[j].label,'compass','primary','data-i="'+(j+1)+'"')))
+       return
+     }
+     if(!q.given[i]){tripTrade();return}
+   }
+ }
+ const j=k===3?p.items.length-1:k-1
+ if(!canLearn(q,v,i,j))return
+ if(found(q,v,i,j))wordDetail(p,j)
+ else openQuiz(j)
+}
+function tripTalk(){
+ const p=place(),d=p.person,q=Q()
+ if(q.met[q.at]){tripResponse(true);return}
+ const choices=[0,1,2]
+ for(let j=2;j>0;j--){const k=Math.floor(Math.random()*(j+1));[choices[j],choices[k]]=[choices[k],choices[j]]}
+ show('trip-talk',head('radio',d.name,'Listen & respond')+'<div class="trip-columns"><section><p class="lang" lang="en">'+d.line+'</p>'+tripAudio(true)+'<p id="zh" class="translate" hidden>'+d.translation+'</p></section><div class="answers">'+choices.map((k,j)=>button('trip-answer','<b>'+('ABC'[j])+'</b><span lang="en">'+d.responses[k]+'</span>',null,'reply','data-i="'+k+'"')).join('')+'</div></div>','wide')
+ tripSpeak(p.id+'-talk',d.line)
+}
+function tripResponse(ok){
+ const p=place(),d=p.person,q=Q(),line=ok?d.reply:d.correction
+ show('trip-reply',head(ok?'check':'lamp',d.name,ok?'Message received':'Listen again')+'<p class="lang" lang="en">'+line+'</p>'+tripAudio()+'<p class="sub">'+(ok?tripGoal(q,V()):'根据刚才的细节再选一次。')+'</p>'+row(ok?button('trip-repeat','重听问题','radio'):'',continueBtn(ok?'close':'trip-retry',ok?'继续探索':'再试一次')))
+ tripSpeak(p.id+(ok?'-reply':'-wrong'),line)
+}
+function tripNote(i,back=null){
+ const q=Q(),p=V().places[i]
+ if(!back&&!q.read[i]){q.read[i]=true;tripRender()}
+ if(!q.read[i])return
+ show('trip-note',head('note',p.title+' · 手记',p.english)+'<p lang="en" class="lang">'+p.note+'</p>'+tripAudio(true)+'<p class="translate" id="zh" hidden>'+p.translation+'</p>'+row(continueBtn('close',back?'返回':'收好手记')),'',back)
+ tripSpeak(p.id+'-journal',p.note)
+}
+
+function tripBag(){
+ const v=V(),q=Q()
+ const supplies=[1,2].map(i=>{
+   const p=v.places[i]
+   const detail=p.items.slice(0,2).map((w,k)=>found(q,v,i,k)?'<b lang="en">'+w.word+'</b> · '+(k===0?(q.given[3-i]?'已交给':'交给')+' '+v.places[3-i].person.name:crafted(q,v,i)?'已使用':'留在这里'):w.label+' · 待调查').join('<br>')
+   return button('trip-go','<section><h3>'+p.title+' · '+v.products[i-1]+'</h3><p class="bodycopy">'+detail+'</p><p class="sub">'+tripGoal(q,v,i)+'</p></section>',crafted(q,v,i)?'check':'compass','','data-i="'+i+'"')
+ }).join('')
+ const notes=v.places.map((p,i)=>q.read[i]?button('trip-note',p.title,'note','mini','data-i="'+i+'"'):'').join('')
+ show('trip-bag',head('bag','背包与手记',v.english)+'<div class="list">'+supplies+'</div><p class="story bodycopy">'+v.places[0].title+' · '+tripGoal(q,v,0)+'</p><div class="inline">'+(notes||'<span class="sub">翻开桌上的手记就能随时重读。</span>')+'</div>'+row(button('map','地图','map'),continueBtn('close')))
+}
+function tripTrade(){
+ const v=V(),q=Q(),a=q.at,p=place(),w=v.places[3-a].items[0]
+ const options=v.places.slice(1).flatMap(s=>s.items.slice(0,2)).filter(x=>q.uses[x.word])
+ const items=options.map(x=>button('trip-offer',x.word,'bag','plain','data-word="'+x.word+'"')).join('')
+ show('trip-trade',head('gear',p.items[2].label+' · '+p.person.name,'Choose an item')+'<p class="lang" lang="en">'+p.instruction+'</p>'+tripAudio(true)+'<p id="zh" class="translate" hidden>'+p.useHint+'</p><div class="inline materials">'+items+'</div><p id="trade-feedback" class="sub" role="status">'+(q.uses[w.word]?'根据请求选择材料。选错不会损失物品。':'还需要去'+v.places[3-a].title+'带回一件材料。')+'</p>'+row(button('trip-go','前往'+v.places[3-a].title,'compass','plain','data-i="'+(3-a)+'"')))
+ tripSpeak(p.id+'-request',p.instruction)
+}
+function tripOffer(word){
+ const q=Q(),v=V()
+ if(!handOver(q,v,word)){
+   save();$('#trade-feedback').textContent=place().person.name+' 摇了摇头。'+place().useHint
+   return
+ }
+ save();sfx('goal');openQuiz(2)
+}
+function tripGate(fresh=false,message=''){
+ const v=V(),f=v.finale
+ if(fresh){tripAnswer=[];tripTries=0}
+ const hints=v.places.map((p,i)=>button('trip-source',p.title,'note','mini','data-i="'+i+'"')).join('')
+ const choices=f.options.map((x,i)=>button('trip-choice',x,null,'plain'+(tripAnswer.includes(i)?' active':''),'data-i="'+i+'"')).join('')
+ const slots=f.order.map((_,i)=>'<div class="slot '+(tripAnswer[i]!=null?'filled':'')+'">'+(f.options[tripAnswer[i]]??num(i+1))+'</div>').join('')
+ show('trip-gate',head('key',gateTitles[game.route],'Final decision')+'<p lang="en" class="lang">'+f.tip+'</p><div class="inline materials">'+choices+'</div><div class="slots">'+slots+round('trip-undo','backspace','撤回')+'</div><p class="'+(message?'detector':'sub')+'" role="status">'+(message||'按英文要求依次选两项。点下方的地名可查阅手记。')+'</p><div class="inline">'+hints+'</div>'+row(mini('trip-hear','听问题','sound'),tripTries>=2?mini('trip-hint','推理提示','lamp'):'',button('trip-launch',lastAction[game.route],'key','primary',tripAnswer.length===2?'':'disabled')),'lock-panel')
+ tripSpeak(v.id+'-task',f.tip,fresh)
+}
+function tripLaunch(){
+ if(!decide(Q(),V(),tripAnswer)){
+   save();tripTries++;tripAnswer=[]
+   tripGate(false,['再看看船旗的颜色和窗户数量。','选一个风速合适的时段。风从哪边吹来，气球会往哪边去？','先排除巢址太少的地方，再比较船流量和出发时间。'][game.route]);return
+ }
+ tripCinema()
+}
+function tripCinema(){
+ const v=V()
+ dismiss(false);Q().at=0;tripRender(false)
+ sfx('goal');celebrate(22)
+ if(stage.low||stage.reduced){tripEnding();return}
+ document.body.classList.add('departing')
+ $('#foot').innerHTML=button('trip-ending','查看结局','star','plain')
+ stage.pause=false;stage.timeBase=performance.now()*.001
+ flightTimer=setTimeout(()=>{if(special&&V()===v&&document.body.classList.contains('departing'))tripEnding()},3380)
+}
+function tripEnding(){
+ const v=V(),q=Q(),f=v.finale
+ clearTimeout(flightTimer);document.body.classList.remove('departing');tripHud()
+ const precise=known(q,v).filter(x=>!(q.hints[x.word]||q.errors[x.word])).length
+ show('trip-end',head('medal',v.title+' · '+v.badge,'Story complete')+'<div class="loottag">'+ic('star')+' 8 / 8 词 · '+precise+' 词独立拼对</div><p class="lang" lang="en">'+f.line+'</p><p class="bodycopy">'+f.end+'</p><p class="sub">'+f.reason+'</p>'+row(mini('trip-hear','听结局','sound'),!stage.low&&!stage.reduced?mini('trip-cinema','重看','play'):'',button('wordbook','复习词汇','book'),button('home','切换路线','compass','primary')))
+ tripSpeak(v.id+'-final',f.line)
+}
+function tripLearned(){
+ const q=Q()
+ return V().places.flatMap(c=>c.items.map((x,i)=>({...x,c,i,weak:q.hints[x.word]||q.errors[x.word],done:!!q.recalled[x.word]}))).filter(x=>q.uses[x.word])
+}
+function tripClick(a,i,b){
+ switch(a){
+ case 'voyage':enterTrip();break
+ case 'trip-go':enterTrip(i);break
+ case 'trip-answer':{
+   const ok=recordReply(Q(),game.route,i);save()
+   if(ok){sfx('goal');tripRender()}
+   tripResponse(ok);break
+ }
+ case 'trip-repeat':{
+   const p=place()
+   show('trip-repeat',head('radio',p.person.name,p.english)+'<p class="lang" lang="en">'+p.person.line+'</p>'+tripAudio(true)+'<p id="zh" class="translate" hidden>'+p.person.translation+'</p>'+row(continueBtn('close')),'',()=>tripResponse(true))
+   tripSpeak(p.id+'-talk',p.person.line);break
+ }
+ case 'trip-retry':tripTalk();break
+ case 'trip-hear':if(tripTrack)speak(...tripTrack,true);break
+ case 'trip-note':tripNote(i,tripBag);break
+ case 'trip-source':tripNote(i,()=>tripGate());break
+ case 'trip-offer':tripOffer(b.dataset.word);break
+ case 'trip-choice':if(tripAnswer.length===2)tripAnswer=[];tripAnswer.push(i);tripGate();break
+ case 'trip-undo':tripAnswer.pop();tripGate();break
+ case 'trip-hint':tripGate(false,V().finale.reason);break
+ case 'trip-launch':tripLaunch();break
+ case 'trip-ending':tripEnding();break
+ case 'trip-cinema':tripCinema();break
+ }
+}
+
+if(preset>=0&&new URLSearchParams(location.search).get('mode')==='voyage')enterTrip()
+else home()
 $('#loading').hidden=true
