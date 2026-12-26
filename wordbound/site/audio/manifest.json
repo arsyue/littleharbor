@@ -211,6 +211,146 @@
       "text": "wave. A wave carried the bottle to shore.",
       "bytes": 30572
     },
+    "market-radio": {
+      "voice": "af_heart",
+      "speed": 0.86,
+      "duration": 8.98,
+      "text": "Oh no! A gull took the card. Look for a bird with a bell on one leg. Its bell is not blue. Try giving it a little food.",
+      "bytes": 72620
+    },
+    "market-note": {
+      "voice": "af_heart",
+      "speed": 0.86,
+      "duration": 12.555,
+      "text": "Three birds live above my shop. Snow has a blue bell. Salt has a red bell. Pepper has a red hat, but no bell. Please leave the food by the small boat. ,  The baker",
+      "bytes": 101228
+    },
+    "market-q0": {
+      "voice": "af_heart",
+      "speed": 0.86,
+      "duration": 7.73,
+      "text": "I am made of thin strips of wood. I have a handle and an open top. You can carry fruit in me. What am I?",
+      "bytes": 62636
+    },
+    "market-use0": {
+      "voice": "af_heart",
+      "speed": 0.83,
+      "duration": 3.555,
+      "text": "basket. Carry the apples in a basket.",
+      "bytes": 29228
+    },
+    "market-q1": {
+      "voice": "af_heart",
+      "speed": 0.86,
+      "duration": 7.08,
+      "text": "The baker makes me from flour and water. You can cut me into slices and make toast. What am I?",
+      "bytes": 57260
+    },
+    "market-use1": {
+      "voice": "af_heart",
+      "speed": 0.83,
+      "duration": 3.506,
+      "text": "bread. Break the bread into small pieces.",
+      "bytes": 28844
+    },
+    "market-q2": {
+      "voice": "af_heart",
+      "speed": 0.86,
+      "duration": 6.005,
+      "text": "The gull is hungry. Which verb means to give it food? \u201cPlease , blank,  the bird.\u201d",
+      "bytes": 48812
+    },
+    "market-use2": {
+      "voice": "af_heart",
+      "speed": 0.83,
+      "duration": 2.805,
+      "text": "feed. Feed the hungry bird.",
+      "bytes": 23084
+    },
+    "market-q3": {
+      "voice": "af_heart",
+      "speed": 0.86,
+      "duration": 6.205,
+      "text": "Most birds have two of me. A plane has two as well. What is just one of these called?",
+      "bytes": 50348
+    },
+    "market-use3": {
+      "voice": "af_heart",
+      "speed": 0.83,
+      "duration": 3.73,
+      "text": "wing. Salt has a white mark on one wing.",
+      "bytes": 30572
+    },
+    "grotto-radio": {
+      "voice": "af_heart",
+      "speed": 0.86,
+      "duration": 9.63,
+      "text": "Listen for the bell. Walk toward the star first. Next, follow the moon. At the last crossing, go the same way as at the first one.",
+      "bytes": 77804
+    },
+    "grotto-note": {
+      "voice": "af_heart",
+      "speed": 0.86,
+      "duration": 11.58,
+      "text": "The signs in the cave change after dark. Tonight a star means left. A fish means straight ahead. A moon means right. You need three moves to reach the lift.",
+      "bytes": 93356
+    },
+    "grotto-q0": {
+      "voice": "af_heart",
+      "speed": 0.86,
+      "duration": 6.855,
+      "text": "I am a small electric light. Hold me in one hand. I have batteries and a button. What am I?",
+      "bytes": 55532
+    },
+    "grotto-use0": {
+      "voice": "af_heart",
+      "speed": 0.83,
+      "duration": 3.03,
+      "text": "torch. Shine the torch on the wall.",
+      "bytes": 25004
+    },
+    "grotto-q1": {
+      "voice": "af_heart",
+      "speed": 0.86,
+      "duration": 6.18,
+      "text": "I show paths, rivers and towns. You can follow me to find your way. What am I?",
+      "bytes": 50156
+    },
+    "grotto-use1": {
+      "voice": "af_heart",
+      "speed": 0.83,
+      "duration": 3.53,
+      "text": "map. Read the map before you take a path.",
+      "bytes": 29036
+    },
+    "grotto-q2": {
+      "voice": "af_heart",
+      "speed": 0.86,
+      "duration": 6.88,
+      "text": "The wheel is stuck. Grab it and move it round. Which verb fits? \u201c, blank,  the wheel to the right.\u201d",
+      "bytes": 55724
+    },
+    "grotto-use2": {
+      "voice": "af_heart",
+      "speed": 0.83,
+      "duration": 2.906,
+      "text": "turn. Turn the wheel to the right.",
+      "bytes": 24044
+    },
+    "grotto-q3": {
+      "voice": "af_heart",
+      "speed": 0.86,
+      "duration": 6.755,
+      "text": "I am a dark shape on the ground. I appear when you stand between a light and the ground. What am I?",
+      "bytes": 54764
+    },
+    "grotto-use3": {
+      "voice": "af_heart",
+      "speed": 0.83,
+      "duration": 3.38,
+      "text": "shadow. My shadow moves when I walk.",
+      "bytes": 27692
+    },
     "beacon-radio": {
       "voice": "af_heart",
       "speed": 0.86,
@@ -491,6 +631,146 @@
       "text": "altitude. The air is thin at this altitude.",
       "bytes": 35372
     },
+    "wind-radio": {
+      "voice": "af_sarah",
+      "speed": 0.905,
+      "duration": 10.48,
+      "text": "Elin speaking. One of the roof panels has come loose. Avoid any passage facing the wind. Of the other two, take the one with a working handrail.",
+      "bytes": 84524
+    },
+    "wind-note": {
+      "voice": "af_sarah",
+      "speed": 0.905,
+      "duration": 16.28,
+      "text": "Maintenance log. The wind is coming from the northwest. Passage Ash faces northwest and has a new handrail. Birch faces south but its handrail is under repair. Cedar faces east and passed every safety check this morning.",
+      "bytes": 130988
+    },
+    "wind-q0": {
+      "voice": "af_sarah",
+      "speed": 0.905,
+      "duration": 7.805,
+      "text": "A weather vane tells us where the wind comes from. Complete the label. \u201cWind , blank, , measured in degrees.\u201d",
+      "bytes": 63212
+    },
+    "wind-use0": {
+      "voice": "af_sarah",
+      "speed": 0.875,
+      "duration": 3.98,
+      "text": "direction. The wind has changed direction.",
+      "bytes": 32492
+    },
+    "wind-q1": {
+      "voice": "af_sarah",
+      "speed": 0.905,
+      "duration": 7.505,
+      "text": "The cups spin faster as the wind grows stronger. Which quantity do they measure in metres per second?",
+      "bytes": 60716
+    },
+    "wind-use1": {
+      "voice": "af_sarah",
+      "speed": 0.875,
+      "duration": 4.13,
+      "text": "speed. The instrument records the wind speed.",
+      "bytes": 33836
+    },
+    "wind-q2": {
+      "voice": "af_sarah",
+      "speed": 0.905,
+      "duration": 8.105,
+      "text": "The pointer is slightly off. Make a small change to its position. \u201cPlease , blank,  the pointer by two degrees.\u201d",
+      "bytes": 65516
+    },
+    "wind-use2": {
+      "voice": "af_sarah",
+      "speed": 0.875,
+      "duration": 4.106,
+      "text": "adjust. Adjust the pointer by two degrees.",
+      "bytes": 33644
+    },
+    "wind-q3": {
+      "voice": "af_sarah",
+      "speed": 0.905,
+      "duration": 5.755,
+      "text": "Which noun means a statement about what the weather is likely to be like tomorrow?",
+      "bytes": 46700
+    },
+    "wind-use3": {
+      "voice": "af_sarah",
+      "speed": 0.875,
+      "duration": 4.755,
+      "text": "forecast. The weather forecast promises a clear night.",
+      "bytes": 38828
+    },
+    "clock-radio": {
+      "voice": "af_sarah",
+      "speed": 0.905,
+      "duration": 11.98,
+      "text": "Our clock is four minutes slow. The times in my notebook were copied from its face. Select the true time of the second observation, then choose the true time of the final one.",
+      "bytes": 96620
+    },
+    "clock-note": {
+      "voice": "af_sarah",
+      "speed": 0.905,
+      "duration": 15.705,
+      "text": "There were exactly three observations tonight. The first reading was eight minutes past nine. The second was fifteen minutes past nine. The last was twenty-six minutes past nine. Use the same correction for all three entries.",
+      "bytes": 126380
+    },
+    "clock-q0": {
+      "voice": "af_sarah",
+      "speed": 0.905,
+      "duration": 8.655,
+      "text": "The clock goes tick, tock, tick, tock. Which noun describes the regular pattern of these sounds, also heard in music?",
+      "bytes": 69932
+    },
+    "clock-use0": {
+      "voice": "af_sarah",
+      "speed": 0.875,
+      "duration": 4.28,
+      "text": "rhythm. A steady rhythm helps us test the clock.",
+      "bytes": 34988
+    },
+    "clock-q1": {
+      "voice": "af_sarah",
+      "speed": 0.905,
+      "duration": 7.73,
+      "text": "Choose a noun for a heavy object hung on a chain to drive the clock. \u201cAttach a small , blank,  to the chain.\u201d",
+      "bytes": 62636
+    },
+    "clock-use1": {
+      "voice": "af_sarah",
+      "speed": 0.875,
+      "duration": 3.805,
+      "text": "weight. A brass weight hangs from a chain.",
+      "bytes": 31148
+    },
+    "clock-q2": {
+      "voice": "af_sarah",
+      "speed": 0.905,
+      "duration": 8.255,
+      "text": "The left side is too low. Move the brass piece until both sides are level. \u201c, blank,  the two sides of the mechanism.\u201d",
+      "bytes": 66668
+    },
+    "clock-use2": {
+      "voice": "af_sarah",
+      "speed": 0.875,
+      "duration": 4.355,
+      "text": "balance. Balance the two sides of the mechanism.",
+      "bytes": 35564
+    },
+    "clock-q3": {
+      "voice": "af_sarah",
+      "speed": 0.905,
+      "duration": 7.13,
+      "text": "A reading that matches the true value is free from error. Which adjective describes such a reading?",
+      "bytes": 57836
+    },
+    "clock-use3": {
+      "voice": "af_sarah",
+      "speed": 0.875,
+      "duration": 4.255,
+      "text": "accurate. The clock now gives an accurate reading.",
+      "bytes": 34796
+    },
     "dome-radio": {
       "voice": "af_sarah",
       "speed": 0.905,
@@ -770,6 +1050,146 @@
       "duration": 4.33,
       "text": "interval. The interval between calls is six seconds.",
       "bytes": 35372
+    },
+    "reef-radio": {
+      "voice": "af_bella",
+      "speed": 0.95,
+      "duration": 13.23,
+      "text": "Ada here. The recording alone cannot tell us why the whales came here. Check the feeding grounds. Select a site where the prey count at least doubled while the water temperature remained unchanged.",
+      "bytes": 106604
+    },
+    "reef-note": {
+      "voice": "af_bella",
+      "speed": 0.95,
+      "duration": 19.405,
+      "text": "Each survey used an identical camera for ten minutes. At Amber, the count rose from twelve to twenty-four as the water warmed. At Indigo, it rose from nine to nineteen at a constant temperature. At Coral, it rose from fifteen to twenty-eight with no change in temperature.",
+      "bytes": 155948
+    },
+    "reef-q0": {
+      "voice": "af_bella",
+      "speed": 0.95,
+      "duration": 10.53,
+      "text": "In ecology, the number of individuals of a species in an area is its local , blank, . Supply a noun that also suggests plentiful supply.",
+      "bytes": 84908
+    },
+    "reef-use0": {
+      "voice": "af_bella",
+      "speed": 0.9199999999999999,
+      "duration": 4.68,
+      "text": "abundance. The abundance of prey increased near the reef.",
+      "bytes": 38060
+    },
+    "reef-q1": {
+      "voice": "af_bella",
+      "speed": 0.95,
+      "duration": 7.98,
+      "text": "We need a comparison with no shift in water temperature. \u201cThroughout this survey, the temperature remained , blank, .\u201d",
+      "bytes": 64556
+    },
+    "reef-use1": {
+      "voice": "af_bella",
+      "speed": 0.9199999999999999,
+      "duration": 5.205,
+      "text": "constant. The temperature remained constant during both surveys.",
+      "bytes": 42284
+    },
+    "reef-q2": {
+      "voice": "af_bella",
+      "speed": 0.95,
+      "duration": 9.68,
+      "text": "A description such as \u201cmore prey\u201d is too vague. Express the change numerically. Which verb fits? \u201cWe need to , blank,  the increase.\u201d",
+      "bytes": 78188
+    },
+    "reef-use2": {
+      "voice": "af_bella",
+      "speed": 0.9199999999999999,
+      "duration": 5.105,
+      "text": "quantify. We used the camera records to quantify the increase.",
+      "bytes": 41516
+    },
+    "reef-q3": {
+      "voice": "af_bella",
+      "speed": 0.95,
+      "duration": 9.005,
+      "text": "After a severe disturbance, the reef quickly recovered. Which adjective describes a system that can bounce back after damage?",
+      "bytes": 72812
+    },
+    "reef-use3": {
+      "voice": "af_bella",
+      "speed": 0.9199999999999999,
+      "duration": 4.38,
+      "text": "resilient. The reef proved remarkably resilient.",
+      "bytes": 35756
+    },
+    "vent-radio": {
+      "voice": "af_bella",
+      "speed": 0.95,
+      "duration": 13.98,
+      "text": "That cable belongs to an independent buoy. Use the reference sample taken before the vent opened. Then select the first later sample that falls within one unit of the reference, including the limits.",
+      "bytes": 112556
+    },
+    "vent-note": {
+      "voice": "af_bella",
+      "speed": 0.95,
+      "duration": 16.755,
+      "text": "The samples are listed in chronological order. Jade measured ten just before the vent opened. Flint rose to eighteen. Opal fell to twelve. Pearl registered eleven. Quartz returned to ten. Heat from the vent can distort readings.",
+      "bytes": 134828
+    },
+    "vent-q0": {
+      "voice": "af_bella",
+      "speed": 0.95,
+      "duration": 10.255,
+      "text": "Unwanted particles have entered a sealed sample and may make the results unreliable. What noun describes the introduction of these impurities?",
+      "bytes": 82796
+    },
+    "vent-use0": {
+      "voice": "af_bella",
+      "speed": 0.9199999999999999,
+      "duration": 5.58,
+      "text": "contamination. The scientists tested the sample for contamination.",
+      "bytes": 45356
+    },
+    "vent-q1": {
+      "voice": "af_bella",
+      "speed": 0.95,
+      "duration": 11.855,
+      "text": "We recorded a value before conditions changed. It will be the starting point against which later measurements are compared. Give the research term for this initial reference level.",
+      "bytes": 95468
+    },
+    "vent-use1": {
+      "voice": "af_bella",
+      "speed": 0.9199999999999999,
+      "duration": 4.605,
+      "text": "baseline. The first measurement established a baseline.",
+      "bytes": 37484
+    },
+    "vent-q2": {
+      "voice": "af_bella",
+      "speed": 0.95,
+      "duration": 9.03,
+      "text": "The buoy signal is mixed with noise from the vent. \u201cWe must , blank,  the signal from the surrounding noise before analysing it.\u201d",
+      "bytes": 73004
+    },
+    "vent-use2": {
+      "voice": "af_bella",
+      "speed": 0.9199999999999999,
+      "duration": 4.58,
+      "text": "isolate. Isolate the signal from the background noise.",
+      "bytes": 37292
+    },
+    "vent-q3": {
+      "voice": "af_bella",
+      "speed": 0.95,
+      "duration": 9.655,
+      "text": "One value departs sharply from the established pattern. Which noun describes this unusual observation that warrants investigation?",
+      "bytes": 77996
+    },
+    "vent-use3": {
+      "voice": "af_bella",
+      "speed": 0.9199999999999999,
+      "duration": 5.08,
+      "text": "anomaly. The team investigated the anomaly in the readings.",
+      "bytes": 41324
     },
     "vault-radio": {
       "voice": "af_bella",

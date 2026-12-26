@@ -7,7 +7,7 @@
       "objects": 5,
       "meshes": 820,
       "samples": 24,
-      "seconds": 23.6,
+      "seconds": 35.6,
       "resolution": [
         1280,
         1280
@@ -18,7 +18,7 @@
       "objects": 5,
       "meshes": 695,
       "samples": 24,
-      "seconds": 24.3,
+      "seconds": 36.3,
       "resolution": [
         1280,
         1280
@@ -29,7 +29,7 @@
       "objects": 4,
       "meshes": 953,
       "samples": 24,
-      "seconds": 24.6,
+      "seconds": 36.9,
       "resolution": [
         1280,
         1280
@@ -40,7 +40,7 @@
       "objects": 7,
       "meshes": 313,
       "samples": 12,
-      "seconds": 6.1,
+      "seconds": 9.1,
       "resolution": [
         864,
         648
@@ -51,7 +51,7 @@
       "objects": 7,
       "meshes": 780,
       "samples": 12,
-      "seconds": 6.1,
+      "seconds": 9.1,
       "resolution": [
         864,
         648
@@ -62,7 +62,18 @@
       "objects": 7,
       "meshes": 351,
       "samples": 12,
-      "seconds": 4.6,
+      "seconds": 6.9,
+      "resolution": [
+        864,
+        648
+      ]
+    },
+    {
+      "name": "clock",
+      "objects": 7,
+      "meshes": 888,
+      "samples": 12,
+      "seconds": 9.3,
       "resolution": [
         864,
         648
@@ -73,7 +84,7 @@
       "objects": 8,
       "meshes": 535,
       "samples": 12,
-      "seconds": 4.8,
+      "seconds": 7.0,
       "resolution": [
         864,
         648
@@ -84,7 +95,7 @@
       "objects": 8,
       "meshes": 474,
       "samples": 12,
-      "seconds": 4.6,
+      "seconds": 6.8,
       "resolution": [
         864,
         648
@@ -95,7 +106,7 @@
       "objects": 7,
       "meshes": 364,
       "samples": 12,
-      "seconds": 4.7,
+      "seconds": 7.0,
       "resolution": [
         864,
         648
@@ -106,7 +117,29 @@
       "objects": 7,
       "meshes": 691,
       "samples": 12,
-      "seconds": 5.4,
+      "seconds": 8.0,
+      "resolution": [
+        864,
+        648
+      ]
+    },
+    {
+      "name": "grotto",
+      "objects": 7,
+      "meshes": 360,
+      "samples": 12,
+      "seconds": 8.1,
+      "resolution": [
+        864,
+        648
+      ]
+    },
+    {
+      "name": "market",
+      "objects": 8,
+      "meshes": 516,
+      "samples": 12,
+      "seconds": 8.5,
       "resolution": [
         864,
         648
@@ -117,7 +150,7 @@
       "objects": 7,
       "meshes": 592,
       "samples": 12,
-      "seconds": 6.3,
+      "seconds": 9.2,
       "resolution": [
         864,
         648
@@ -128,7 +161,18 @@
       "objects": 7,
       "meshes": 340,
       "samples": 12,
-      "seconds": 6.3,
+      "seconds": 9.4,
+      "resolution": [
+        864,
+        648
+      ]
+    },
+    {
+      "name": "reef",
+      "objects": 7,
+      "meshes": 859,
+      "samples": 12,
+      "seconds": 8.4,
       "resolution": [
         864,
         648
@@ -139,7 +183,7 @@
       "objects": 7,
       "meshes": 374,
       "samples": 12,
-      "seconds": 6.4,
+      "seconds": 9.8,
       "resolution": [
         864,
         648
@@ -150,7 +194,7 @@
       "objects": 7,
       "meshes": 253,
       "samples": 12,
-      "seconds": 4.8,
+      "seconds": 7.0,
       "resolution": [
         864,
         648
@@ -161,7 +205,29 @@
       "objects": 7,
       "meshes": 375,
       "samples": 12,
-      "seconds": 6.3,
+      "seconds": 9.4,
+      "resolution": [
+        864,
+        648
+      ]
+    },
+    {
+      "name": "vent",
+      "objects": 7,
+      "meshes": 609,
+      "samples": 12,
+      "seconds": 7.8,
+      "resolution": [
+        864,
+        648
+      ]
+    },
+    {
+      "name": "wind",
+      "objects": 7,
+      "meshes": 472,
+      "samples": 12,
+      "seconds": 7.6,
       "resolution": [
         864,
         648
