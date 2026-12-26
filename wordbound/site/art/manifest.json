@@ -1,0 +1,171 @@
+{
+  "engine": "Blender Cycles",
+  "version": "4.3.0",
+  "scenes": [
+    {
+      "name": "cover0",
+      "objects": 5,
+      "meshes": 820,
+      "samples": 24,
+      "seconds": 23.6,
+      "resolution": [
+        1280,
+        1280
+      ]
+    },
+    {
+      "name": "cover1",
+      "objects": 5,
+      "meshes": 695,
+      "samples": 24,
+      "seconds": 24.3,
+      "resolution": [
+        1280,
+        1280
+      ]
+    },
+    {
+      "name": "cover2",
+      "objects": 4,
+      "meshes": 953,
+      "samples": 24,
+      "seconds": 24.6,
+      "resolution": [
+        1280,
+        1280
+      ]
+    },
+    {
+      "name": "airlock",
+      "objects": 7,
+      "meshes": 313,
+      "samples": 12,
+      "seconds": 6.1,
+      "resolution": [
+        864,
+        648
+      ]
+    },
+    {
+      "name": "archive",
+      "objects": 7,
+      "meshes": 780,
+      "samples": 12,
+      "seconds": 6.1,
+      "resolution": [
+        864,
+        648
+      ]
+    },
+    {
+      "name": "beacon",
+      "objects": 7,
+      "meshes": 351,
+      "samples": 12,
+      "seconds": 4.6,
+      "resolution": [
+        864,
+        648
+      ]
+    },
+    {
+      "name": "creek",
+      "objects": 8,
+      "meshes": 535,
+      "samples": 12,
+      "seconds": 4.8,
+      "resolution": [
+        864,
+        648
+      ]
+    },
+    {
+      "name": "dock",
+      "objects": 8,
+      "meshes": 474,
+      "samples": 12,
+      "seconds": 4.6,
+      "resolution": [
+        864,
+        648
+      ]
+    },
+    {
+      "name": "dome",
+      "objects": 7,
+      "meshes": 364,
+      "samples": 12,
+      "seconds": 4.7,
+      "resolution": [
+        864,
+        648
+      ]
+    },
+    {
+      "name": "garden",
+      "objects": 7,
+      "meshes": 691,
+      "samples": 12,
+      "seconds": 5.4,
+      "resolution": [
+        864,
+        648
+      ]
+    },
+    {
+      "name": "post",
+      "objects": 7,
+      "meshes": 592,
+      "samples": 12,
+      "seconds": 6.3,
+      "resolution": [
+        864,
+        648
+      ]
+    },
+    {
+      "name": "power",
+      "objects": 7,
+      "meshes": 340,
+      "samples": 12,
+      "seconds": 6.3,
+      "resolution": [
+        864,
+        648
+      ]
+    },
+    {
+      "name": "sonar",
+      "objects": 7,
+      "meshes": 374,
+      "samples": 12,
+      "seconds": 6.4,
+      "resolution": [
+        864,
+        648
+      ]
+    },
+    {
+      "name": "tram",
+      "objects": 7,
+      "meshes": 253,
+      "samples": 12,
+      "seconds": 4.8,
+      "resolution": [
+        864,
+        648
+      ]
+    },
+    {
+      "name": "vault",
+      "objects": 7,
+      "meshes": 375,
+      "samples": 12,
+      "seconds": 6.3,
+      "resolution": [
+        864,
+        648
+      ]
+    }
+  ]
+}

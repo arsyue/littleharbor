@@ -1,0 +1,845 @@
+{
+  "engine": "Kokoro-82M",
+  "clips": {
+    "post-radio": {
+      "voice": "af_heart",
+      "speed": 0.86,
+      "duration": 9.93,
+      "text": "Mira here. I dropped the key down the drain. The key is brass, but the ring is iron. Look for the box between the red one and the blue one.",
+      "bytes": 80108
+    },
+    "post-note": {
+      "voice": "af_heart",
+      "speed": 0.86,
+      "duration": 13.855,
+      "text": "The last mail boat is lost in the fog. I put a letter from the captain in one of our three boxes. From left to right, the boxes are red, green and blue. Bring it to the lighthouse. ,  Mira",
+      "bytes": 111596
+    },
+    "post-q0": {
+      "voice": "af_heart",
+      "speed": 0.86,
+      "duration": 5.98,
+      "text": "The tool has two poles. It pulls iron towards it without touching it. What is it?",
+      "bytes": 48620
+    },
+    "post-use0": {
+      "voice": "af_heart",
+      "speed": 0.83,
+      "duration": 3.88,
+      "text": "magnet. A magnet can pick up the iron ring.",
+      "bytes": 31724
+    },
+    "post-q1": {
+      "voice": "af_heart",
+      "speed": 0.86,
+      "duration": 6.555,
+      "text": "I am long and strong. You can tie a knot in me. Use me to lower a tool into the drain.",
+      "bytes": 53228
+    },
+    "post-use1": {
+      "voice": "af_heart",
+      "speed": 0.83,
+      "duration": 3.005,
+      "text": "rope. Tie the rope to the magnet.",
+      "bytes": 24812
+    },
+    "post-q2": {
+      "voice": "af_heart",
+      "speed": 0.86,
+      "duration": 5.805,
+      "text": "The magnet has caught the ring. Do the opposite of push. What should you do to the rope?",
+      "bytes": 47084
+    },
+    "post-use2": {
+      "voice": "af_heart",
+      "speed": 0.83,
+      "duration": 3.38,
+      "text": "pull. Pull the rope slowly to lift the key.",
+      "bytes": 27692
+    },
+    "post-q3": {
+      "voice": "af_heart",
+      "speed": 0.86,
+      "duration": 6.405,
+      "text": "I go in the corner of an envelope. I show that the sender has paid for the letter to travel.",
+      "bytes": 51884
+    },
+    "post-use3": {
+      "voice": "af_heart",
+      "speed": 0.83,
+      "duration": 3.03,
+      "text": "stamp. Put a stamp on the envelope.",
+      "bytes": 25004
+    },
+    "creek-radio": {
+      "voice": "af_heart",
+      "speed": 0.86,
+      "duration": 7.83,
+      "text": "Do you see the windmill? Cross the bridge, then take the path with a tree. Stay away from the road with two trees.",
+      "bytes": 63404
+    },
+    "creek-note": {
+      "voice": "af_heart",
+      "speed": 0.86,
+      "duration": 11.43,
+      "text": "Three paths go down the hill. The north path has two trees. The west path has one tree. The east path has only stones. The tide is coming in fast.",
+      "bytes": 92204
+    },
+    "creek-q0": {
+      "voice": "af_heart",
+      "speed": 0.86,
+      "duration": 5.53,
+      "text": "The missing boards came from a tree. What material do we need to make new ones?",
+      "bytes": 44972
+    },
+    "creek-use0": {
+      "voice": "af_heart",
+      "speed": 0.83,
+      "duration": 3.105,
+      "text": "wood. The bridge is made of wood.",
+      "bytes": 25580
+    },
+    "creek-q1": {
+      "voice": "af_heart",
+      "speed": 0.86,
+      "duration": 5.93,
+      "text": "My head is heavy and my handle is long. People use me to hit nails into wood.",
+      "bytes": 48236
+    },
+    "creek-use1": {
+      "voice": "af_heart",
+      "speed": 0.83,
+      "duration": 3.555,
+      "text": "hammer. Use a hammer to drive in the nails.",
+      "bytes": 29228
+    },
+    "creek-q2": {
+      "voice": "af_heart",
+      "speed": 0.86,
+      "duration": 9.055,
+      "text": "The bridge is broken. We have the boards and the tools. Complete the instruction. \u201cWe must , blank,  the bridge before we cross.\u201d",
+      "bytes": 73196
+    },
+    "creek-use2": {
+      "voice": "af_heart",
+      "speed": 0.83,
+      "duration": 3.805,
+      "text": "repair. We can repair the bridge before dark.",
+      "bytes": 31148
+    },
+    "creek-q3": {
+      "voice": "af_heart",
+      "speed": 0.86,
+      "duration": 6.255,
+      "text": "I grow on a branch. I am green in summer and often turn yellow in autumn. What am I?",
+      "bytes": 50732
+    },
+    "creek-use3": {
+      "voice": "af_heart",
+      "speed": 0.83,
+      "duration": 3.48,
+      "text": "leaf. A yellow leaf fell onto my letter.",
+      "bytes": 28460
+    },
+    "dock-radio": {
+      "voice": "af_heart",
+      "speed": 0.86,
+      "duration": 7.505,
+      "text": "Willow has no engine. You will have to row. When you leave, pass the bell first. Keep the rocks for last.",
+      "bytes": 60716
+    },
+    "dock-note": {
+      "voice": "af_heart",
+      "speed": 0.86,
+      "duration": 8.98,
+      "text": "There are three marks on the captain\u2019s chart. The white buoy is between the bell and the rocks. Pass all three before you head out to sea.",
+      "bytes": 72620
+    },
+    "dock-q0": {
+      "voice": "af_heart",
+      "speed": 0.86,
+      "duration": 7.106,
+      "text": "I am a long wooden tool with a flat end. Put me in the water and pull to move the boat. Name one.",
+      "bytes": 57644
+    },
+    "dock-use0": {
+      "voice": "af_heart",
+      "speed": 0.83,
+      "duration": 3.405,
+      "text": "oar. The sailor pulled hard on the oar.",
+      "bytes": 27884
+    },
+    "dock-q1": {
+      "voice": "af_heart",
+      "speed": 0.86,
+      "duration": 5.655,
+      "text": "My needle points north. I help sailors find their way when they cannot see land.",
+      "bytes": 45932
+    },
+    "dock-use1": {
+      "voice": "af_heart",
+      "speed": 0.83,
+      "duration": 3.555,
+      "text": "compass. The compass shows us where north is.",
+      "bytes": 29228
+    },
+    "dock-q2": {
+      "voice": "af_heart",
+      "speed": 0.86,
+      "duration": 8.105,
+      "text": "There is no wind and no engine. Use the oars. Complete the sentence. \u201cWe must , blank,  across the bay.\u201d",
+      "bytes": 65516
+    },
+    "dock-use2": {
+      "voice": "af_heart",
+      "speed": 0.83,
+      "duration": 3.28,
+      "text": "row. We row across the bay together.",
+      "bytes": 26924
+    },
+    "dock-q3": {
+      "voice": "af_heart",
+      "speed": 0.86,
+      "duration": 5.73,
+      "text": "Wind makes me rise and fall on the sea. I can break on the beach. What am I?",
+      "bytes": 46508
+    },
+    "dock-use3": {
+      "voice": "af_heart",
+      "speed": 0.83,
+      "duration": 3.73,
+      "text": "wave. A wave carried the bottle to shore.",
+      "bytes": 30572
+    },
+    "beacon-radio": {
+      "voice": "af_heart",
+      "speed": 0.86,
+      "duration": 7.23,
+      "text": "The captain can see you now. Give him the night signal. A long flash must come between two short ones.",
+      "bytes": 58604
+    },
+    "beacon-note": {
+      "voice": "af_heart",
+      "speed": 0.86,
+      "duration": 12.28,
+      "text": "Signal book. A short flash lasts one second. A long flash lasts three. The captain once told me, \u201cEvery letter is a little light. Never let the last one go out.\u201d",
+      "bytes": 98924
+    },
+    "beacon-q0": {
+      "voice": "af_heart",
+      "speed": 0.86,
+      "duration": 7.73,
+      "text": "This old lamp has no wires. It burns a thick liquid that floats on water. What fuel goes inside?",
+      "bytes": 62636
+    },
+    "beacon-use0": {
+      "voice": "af_heart",
+      "speed": 0.83,
+      "duration": 2.88,
+      "text": "oil. Fill the lamp with oil.",
+      "bytes": 23660
+    },
+    "beacon-q1": {
+      "voice": "af_heart",
+      "speed": 0.86,
+      "duration": 7.155,
+      "text": "Stand in front of me and you will see your own face. Put me behind the lamp to send its light out to sea.",
+      "bytes": 58028
+    },
+    "beacon-use1": {
+      "voice": "af_heart",
+      "speed": 0.83,
+      "duration": 3.58,
+      "text": "mirror. A mirror sends the light out to sea.",
+      "bytes": 29420
+    },
+    "beacon-q2": {
+      "voice": "af_heart",
+      "speed": 0.86,
+      "duration": 7.03,
+      "text": "The lamp is ready. Complete the last order. \u201cPlease , blank,  the lamp so the ship can find us.\u201d",
+      "bytes": 56876
+    },
+    "beacon-use2": {
+      "voice": "af_heart",
+      "speed": 0.83,
+      "duration": 3.93,
+      "text": "light. Light the lamp before the fog gets thicker.",
+      "bytes": 32108
+    },
+    "beacon-q3": {
+      "voice": "af_heart",
+      "speed": 0.86,
+      "duration": 4.93,
+      "text": "I am light and soft. A bird has many of me on its wings.",
+      "bytes": 40172
+    },
+    "beacon-use3": {
+      "voice": "af_heart",
+      "speed": 0.83,
+      "duration": 3.38,
+      "text": "feather. A white feather lay on the stairs.",
+      "bytes": 27692
+    },
+    "archive-radio": {
+      "voice": "af_sarah",
+      "speed": 0.905,
+      "duration": 11.58,
+      "text": "This is Elin at Meridian Peak. Someone removed a page from the winter log. Check the drawer directly below the one that holds the maps. The bottom drawer is empty.",
+      "bytes": 93356
+    },
+    "archive-note": {
+      "voice": "af_sarah",
+      "speed": 0.905,
+      "duration": 12.405,
+      "text": "Cabinet inventory, top to bottom. A holds old portraits. B holds maps. C holds letters. D holds nothing. The missing chart is thin enough to hide inside a letter.",
+      "bytes": 99884
+    },
+    "archive-q0": {
+      "voice": "af_sarah",
+      "speed": 0.905,
+      "duration": 7.655,
+      "text": "An alphabetical list at the back of a book tells you which pages mention a subject. What is this list called?",
+      "bytes": 61868
+    },
+    "archive-use0": {
+      "voice": "af_sarah",
+      "speed": 0.875,
+      "duration": 4.38,
+      "text": "index. The index lists every star by name.",
+      "bytes": 35756
+    },
+    "archive-q1": {
+      "voice": "af_sarah",
+      "speed": 0.905,
+      "duration": 8.455,
+      "text": "I am a curved piece of glass that bends light. A camera, a telescope and a magnifying glass all contain one.",
+      "bytes": 68396
+    },
+    "archive-use1": {
+      "voice": "af_sarah",
+      "speed": 0.875,
+      "duration": 4.83,
+      "text": "lens. A curved lens makes the tiny marks visible.",
+      "bytes": 39404
+    },
+    "archive-q2": {
+      "voice": "af_sarah",
+      "speed": 0.905,
+      "duration": 8.805,
+      "text": "The torn edges match. Complete the instruction with a verb meaning bring together. \u201c, blank,  the two halves to form one chart.\u201d",
+      "bytes": 71084
+    },
+    "archive-use2": {
+      "voice": "af_sarah",
+      "speed": 0.875,
+      "duration": 4.155,
+      "text": "combine. Combine the two halves to read the chart.",
+      "bytes": 34028
+    },
+    "archive-q3": {
+      "voice": "af_sarah",
+      "speed": 0.905,
+      "duration": 6.83,
+      "text": "A reader can write notes in me. I am the blank strip between the text and the edge of a page.",
+      "bytes": 55340
+    },
+    "archive-use3": {
+      "voice": "af_sarah",
+      "speed": 0.875,
+      "duration": 4.305,
+      "text": "margin. Elin drew a small star in the margin.",
+      "bytes": 35180
+    },
+    "garden-radio": {
+      "voice": "af_sarah",
+      "speed": 0.905,
+      "duration": 9.955,
+      "text": "The silver flower opens after sunset. Give it the middle amount of water, then choose the coolest safe temperature. Do not freeze the roots.",
+      "bytes": 80300
+    },
+    "garden-note": {
+      "voice": "af_sarah",
+      "speed": 0.905,
+      "duration": 12.055,
+      "text": "Care card. Water settings are low, medium and high. The plant survives at temperatures from eight to sixteen degrees. Its blue petals carry the code for the cable car.",
+      "bytes": 97196
+    },
+    "garden-q0": {
+      "voice": "af_sarah",
+      "speed": 0.905,
+      "duration": 7.88,
+      "text": "The soil is dry. It needs a small amount of water held inside it. What noun describes this dampness?",
+      "bytes": 63788
+    },
+    "garden-use0": {
+      "voice": "af_sarah",
+      "speed": 0.875,
+      "duration": 4.48,
+      "text": "moisture. The soil needs enough moisture for the roots.",
+      "bytes": 36524
+    },
+    "garden-q1": {
+      "voice": "af_sarah",
+      "speed": 0.905,
+      "duration": 6.48,
+      "text": "The display reads twelve degrees Celsius. Which physical quantity is being measured?",
+      "bytes": 52460
+    },
+    "garden-use1": {
+      "voice": "af_sarah",
+      "speed": 0.875,
+      "duration": 4.63,
+      "text": "temperature. Check the temperature before opening the roof.",
+      "bytes": 37676
+    },
+    "garden-q2": {
+      "voice": "af_sarah",
+      "speed": 0.905,
+      "duration": 8.88,
+      "text": "The glasshouse is too warm. Open the roof to let fresh air circulate. Which verb means to supply a room with fresh air?",
+      "bytes": 71660
+    },
+    "garden-use2": {
+      "voice": "af_sarah",
+      "speed": 0.875,
+      "duration": 4.68,
+      "text": "ventilate. Ventilate the glasshouse to cool the air.",
+      "bytes": 38060
+    },
+    "garden-q3": {
+      "voice": "af_sarah",
+      "speed": 0.905,
+      "duration": 6.33,
+      "text": "Roots take water in from the soil. Which verb means to take a liquid into a material?",
+      "bytes": 51308
+    },
+    "garden-use3": {
+      "voice": "af_sarah",
+      "speed": 0.875,
+      "duration": 4.255,
+      "text": "absorb. Roots absorb water from the soil.",
+      "bytes": 34796
+    },
+    "tram-radio": {
+      "voice": "af_sarah",
+      "speed": 0.905,
+      "duration": 9.105,
+      "text": "The crossing takes twelve minutes. We must be off the cable before the wind picks up at six thirty. Take the latest safe departure.",
+      "bytes": 73580
+    },
+    "tram-note": {
+      "voice": "af_sarah",
+      "speed": 0.905,
+      "duration": 12.455,
+      "text": "Maintenance report. The last three cars leave at six o\u2019clock, six fifteen and six twenty. A loose cable triggered the emergency brake. Inspect both ends before departure.",
+      "bytes": 100268
+    },
+    "tram-q0": {
+      "voice": "af_sarah",
+      "speed": 0.905,
+      "duration": 8.23,
+      "text": "A rope runs around a wheel with a groove. The wheel changes the direction of the pulling force. What is this device?",
+      "bytes": 66476
+    },
+    "tram-use0": {
+      "voice": "af_sarah",
+      "speed": 0.875,
+      "duration": 4.205,
+      "text": "pulley. A pulley guides the cable over the cliff.",
+      "bytes": 34412
+    },
+    "tram-q1": {
+      "voice": "af_sarah",
+      "speed": 0.905,
+      "duration": 7.58,
+      "text": "A stretched cable pulls on its supports. What do we call the pulling force carried by a tight rope or cable?",
+      "bytes": 61292
+    },
+    "tram-use1": {
+      "voice": "af_sarah",
+      "speed": 0.875,
+      "duration": 4.455,
+      "text": "tension. Too little tension makes the cable sag.",
+      "bytes": 36332
+    },
+    "tram-q2": {
+      "voice": "af_sarah",
+      "speed": 0.905,
+      "duration": 7.605,
+      "text": "The safety check is complete. Do the opposite of applying the brake. \u201c, blank,  the brake so the car can move.\u201d",
+      "bytes": 61484
+    },
+    "tram-use2": {
+      "voice": "af_sarah",
+      "speed": 0.875,
+      "duration": 4.28,
+      "text": "release. Release the brake after the safety check.",
+      "bytes": 34988
+    },
+    "tram-q3": {
+      "voice": "af_sarah",
+      "speed": 0.905,
+      "duration": 7.48,
+      "text": "The ticket says three thousand two hundred metres above sea level. What word means height above sea level?",
+      "bytes": 60524
+    },
+    "tram-use3": {
+      "voice": "af_sarah",
+      "speed": 0.875,
+      "duration": 4.33,
+      "text": "altitude. The air is thin at this altitude.",
+      "bytes": 35372
+    },
+    "dome-radio": {
+      "voice": "af_sarah",
+      "speed": 0.905,
+      "duration": 9.28,
+      "text": "Follow the comet from the faintest point to the brightest. Remember, in this star catalogue a smaller number means a brighter object.",
+      "bytes": 74924
+    },
+    "dome-note": {
+      "voice": "af_sarah",
+      "speed": 0.905,
+      "duration": 14.83,
+      "text": "Observation record. The comet appears near three stars in one minute. Lyra is marked two, Vega is marked one, and Mira is marked five. Our guide names are local code names, not the official star names.",
+      "bytes": 119276
+    },
+    "dome-q0": {
+      "voice": "af_sarah",
+      "speed": 0.905,
+      "duration": 8.88,
+      "text": "The telescope turns thirty degrees from its starting direction. What quantity, measured in degrees, describes this turn?",
+      "bytes": 71660
+    },
+    "dome-use0": {
+      "voice": "af_sarah",
+      "speed": 0.875,
+      "duration": 3.98,
+      "text": "angle. Adjust the angle of the telescope.",
+      "bytes": 32492
+    },
+    "dome-q1": {
+      "voice": "af_sarah",
+      "speed": 0.905,
+      "duration": 6.255,
+      "text": "What is the name of the curved path a comet follows around the Sun due to gravity?",
+      "bytes": 50732
+    },
+    "dome-use1": {
+      "voice": "af_sarah",
+      "speed": 0.875,
+      "duration": 4.28,
+      "text": "orbit. The comet follows an unusual orbit.",
+      "bytes": 34988
+    },
+    "dome-q2": {
+      "voice": "af_sarah",
+      "speed": 0.905,
+      "duration": 8.28,
+      "text": "The star looks like a blurred spot. Turn the small wheel to make the image sharp. What verb describes this adjustment?",
+      "bytes": 66860
+    },
+    "dome-use2": {
+      "voice": "af_sarah",
+      "speed": 0.875,
+      "duration": 4.73,
+      "text": "focus. Focus the telescope until the star looks sharp.",
+      "bytes": 38636
+    },
+    "dome-q3": {
+      "voice": "af_sarah",
+      "speed": 0.905,
+      "duration": 8.18,
+      "text": "The comet can now be seen without a telescope. Complete the sentence. \u201cIt is finally , blank,  to the naked eye.\u201d",
+      "bytes": 66092
+    },
+    "dome-use3": {
+      "voice": "af_sarah",
+      "speed": 0.875,
+      "duration": 4.58,
+      "text": "visible. The comet is visible to the naked eye.",
+      "bytes": 37292
+    },
+    "airlock-radio": {
+      "voice": "af_bella",
+      "speed": 0.95,
+      "duration": 12.48,
+      "text": "Station Pelagos to the surface. The seal failed during the last descent. Use a spare that resists salt water and still bends under pressure. A rigid replacement will crack.",
+      "bytes": 100460
+    },
+    "airlock-note": {
+      "voice": "af_bella",
+      "speed": 0.95,
+      "duration": 18.205,
+      "text": "Supply manifest. Alloy A is rigid but resists corrosion. Rubber B is flexible and salt-resistant. Fabric C bends easily but absorbs seawater. The smallest leak could destroy the only surviving recordings of a migrating whale family.",
+      "bytes": 146348
+    },
+    "airlock-q0": {
+      "voice": "af_bella",
+      "speed": 0.95,
+      "duration": 10.08,
+      "text": "Salt water has gradually eaten away the metal rim. Name the process by which a metal is damaged through chemical interaction with its environment.",
+      "bytes": 81260
+    },
+    "airlock-use0": {
+      "voice": "af_bella",
+      "speed": 0.9199999999999999,
+      "duration": 5.38,
+      "text": "corrosion. Salt water accelerates corrosion of exposed metal.",
+      "bytes": 43820
+    },
+    "airlock-q1": {
+      "voice": "af_bella",
+      "speed": 0.95,
+      "duration": 8.105,
+      "text": "The replacement must bend without breaking. Supply the adjective that contrasts with rigid in the engineer\u2019s report.",
+      "bytes": 65516
+    },
+    "airlock-use1": {
+      "voice": "af_bella",
+      "speed": 0.9199999999999999,
+      "duration": 4.48,
+      "text": "flexible. We need a flexible seal that will not crack.",
+      "bytes": 36524
+    },
+    "airlock-q2": {
+      "voice": "af_bella",
+      "speed": 0.95,
+      "duration": 9.23,
+      "text": "The readings on the two sides differ. Supply the verb meaning to make them the same. \u201c, blank,  the pressure on both sides of the hatch.\u201d",
+      "bytes": 74540
+    },
+    "airlock-use2": {
+      "voice": "af_bella",
+      "speed": 0.9199999999999999,
+      "duration": 4.655,
+      "text": "equalize. Equalize the pressure before the hatch opens.",
+      "bytes": 37868
+    },
+    "airlock-q3": {
+      "voice": "af_bella",
+      "speed": 0.95,
+      "duration": 8.805,
+      "text": "Without maintenance, the condition of the rim will gradually become worse. Replace \u201cbecome worse\u201d with one formal verb.",
+      "bytes": 71084
+    },
+    "airlock-use3": {
+      "voice": "af_bella",
+      "speed": 0.9199999999999999,
+      "duration": 5.005,
+      "text": "deteriorate. The seal will deteriorate without regular care.",
+      "bytes": 40748
+    },
+    "power-radio": {
+      "voice": "af_bella",
+      "speed": 0.95,
+      "duration": 10.53,
+      "text": "We have nine units of power. Keep the archive running and use every remaining unit on one other system. The lift can wait. The recordings cannot.",
+      "bytes": 84908
+    },
+    "power-note": {
+      "voice": "af_bella",
+      "speed": 0.95,
+      "duration": 14.205,
+      "text": "Power audit. The archive draws four units. The receiver requires five. The lift needs six. Lighting requires two. Any attempt to exceed the available supply shuts down the entire grid.",
+      "bytes": 114284
+    },
+    "power-q0": {
+      "voice": "af_bella",
+      "speed": 0.95,
+      "duration": 7.106,
+      "text": "The cell can store no more than nine units. What noun describes the maximum amount it can hold?",
+      "bytes": 57644
+    },
+    "power-use0": {
+      "voice": "af_bella",
+      "speed": 0.9199999999999999,
+      "duration": 4.78,
+      "text": "capacity. The battery is operating at full capacity.",
+      "bytes": 39020
+    },
+    "power-q1": {
+      "voice": "af_bella",
+      "speed": 0.95,
+      "duration": 11.255,
+      "text": "The cable needs a protective layer that prevents heat or electricity from escaping. Name this material or process using a noun derived from insulate.",
+      "bytes": 90668
+    },
+    "power-use1": {
+      "voice": "af_bella",
+      "speed": 0.9199999999999999,
+      "duration": 4.706,
+      "text": "insulation. The damaged insulation must be replaced.",
+      "bytes": 38444
+    },
+    "power-q2": {
+      "voice": "af_bella",
+      "speed": 0.95,
+      "duration": 9.955,
+      "text": "A limited resource must be divided among competing systems. Complete the command. \u201c, blank,  power according to the needs of each system.\u201d",
+      "bytes": 80300
+    },
+    "power-use2": {
+      "voice": "af_bella",
+      "speed": 0.9199999999999999,
+      "duration": 5.08,
+      "text": "allocate. Allocate power to the most important systems first.",
+      "bytes": 41324
+    },
+    "power-q3": {
+      "voice": "af_bella",
+      "speed": 0.95,
+      "duration": 9.455,
+      "text": "A second copy of this circuit now serves no purpose. What adjective means no longer needed because another part does the same job?",
+      "bytes": 76268
+    },
+    "power-use3": {
+      "voice": "af_bella",
+      "speed": 0.9199999999999999,
+      "duration": 4.78,
+      "text": "redundant. The new system made the old relay redundant.",
+      "bytes": 39020
+    },
+    "sonar-radio": {
+      "voice": "af_bella",
+      "speed": 0.95,
+      "duration": 12.68,
+      "text": "The whale calls repeat at regular intervals. An echo arrives exactly two seconds after each original call. Reject the echo and the random noise. Tell me the channel letter.",
+      "bytes": 102188
+    },
+    "sonar-note": {
+      "voice": "af_bella",
+      "speed": 0.95,
+      "duration": 18.03,
+      "text": "Listening log. Channel A, calls at three, nine, fifteen and twenty-one seconds. Channel B, calls at one, seven, thirteen and nineteen seconds. Channel C, calls at two, eight, ten and twenty-three seconds. Each sensor started at the same instant.",
+      "bytes": 145004
+    },
+    "sonar-q0": {
+      "voice": "af_bella",
+      "speed": 0.95,
+      "duration": 7.905,
+      "text": "The screen reports cycles per second, measured in hertz. What property of a sound wave does this describe?",
+      "bytes": 63980
+    },
+    "sonar-use0": {
+      "voice": "af_bella",
+      "speed": 0.9199999999999999,
+      "duration": 4.43,
+      "text": "frequency. A low frequency produces a low pitch.",
+      "bytes": 36140
+    },
+    "sonar-q1": {
+      "voice": "af_bella",
+      "speed": 0.95,
+      "duration": 9.83,
+      "text": "Unwanted signals from a nearby engine are disrupting reception. Which noun, derived from interfere, describes this disruption?",
+      "bytes": 79340
+    },
+    "sonar-use1": {
+      "voice": "af_bella",
+      "speed": 0.9199999999999999,
+      "duration": 4.955,
+      "text": "interference. The filter reduces interference from the motor.",
+      "bytes": 40364
+    },
+    "sonar-q2": {
+      "voice": "af_bella",
+      "speed": 0.95,
+      "duration": 9.655,
+      "text": "We must recognise how the original and its echo differ. \u201cCan you , blank,  between the two signals?\u201d Supply a verb meaning tell apart.",
+      "bytes": 77996
+    },
+    "sonar-use2": {
+      "voice": "af_bella",
+      "speed": 0.9199999999999999,
+      "duration": 4.43,
+      "text": "distinguish. Distinguish between a call and its echo.",
+      "bytes": 36140
+    },
+    "sonar-q3": {
+      "voice": "af_bella",
+      "speed": 0.95,
+      "duration": 7.38,
+      "text": "In a series of repeated calls, what noun refers to the period of time between two consecutive calls?",
+      "bytes": 59756
+    },
+    "sonar-use3": {
+      "voice": "af_bella",
+      "speed": 0.9199999999999999,
+      "duration": 4.33,
+      "text": "interval. The interval between calls is six seconds.",
+      "bytes": 35372
+    },
+    "vault-radio": {
+      "voice": "af_bella",
+      "speed": 0.95,
+      "duration": 11.205,
+      "text": "Do not publish a claim until a second sensor supports it. Send the raw recording, then the independent evidence, and only then your conclusion. The order matters.",
+      "bytes": 90284
+    },
+    "vault-note": {
+      "voice": "af_bella",
+      "speed": 0.95,
+      "duration": 17.08,
+      "text": "Review protocol. File Delta is the proposed migration route. File Echo is the original sound sample. File Lima contains a separate observation from a surface buoy. A good report distinguishes what we observed from what we inferred.",
+      "bytes": 137324
+    },
+    "vault-q0": {
+      "voice": "af_bella",
+      "speed": 0.95,
+      "duration": 9.58,
+      "text": "The only copy must be kept intact for future study. Complete the order. \u201c, blank,  the original recording in its present condition.\u201d",
+      "bytes": 77420
+    },
+    "vault-use0": {
+      "voice": "af_bella",
+      "speed": 0.9199999999999999,
+      "duration": 5.03,
+      "text": "preserve. Preserve the original recording for future research.",
+      "bytes": 40940
+    },
+    "vault-q1": {
+      "voice": "af_bella",
+      "speed": 0.95,
+      "duration": 11.68,
+      "text": "A second sensor supplies independent evidence that supports the first account. Complete the sentence with a formal verb. \u201cThe buoy data , blank,  the initial report.\u201d",
+      "bytes": 94124
+    },
+    "vault-use1": {
+      "voice": "af_bella",
+      "speed": 0.9199999999999999,
+      "duration": 4.83,
+      "text": "corroborate. The buoy data corroborate the initial report.",
+      "bytes": 39404
+    },
+    "vault-q2": {
+      "voice": "af_bella",
+      "speed": 0.95,
+      "duration": 10.33,
+      "text": "You cannot see the animals directly. From the evidence, you can still reach a reasoned conclusion. \u201cWe can , blank,  that the whales are moving north.\u201d",
+      "bytes": 83372
+    },
+    "vault-use2": {
+      "voice": "af_bella",
+      "speed": 0.9199999999999999,
+      "duration": 4.73,
+      "text": "infer. We can infer a direction from the observations.",
+      "bytes": 38636
+    },
+    "vault-q3": {
+      "voice": "af_bella",
+      "speed": 0.95,
+      "duration": 10.155,
+      "text": "The route is supported by two observations but may change with new evidence. Which adjective means proposed for now, yet open to revision?",
+      "bytes": 82028
+    },
+    "vault-use3": {
+      "voice": "af_bella",
+      "speed": 0.9199999999999999,
+      "duration": 4.18,
+      "text": "tentative. The team published a tentative route map.",
+      "bytes": 34220
+    }
+  }
+}
