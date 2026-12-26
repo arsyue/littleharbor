@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#0a1730">
+<meta name="description" content="Wordbound 词境奇旅。走进雾港、雪岭和深海，听英文电台、读线索、拼出道具，解开十二道机关。">
+<meta name="mobile-web-app-capable" content="yes">
+<title>Wordbound · 词境奇旅</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-route="0" data-screen="home">
+<div id="universe" aria-hidden="true">
+ <div class="sky"></div><canvas id="skyStars"></canvas>
+ <div class="aura"></div><div class="haze"></div><div class="mist"></div>
+ <div id="celestial">
+  <svg viewBox="0 0 600 600" fill="none" stroke="currentColor">
+   <circle cx="300" cy="300" r="283" stroke-opacity=".37"/><circle cx="300" cy="300" r="273" stroke-opacity=".28"/>
+   <circle cx="300" cy="300" r="278" stroke-dasharray="1 12.22" stroke-width="6"/>
+   <path d="M10 300h40m500 0h40M300 10v35m0 510v35" stroke-width="1.4"/>
+   <path d="m300 1 4 16-4 15-4-15Zm0 565 4 16-4 16-4-16ZM4 300l14 4 14-4-14-4Zm563 0 15 4 15-4-15-4Z" fill="currentColor"/>
+   <path d="M90 110Q389 3 536 298T55 421" stroke-dasharray="4 7" stroke-opacity=".36"/>
+   <g fill="currentColor"><circle cx="100" cy="100" r="3"/><circle cx="500" cy="100" r="3"/><circle cx="500" cy="500" r="3"/><circle cx="100" cy="500" r="3"/></g>
+  </svg>
+ </div>
+</div>
+<div id="stage" class="at-home" aria-label="三维冒险场景。拖动旋转，双指缩放。">
+ <img id="heroArt" alt="" draggable="false" decoding="async">
+ <div id="pins"></div>
+ <div id="walkmark" hidden></div>
+</div>
+<header id="top">
+ <div id="brand"></div>
+ <div id="tools"></div>
+</header>
+<main id="home">
+ <section class="chooser">
+  <div class="masthead"><div class="overline">A VOCABULARY ADVENTURE</div>
+   <h1>Wordbound<span class="wordstar"></span></h1>
+   <p>词境奇旅</p></div>
+  <div id="routes" role="group" aria-label="选择冒险路线"></div>
+  <div id="enter"></div>
+ </section>
+ <aside id="caption"></aside>
+</main>
+<div id="hud" hidden><div id="objectives"></div><div id="foot"></div></div>
+<div id="toast" hidden role="status" aria-live="polite"></div>
+<div id="veil" hidden><section id="panel" role="dialog" aria-modal="true" aria-label="冒险手册"></section></div>
+<div id="confetti" aria-hidden="true"></div>
+<div id="loading"><div class="glint"></div><strong>Wordbound</strong><span>正在打开旅行手册…</span></div>
+<noscript>请在浏览器中启用 JavaScript 以运行游戏。</noscript>
+<script>window.setTimeout(function(){let q=document.getElementById('loading');if(q&&!q.hidden){q.querySelector('span').textContent='读取资源需要一点时间。若加载中断，请使用浏览器打开游戏。';}},12000)</script>
+<script type="module" src="app.js"></script>
+</body></html>

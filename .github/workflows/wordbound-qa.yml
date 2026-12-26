@@ -1,0 +1,57 @@
+name: Wordbound landscape QA
+on:
+  push:
+    branches: [wordbound-studio]
+    paths:
+      - '.github/workflows/wordbound-qa.yml'
+      - 'wordbound/qa/**'
+      - 'wordbound/tools/build.mjs'
+      - 'wordbound/site/*.js'
+      - 'wordbound/site/*.css'
+      - 'wordbound/site/*.html'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: wordbound-playtest
+  cancel-in-progress: true
+jobs:
+  playtest:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: wordbound
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Prepare the cloud preview
+        run: |
+          npm install --no-save --no-audit --no-fund three@0.180.0 playwright@1.55.0
+          node wordbound/tools/build.mjs
+          mkdir -p wordbound/site/vendor
+          cp public/wordbound/vendor/three*.js wordbound/site/vendor/
+          node wordbound/qa/logic.mjs
+      - name: Prepare a Chinese-capable test browser
+        timeout-minutes: 5
+        run: |
+          npx playwright install chromium
+          if ! fc-list :lang=zh | grep -q .; then
+            sudo apt-get update -qq
+            sudo apt-get install --no-install-recommends -y fonts-noto-cjk
+          fi
+      - name: Test all twelve chapters on mobile and desktop
+        run: node wordbound/qa/browser.mjs
+      - name: Retain this game's review only
+        if: always()
+        run: |
+          if [ -f wordbound/review/report.json ]; then
+            git config user.name 'Wordbound QA'
+            git config user.email 'wordbound@users.noreply.github.com'
+            git add -- wordbound/review
+            if ! git diff --cached --quiet; then
+              git commit -m 'Keep visual and gameplay results for Wordbound [skip ci]'
+              git push origin HEAD:wordbound-studio
+            fi
+          fi
