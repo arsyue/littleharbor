@@ -1,0 +1,175 @@
+{
+  "success": false,
+  "shots": [
+    "desktop",
+    "desktop-play",
+    "desktop-clue",
+    "small",
+    "small-room",
+    "small-quiz",
+    "short",
+    "short-room",
+    "short-quiz",
+    "android",
+    "android-room",
+    "android-quiz",
+    "portrait",
+    "portrait-room",
+    "portrait-quiz",
+    "fallback",
+    "phone",
+    "route0",
+    "intro",
+    "post",
+    "radio",
+    "letter",
+    "spelling",
+    "feedback",
+    "loot",
+    "order",
+    "gate",
+    "reward",
+    "creek",
+    "dock",
+    "beacon",
+    "ending0",
+    "wordbook",
+    "map",
+    "failure"
+  ],
+  "events": [
+    {
+      "screen": "desktop",
+      "issue": []
+    },
+    {
+      "screen": "small",
+      "issue": []
+    },
+    {
+      "screen": "small-room",
+      "issue": []
+    },
+    {
+      "screen": "small-quiz",
+      "issue": []
+    },
+    {
+      "screen": "short",
+      "issue": []
+    },
+    {
+      "screen": "short-room",
+      "issue": []
+    },
+    {
+      "screen": "short-quiz",
+      "issue": []
+    },
+    {
+      "screen": "android",
+      "issue": []
+    },
+    {
+      "screen": "android-room",
+      "issue": []
+    },
+    {
+      "screen": "android-quiz",
+      "issue": []
+    },
+    {
+      "screen": "portrait",
+      "issue": []
+    },
+    {
+      "screen": "portrait-room",
+      "issue": []
+    },
+    {
+      "screen": "portrait-quiz",
+      "issue": []
+    },
+    {
+      "screen": "phone",
+      "issue": []
+    },
+    {
+      "screen": "post",
+      "issue": []
+    },
+    {
+      "screen": "spelling",
+      "issue": []
+    },
+    {
+      "screen": "creek",
+      "issue": []
+    },
+    {
+      "screen": "dock",
+      "issue": []
+    },
+    {
+      "screen": "beacon",
+      "issue": []
+    }
+  ],
+  "errors": [],
+  "routes": [
+    "harbor"
+  ],
+  "sizes": [
+    {
+      "webgl": true,
+      "screen": [
+        1440,
+        900
+      ]
+    },
+    {
+      "webgl": true,
+      "screen": [
+        667,
+        375
+      ]
+    },
+    {
+      "webgl": true,
+      "screen": [
+        740,
+        320
+      ]
+    },
+    {
+      "webgl": true,
+      "screen": [
+        915,
+        412
+      ]
+    },
+    {
+      "webgl": true,
+      "screen": [
+        390,
+        844
+      ]
+    },
+    {
+      "webgl": false,
+      "screen": [
+        844,
+        390
+      ]
+    },
+    {
+      "webgl": true,
+      "screen": [
+        844,
+        390
+      ]
+    }
+  ],
+  "failure": "TimeoutError: locator.tap: Timeout 11000ms exceeded.\nCall log:\n  - waiting for locator('[data-act=\"home\"]').filter({ visible: true }).first()\n    - locator resolved to <button title=\"选择路线\" type=\"button\" class=\"circle\" data-act=\"home\" aria-label=\"选择路线\">…</button>\n  - attempting tap action\n    2 × waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <section id=\"panel\" role=\"dialog\" aria-modal=\"true\" aria-label=\"雾港来信\" class=\"map-panel\">…</section> from <div id=\"veil\">…</div> subtree intercepts pointer events\n    - retrying tap action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <section id=\"panel\" role=\"dialog\" aria-modal=\"true\" aria-label=\"雾港来信\" class=\"map-panel\">…</section> from <div id=\"veil\">…</div> subtree intercepts pointer events\n    - retrying tap action\n      - waiting 100ms\n    20 × waiting for element to be visible, enabled and stable\n       - element is visible, enabled and stable\n       - scrolling into view if needed\n       - done scrolling\n       - <section id=\"panel\" role=\"dialog\" aria-modal=\"true\" aria-label=\"雾港来信\" class=\"map-panel\">…</section> from <div id=\"veil\">…</div> subtree intercepts pointer events\n     - retrying tap action\n       - waiting 500ms\n",
+  "at": "home "
+}
