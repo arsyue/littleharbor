@@ -7,7 +7,7 @@
       "objects": 5,
       "meshes": 820,
       "samples": 24,
-      "seconds": 35.6,
+      "seconds": 46.1,
       "resolution": [
         1280,
         1280
@@ -18,7 +18,7 @@
       "objects": 5,
       "meshes": 695,
       "samples": 24,
-      "seconds": 36.3,
+      "seconds": 46.7,
       "resolution": [
         1280,
         1280
@@ -29,7 +29,7 @@
       "objects": 4,
       "meshes": 953,
       "samples": 24,
-      "seconds": 36.9,
+      "seconds": 47.2,
       "resolution": [
         1280,
         1280
@@ -40,7 +40,7 @@
       "objects": 7,
       "meshes": 313,
       "samples": 12,
-      "seconds": 9.1,
+      "seconds": 12.4,
       "resolution": [
         864,
         648
@@ -51,7 +51,7 @@
       "objects": 7,
       "meshes": 780,
       "samples": 12,
-      "seconds": 9.1,
+      "seconds": 12.4,
       "resolution": [
         864,
         648
@@ -62,7 +62,18 @@
       "objects": 7,
       "meshes": 351,
       "samples": 12,
-      "seconds": 6.9,
+      "seconds": 9.8,
+      "resolution": [
+        864,
+        648
+      ]
+    },
+    {
+      "name": "chime",
+      "objects": 7,
+      "meshes": 649,
+      "samples": 12,
+      "seconds": 12.5,
       "resolution": [
         864,
         648
@@ -73,7 +84,7 @@
       "objects": 7,
       "meshes": 888,
       "samples": 12,
-      "seconds": 9.3,
+      "seconds": 12.6,
       "resolution": [
         864,
         648
@@ -84,7 +95,7 @@
       "objects": 8,
       "meshes": 535,
       "samples": 12,
-      "seconds": 7.0,
+      "seconds": 10.0,
       "resolution": [
         864,
         648
@@ -95,7 +106,7 @@
       "objects": 8,
       "meshes": 474,
       "samples": 12,
-      "seconds": 6.8,
+      "seconds": 9.8,
       "resolution": [
         864,
         648
@@ -106,7 +117,7 @@
       "objects": 7,
       "meshes": 364,
       "samples": 12,
-      "seconds": 7.0,
+      "seconds": 10.0,
       "resolution": [
         864,
         648
@@ -117,7 +128,7 @@
       "objects": 7,
       "meshes": 691,
       "samples": 12,
-      "seconds": 8.0,
+      "seconds": 11.0,
       "resolution": [
         864,
         648
@@ -128,7 +139,40 @@
       "objects": 7,
       "meshes": 360,
       "samples": 12,
-      "seconds": 8.1,
+      "seconds": 11.3,
+      "resolution": [
+        864,
+        648
+      ]
+    },
+    {
+      "name": "hydro",
+      "objects": 7,
+      "meshes": 412,
+      "samples": 12,
+      "seconds": 12.9,
+      "resolution": [
+        864,
+        648
+      ]
+    },
+    {
+      "name": "kelp",
+      "objects": 7,
+      "meshes": 477,
+      "samples": 12,
+      "seconds": 10.5,
+      "resolution": [
+        864,
+        648
+      ]
+    },
+    {
+      "name": "loom",
+      "objects": 7,
+      "meshes": 586,
+      "samples": 12,
+      "seconds": 12.7,
       "resolution": [
         864,
         648
@@ -139,7 +183,18 @@
       "objects": 8,
       "meshes": 516,
       "samples": 12,
-      "seconds": 8.5,
+      "seconds": 11.7,
+      "resolution": [
+        864,
+        648
+      ]
+    },
+    {
+      "name": "paper",
+      "objects": 7,
+      "meshes": 629,
+      "samples": 12,
+      "seconds": 13.0,
       "resolution": [
         864,
         648
@@ -150,7 +205,7 @@
       "objects": 7,
       "meshes": 592,
       "samples": 12,
-      "seconds": 9.2,
+      "seconds": 12.4,
       "resolution": [
         864,
         648
@@ -161,7 +216,18 @@
       "objects": 7,
       "meshes": 340,
       "samples": 12,
-      "seconds": 9.4,
+      "seconds": 12.6,
+      "resolution": [
+        864,
+        648
+      ]
+    },
+    {
+      "name": "quay",
+      "objects": 7,
+      "meshes": 699,
+      "samples": 12,
+      "seconds": 12.7,
       "resolution": [
         864,
         648
@@ -172,7 +238,18 @@
       "objects": 7,
       "meshes": 859,
       "samples": 12,
-      "seconds": 8.4,
+      "seconds": 11.4,
+      "resolution": [
+        864,
+        648
+      ]
+    },
+    {
+      "name": "sanctuary",
+      "objects": 7,
+      "meshes": 581,
+      "samples": 12,
+      "seconds": 11.2,
       "resolution": [
         864,
         648
@@ -183,7 +260,18 @@
       "objects": 7,
       "meshes": 374,
       "samples": 12,
-      "seconds": 9.8,
+      "seconds": 12.9,
+      "resolution": [
+        864,
+        648
+      ]
+    },
+    {
+      "name": "summit",
+      "objects": 6,
+      "meshes": 391,
+      "samples": 12,
+      "seconds": 10.5,
       "resolution": [
         864,
         648
@@ -194,7 +282,7 @@
       "objects": 7,
       "meshes": 253,
       "samples": 12,
-      "seconds": 7.0,
+      "seconds": 10.1,
       "resolution": [
         864,
         648
@@ -205,7 +293,7 @@
       "objects": 7,
       "meshes": 375,
       "samples": 12,
-      "seconds": 9.4,
+      "seconds": 12.6,
       "resolution": [
         864,
         648
@@ -216,7 +304,18 @@
       "objects": 7,
       "meshes": 609,
       "samples": 12,
-      "seconds": 7.8,
+      "seconds": 10.8,
+      "resolution": [
+        864,
+        648
+      ]
+    },
+    {
+      "name": "weather",
+      "objects": 8,
+      "meshes": 389,
+      "samples": 12,
+      "seconds": 11.6,
       "resolution": [
         864,
         648
@@ -227,7 +326,7 @@
       "objects": 7,
       "meshes": 472,
       "samples": 12,
-      "seconds": 7.6,
+      "seconds": 10.6,
       "resolution": [
         864,
         648
