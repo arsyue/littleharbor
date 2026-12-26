@@ -1,8 +1,9 @@
 import {webkit,chromium} from 'playwright'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
+import {voyages} from '../site/voyages.js'
 import {routes} from '../site/quests.js'
-import {keyName,SPECIAL} from '../site/state.js'
+import {keyName,SPECIAL,restore} from '../site/state.js'
 const url='https://arsyue.github.io/littleharbor/wordbound/'
 const delay=n=>new Promise(r=>setTimeout(r,n))
 fs.mkdirSync('classroom',{recursive:true})
@@ -10,7 +11,7 @@ let live=false
 for(let i=0;i<60&&!live;i++){
  try{
  const d=await (await fetch(url+'release.json?firstvisit='+Date.now(),{signal:AbortSignal.timeout(13000)})).json()
- assert.equal(d.voices,291);assert.equal(d.chapters,18)
+ assert.equal(d.voices,387);assert.equal(d.places,9);assert.equal(d.chapters,18)
  console.log('PUBLIC BUILD',d);live=true
  }catch(e){if(i%4===0) console.log('Waiting for new public deployment',e.message.slice(0,90));await delay(12000)}
 }
@@ -85,6 +86,64 @@ async function play(engine,ri,width,height){
  assert.equal((await readSave()).paths[ri].current,1)
  assert.equal((await readSave()).paths[ri].levels[c.id].cleared,true)
  assert(clips.includes(c.id+'-radio.mp3')&&clips.includes(c.id+'-note.mp3'))
+
+ const v=voyages[ri],reply=[[0,1,2],[1,0,2],[2,0,1]][ri]
+ const beforeTrip=restore(JSON.stringify(await readSave())).paths
+ const special=url+'?route='+r.id+'&mode=voyage'
+ await p.goto(special,{waitUntil:'domcontentloaded',timeout:42000})
+ await expectText(v.opening);await snap('arrival');await tap('close')
+ const tripMove=async i=>{
+   await p.locator('#foot button[data-act="trip-go"][data-i="'+i+'"]').tap()
+   await p.locator('#pins [data-i="0"]').waitFor()
+   assert.equal(await p.locator('#brand strong').textContent(),v.places[i].title)
+ }
+ const getClue=async i=>{
+   const place=v.places[i]
+   await tap('spot',0)
+   await expectText(place.person.line);await tap('trip-hear');await p.locator('body.speaking').waitFor()
+   await tap('trip-answer',reply[i]);await expectText(place.person.reply)
+   await tap('close')
+   await tap('spot',4);await expectText(place.note);await tap('translate')
+   assert(await p.locator('#zh').isVisible())
+   await tap('close')
+ }
+ const spell=async(i,n,ready=false)=>{
+   const w=v.places[i].items[n]
+   if(!ready)await tap('spot',n===v.places[i].items.length-1?3:n+1)
+   await type(w.word);await p.locator('.vocab').waitFor()
+   assert.equal(await p.locator('.vocab').textContent(),w.word)
+   await tap('close')
+ }
+ await getClue(0);await spell(0,0)
+ for(const i of [2,1]){
+   await tripMove(i);await getClue(i);await spell(i,0);await spell(i,1)
+ }
+ for(const i of [1,2]){
+   if(i===2)await tripMove(i)
+   await tap('spot',3);await expectText(v.places[i].instruction)
+   await p.locator('[data-word="'+v.places[3-i].items[0].word+'"]').tap()
+   await p.locator('#spelling').waitFor()
+   if(i===1){
+     await p.reload();await p.locator('#pins [data-i="2"]').waitFor()
+     assert.equal((await readSave()).trips[ri].at,i)
+     await tap('spot',3)
+   }
+   await spell(i,2,true)
+ }
+ await tripMove(0);await spell(0,1)
+ await tap('spot',3);await expectText(v.finale.tip)
+ for(const i of v.finale.order)await tap('trip-choice',i)
+ await snap('decision');await tap('trip-launch')
+ if(cold.gl){await p.waitForTimeout(1120);await snap('departure')}
+ await expectText(v.finale.end);await snap('final')
+ const complete=await readSave()
+ assert(complete.trips[ri].cleared)
+ assert.equal(Object.keys(complete.trips[ri].uses).length,8)
+ assert.deepEqual(restore(JSON.stringify(complete)).paths,beforeTrip)
+ assert(clips.includes(v.places[1].id+'-talk.mp3'))
+ await tap('wordbook');await tap('dictate');await p.locator('body.speaking').waitFor()
+ await expectText('Listen and spell')
+ console.log('PUBLIC EXPEDITION COMPLETE',special,width,height,'all eight words, 3 characters, 3 journals, trades, continue, finale, dictation')
  assert.deepEqual(errors,[])
  console.log('CLASSROOM PASS',r.id,width,height,{clips:[...new Set(clips)],checks:'first chapter with motion, two clues, spelling feedback, lost-session recovery, gate, chapter 2, review, dictation, profile isolation'})
  }catch(e){if(p){console.log('At failure',r.id,(await p.locator('body').innerText().catch(()=>'' )).slice(0,490));await p.screenshot({path:out+'failed.jpg'}).catch(()=>{})}throw e}

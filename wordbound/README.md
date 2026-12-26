@@ -14,6 +14,16 @@
 
 难度是按内容设计的教学建议。不同学生对物理、天文和海洋主题词的熟悉程度会有差异。
 
+## 三篇可以直接进入的特别篇
+
+| 路线 | 可往返的地点 | 目标 |
+| --- | --- | --- |
+| [河灯邮差](https://arsyue.github.io/littleharbor/wordbound/?route=harbor&mode=voyage) | 星桥渡口、折纸铺、钟表铺 | 为岛上的孩子送信，让小船亮起河灯 |
+| [追风计划](https://arsyue.github.io/littleharbor/wordbound/?route=ridge&mode=voyage) | 雪脊放飞场、山腰工坊、云海气象屋 | 装配气象球，根据风力和方向确定放飞时机 |
+| [洄游之约](https://arsyue.github.io/littleharbor/wordbound/?route=ocean&mode=voyage) | 静湾救护站、海草调查区、水声实验舱 | 比对两条追踪记录，决定海龟的放归路线 |
+
+每篇有八个新词和三名角色。点击角色，听完问题后选择一句合适的回应。读过手记，再去调查场景物件。点下方地名可以自由往返，两地各有一件对方需要的材料。交付后完成制作，把两件成品带回起点。最后一题可随时翻查三份手记。特别篇词册里有重拼、听写和易错词复习。可在同一浏览器里保留特别篇和主线进度。
+
 ## 开始玩
 
 - 手机横放。点地面行走，点物件自动走近，拖动旋转，双指缩放。点击右上方全屏图标可向浏览器请求全屏和锁定横屏。
@@ -26,12 +36,12 @@
 
 ## 画面与构建
 
-实时游戏使用 Three.js 0.180.0，在不支持 WebGL 2 时有软件绘制模式。封面和入场图用同一份几何数据在 Blender 4.3.0 Cycles 渲染。工程压缩包内有三座主题岛与十八个关卡的 .blend 文件。网页不会请求这些工程文件。
+实时游戏使用 Three.js 0.180.0，在不支持 WebGL 2 时有软件绘制模式。封面和入场图用同一份几何数据在 Blender 4.3.0 Cycles 渲染。工程压缩包内有三座主题岛、十八个主线章节和九个特别篇地点的 .blend 文件。网页不会请求这些工程文件。
 
-- 游戏目录为 site。quests.js 保存可扩展的剧情、目标词、释义、可接受变体和机关逻辑。state.js 保存路线、背包和解锁规则。trail.js 保存扩展语境，world.js 构造三维场景，path.js 处理障碍，engine.js 负责游玩时的交互与渲染。
+- 游戏目录为 site。quests.js 保存可扩展的剧情、目标词、释义、可接受变体和机关逻辑。state.js 保存路线、背包和解锁规则。trail.js 保存扩展语境，world.js 构造三维场景。voyages.js 保存特别篇故事，places.js 构建场景，travel.js 管理任务条件与存档。path.js 处理障碍，engine.js 负责游玩时的交互与渲染。
 - 云端工作分支为 wordbound-studio。wordbound-studio.yml 生成 Blender 工程、图片和音频。修改场景时先标记 [studio] 提交以等待素材收集完成。只补充语音可同时标记 [voice]，已有文本和参数均未变的录音会重用。
 - wordbound-qa.yml 自动测试场景、寻路、词汇、线索门槛、触屏输入、伙伴寻词、存档、横竖屏切换、二维码和 Blender 压缩包。测试点在 qa，截图和最近一次全程测试报告放在 review。
-- 发布时，仓库的 Pages 流程先构建原先的 Little Harbor，再用 tools/build.mjs 把本游戏独立写进 public/wordbound。原游戏的入口、加载清单和存档键保持独立。qa/live.mjs 在部署后访问三条公开链接。
+- 发布时，仓库的 Pages 流程先构建原先的 Little Harbor，再用 tools/build.mjs 把本游戏独立写进 public/wordbound。原游戏的入口、加载清单和存档键保持独立。qa/live.mjs 在部署后访问主线和特别篇的六个公开入口。qa/classroom.mjs 独立复测公开站点的三条主线首章和三篇特别篇。
 - 补充章节时沿用已有的章节 ID，在各条路线末尾添加记录。同步更新 SPECIAL、transitions、trails、场景布局、物件模型和行走限制，完成云端录音、渲染和全程测试后再发布。
 
 [Three.js](https://github.com/mrdoob/three.js) 使用 MIT 许可，发布包内保留许可文本。[Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) 的预生成语音在云端生成。语音模型、Blender、开发工具与测试截图均不打包进网页。
