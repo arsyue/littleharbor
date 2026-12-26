@@ -69,17 +69,6 @@
       ]
     },
     {
-      "name": "chime",
-      "objects": 7,
-      "meshes": 649,
-      "samples": 12,
-      "seconds": 12.5,
-      "resolution": [
-        864,
-        648
-      ]
-    },
-    {
       "name": "clock",
       "objects": 7,
       "meshes": 888,
@@ -146,55 +135,11 @@
       ]
     },
     {
-      "name": "hydro",
-      "objects": 7,
-      "meshes": 412,
-      "samples": 12,
-      "seconds": 12.9,
-      "resolution": [
-        864,
-        648
-      ]
-    },
-    {
-      "name": "kelp",
-      "objects": 7,
-      "meshes": 477,
-      "samples": 12,
-      "seconds": 10.5,
-      "resolution": [
-        864,
-        648
-      ]
-    },
-    {
-      "name": "loom",
-      "objects": 7,
-      "meshes": 586,
-      "samples": 12,
-      "seconds": 12.7,
-      "resolution": [
-        864,
-        648
-      ]
-    },
-    {
       "name": "market",
       "objects": 8,
       "meshes": 516,
       "samples": 12,
       "seconds": 11.7,
-      "resolution": [
-        864,
-        648
-      ]
-    },
-    {
-      "name": "paper",
-      "objects": 7,
-      "meshes": 629,
-      "samples": 12,
-      "seconds": 13.0,
       "resolution": [
         864,
         648
@@ -223,17 +168,6 @@
       ]
     },
     {
-      "name": "quay",
-      "objects": 7,
-      "meshes": 699,
-      "samples": 12,
-      "seconds": 12.7,
-      "resolution": [
-        864,
-        648
-      ]
-    },
-    {
       "name": "reef",
       "objects": 7,
       "meshes": 859,
@@ -245,33 +179,11 @@
       ]
     },
     {
-      "name": "sanctuary",
-      "objects": 7,
-      "meshes": 581,
-      "samples": 12,
-      "seconds": 11.2,
-      "resolution": [
-        864,
-        648
-      ]
-    },
-    {
       "name": "sonar",
       "objects": 7,
       "meshes": 374,
       "samples": 12,
       "seconds": 12.9,
-      "resolution": [
-        864,
-        648
-      ]
-    },
-    {
-      "name": "summit",
-      "objects": 6,
-      "meshes": 391,
-      "samples": 12,
-      "seconds": 10.5,
       "resolution": [
         864,
         648
@@ -311,22 +223,110 @@
       ]
     },
     {
-      "name": "weather",
-      "objects": 8,
-      "meshes": 389,
+      "name": "wind",
+      "objects": 7,
+      "meshes": 472,
       "samples": 12,
-      "seconds": 11.6,
+      "seconds": 10.6,
       "resolution": [
         864,
         648
       ]
     },
     {
-      "name": "wind",
+      "name": "chime",
       "objects": 7,
-      "meshes": 472,
+      "meshes": 649,
+      "samples": 12,
+      "seconds": 12.8,
+      "resolution": [
+        864,
+        648
+      ]
+    },
+    {
+      "name": "hydro",
+      "objects": 7,
+      "meshes": 412,
+      "samples": 12,
+      "seconds": 12.8,
+      "resolution": [
+        864,
+        648
+      ]
+    },
+    {
+      "name": "kelp",
+      "objects": 7,
+      "meshes": 477,
+      "samples": 12,
+      "seconds": 10.5,
+      "resolution": [
+        864,
+        648
+      ]
+    },
+    {
+      "name": "loom",
+      "objects": 7,
+      "meshes": 586,
+      "samples": 12,
+      "seconds": 12.6,
+      "resolution": [
+        864,
+        648
+      ]
+    },
+    {
+      "name": "paper",
+      "objects": 7,
+      "meshes": 629,
+      "samples": 12,
+      "seconds": 13.0,
+      "resolution": [
+        864,
+        648
+      ]
+    },
+    {
+      "name": "quay",
+      "objects": 7,
+      "meshes": 737,
+      "samples": 12,
+      "seconds": 12.8,
+      "resolution": [
+        864,
+        648
+      ]
+    },
+    {
+      "name": "sanctuary",
+      "objects": 7,
+      "meshes": 581,
+      "samples": 12,
+      "seconds": 11.3,
+      "resolution": [
+        864,
+        648
+      ]
+    },
+    {
+      "name": "summit",
+      "objects": 6,
+      "meshes": 374,
       "samples": 12,
       "seconds": 10.6,
+      "resolution": [
+        864,
+        648
+      ]
+    },
+    {
+      "name": "weather",
+      "objects": 8,
+      "meshes": 389,
+      "samples": 12,
+      "seconds": 11.8,
       "resolution": [
         864,
         648
