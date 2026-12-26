@@ -1,5 +1,5 @@
 {
-  "commit": "59a5e30fd2e8c7429ae5098ec1d75f6eef4212ee",
+  "commit": "e1e76e1e1a3b2cd2d44046d6b1f1da9a353af0a3",
   "success": false,
   "shots": [
     "special-menu-0",
@@ -50,7 +50,9 @@
       "issue": []
     }
   ],
-  "errors": [],
+  "errors": [
+    "Cannot read properties of undefined (reading 'length')"
+  ],
   "routes": [],
   "sizes": [
     {
@@ -62,6 +64,6 @@
     }
   ],
   "words": 8,
-  "failure": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n... Skipped lines\n\n  [\n    {\n      current: 0,\n      levels: {\n        beacon: {\n...\n          cleared: false,\n+         errors: {\n+           magnet: 0,\n+           pull: 0,\n+           rope: 0,\n+           stamp: 0\n+         },\n-         errors: {},\n          failures: 0,\n+         hints: {\n+           magnet: 0,\n+           pull: 0,\n+           rope: 0,\n+           stamp: 0\n+         },\n-         hints: {},\n          mask: 1,\n          note: false,\n          radio: false,\n          secret: false,\n          trail: false,\n...\n          cleared: false,\n+         errors: {\n+           combine: 0,\n+           index: 0,\n+           lens: 0,\n+           margin: 0\n+         },\n-         errors: {},\n          failures: 0,\n+         hints: {\n+           combine: 0,\n+           index: 0,\n+           lens: 0,\n+           margin: 0\n+         },\n-         hints: {},\n          mask: 0,\n          note: false,\n          radio: false,\n          secret: false,\n          trail: false,\n...\n          cleared: false,\n+         errors: {\n+           corrosion: 0,\n+           deteriorate: 0,\n+           equalize: 0,\n+           flexible: 0\n+         },\n-         errors: {},\n          failures: 0,\n+         hints: {\n+           corrosion: 0,\n+           deteriorate: 0,\n+           equalize: 0,\n+           flexible: 0\n+         },\n-         hints: {},\n          mask: 0,\n          note: false,\n          radio: false,\n          secret: false,\n          trail: false,\n",
-  "at": "badge-0"
+  "failure": "TimeoutError: locator.waitFor: Timeout 17500ms exceeded.\nCall log:\n  - waiting for locator('button:not([inert] *)[data-act=\"weak\"]').filter({ visible: true }).first() to be visible\n",
+  "at": "wordbook "
 }
