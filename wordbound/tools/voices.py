@@ -10,6 +10,8 @@ plan=json.loads((root/'build'/'lines.json').read_text())
 torch.set_num_threads(min(4, os.cpu_count() or 2))
 torch.manual_seed(26)
 data={}
+manifest=out/'manifest.json'
+previous=json.loads(manifest.read_text())['clips'] if manifest.exists() else {}
 pipeline=KPipeline(lang_code='a', repo_id='hexgrad/Kokoro-82M', device='cpu')
 voices=['af_heart','af_sarah','af_bella']
 speeds=[.86,.905,.95]
@@ -19,6 +21,11 @@ with tempfile.TemporaryDirectory() as tmp:
         voice=voices[route]
         speed=speeds[route]
         if '-use' in key:speed-=.03
+        old=previous.get(key,{})
+        target=out/(key+'.mp3')
+        if old.get('text')==txt and old['voice']==voice and old['speed']==speed and target.is_file() and target.stat().st_size==old['bytes']:
+            data[key]=old
+            continue
         with torch.inference_mode():
             blocks=[clip.detach().cpu().numpy() for _,_,clip in pipeline(txt,voice=voice,speed=speed) if clip is not None]
         wave=np.concatenate(blocks).astype(np.float32)

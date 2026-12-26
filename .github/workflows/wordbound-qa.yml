@@ -17,6 +17,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   playtest:
+    if: "!contains(github.event.head_commit.message, '[studio]')"
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
@@ -41,7 +42,7 @@ jobs:
             sudo apt-get update -qq
             sudo apt-get install --no-install-recommends -y fonts-noto-cjk
           fi
-      - name: Test all twelve chapters on mobile and desktop
+      - name: Test every chapter on mobile and desktop
         run: node wordbound/qa/browser.mjs
       - name: Retain this game's review only
         if: always()

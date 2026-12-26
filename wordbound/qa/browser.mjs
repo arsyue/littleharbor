@@ -44,7 +44,7 @@ async function snap(n){
  current=n
  await p.screenshot({path:path.join(dir,n+'.jpg'),type:'jpeg',quality:90,animations:'disabled',timeout:15000});report.shots.push(n)
 }
-const btn=(a,i,prefix='')=>p.locator(prefix+'[data-act="'+a+'"]'+(i==null?'':'[data-i="'+i+'"]')).filter({visible:true}).first()
+const btn=(a,i,prefix='')=>p.locator(prefix+'button:not([inert] *)[data-act="'+a+'"]'+(i==null?'':'[data-i="'+i+'"]')).filter({visible:true}).first()
 async function press(a,i,prefix=''){
  current=a+' '+(i??'')
  const b=btn(a,i,prefix)

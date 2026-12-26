@@ -10,7 +10,7 @@ function walkable(id,x,z,spots,progress) {
    if(z<-2.2&&Math.abs(x)>3.64)return false
  }
  if(id==='dock'&&!((x>=-4.44&&x<=-1.99&&z>=-2.28&&z<=2.953)||(x>=-2.65&&x<4.26&&z>=1.078&&z<=2.906)))return false
- if(['archive','post','airlock','power','sonar','vault','garden'].includes(id)){
+ if(['archive','post','airlock','power','sonar','vault','garden','market','grotto','wind','clock','reef','vent'].includes(id)){
  if(z< -2.59||x< -4.24||x>4.306)return false
  if(id==='garden'&&Math.abs(x)>3.85)return false
  if((id==='post'||id==='airlock')&&z>2.12&&Math.abs(x)>3.62)return false

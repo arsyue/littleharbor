@@ -76,6 +76,7 @@ function advanceMoves(moves,t){
  case 'float':o.position.y=p.y+sin(k)*range;o.rotation.z=r.z+cos(k)*.039;break
  case 'prop':o.rotation.x=r.x+t*speed;break
  case 'orbit':o.rotation.y=r.y+t*speed+phase;break
+ case 'pendulum':o.rotation.z=r.z+sin(k)*range;break
  case 'roll':o.rotation.z=r.z+t*speed;break
  case 'sweep':o.rotation.y=r.y+sin(k)*range;break
  }
