@@ -2037,6 +2037,678 @@
       "duration": 4.18,
       "text": "tentative. The team published a tentative route map.",
       "bytes": 34220
+    },
+    "quay-talk": {
+      "voice": "af_heart",
+      "speed": 0.86,
+      "duration": 8.955,
+      "text": "Pip is the only boat without a light. We have a lamp frame, but we still need a cover and a tiny light inside. Can you help?",
+      "bytes": 72428
+    },
+    "quay-reply": {
+      "voice": "af_heart",
+      "speed": 0.86,
+      "duration": 7.005,
+      "text": "Thank you! Take the white sheet to the shop with a clock. Bring the little power cell back to the paper shop.",
+      "bytes": 56684
+    },
+    "quay-wrong": {
+      "voice": "af_heart",
+      "speed": 0.86,
+      "duration": 4.805,
+      "text": "The other boats can keep their lights. Look for a way to finish ours.",
+      "bytes": 39212
+    },
+    "quay-journal": {
+      "voice": "af_heart",
+      "speed": 0.86,
+      "duration": 13.355,
+      "text": "Boat list. Rose has a red flag and one window. Pip has a red flag and two windows. Fern has a green flag and two windows. Pick the flag first, then the number of windows.",
+      "bytes": 107564
+    },
+    "quay-q0": {
+      "voice": "af_heart",
+      "speed": 0.86,
+      "duration": 5.505,
+      "text": "Our little boat stays on top of the water. It does not sink. What can it do?",
+      "bytes": 44780
+    },
+    "quay-use0": {
+      "voice": "af_heart",
+      "speed": 0.83,
+      "duration": 3.33,
+      "text": "float. Empty boats float on the water.",
+      "bytes": 27308
+    },
+    "quay-q1": {
+      "voice": "af_heart",
+      "speed": 0.86,
+      "duration": 6.655,
+      "text": "The lantern has a loop at the top. Use the hook above the boat. What can you do to the lantern?",
+      "bytes": 53996
+    },
+    "quay-use1": {
+      "voice": "af_heart",
+      "speed": 0.83,
+      "duration": 3.03,
+      "text": "hang. Hang the light above the boat.",
+      "bytes": 25004
+    },
+    "paper-talk": {
+      "voice": "af_heart",
+      "speed": 0.86,
+      "duration": 8.53,
+      "text": "Rain came through the roof. The sheets on the floor are wet. Only the ones on the high shelf are dry. Which ones should we use?",
+      "bytes": 68972
+    },
+    "paper-reply": {
+      "voice": "af_heart",
+      "speed": 0.86,
+      "duration": 5.53,
+      "text": "Good choice. Take a sheet to the clock shop. The little lamp here still needs power.",
+      "bytes": 44972
+    },
+    "paper-wrong": {
+      "voice": "af_heart",
+      "speed": 0.86,
+      "duration": 4.33,
+      "text": "Wet sheets tear easily. Which ones stayed out of the rain?",
+      "bytes": 35372
+    },
+    "paper-journal": {
+      "voice": "af_heart",
+      "speed": 0.86,
+      "duration": 11.355,
+      "text": "The clock shop needs a sheet to make the cover. My small lamp has two metal ends but no power. The boat we want flies the same colour as a ripe strawberry.",
+      "bytes": 91628
+    },
+    "paper-request": {
+      "voice": "af_heart",
+      "speed": 0.86,
+      "duration": 7.43,
+      "text": "Give me something from the other shop that supplies power. Then I can fix it in place with the sticky roll.",
+      "bytes": 60140
+    },
+    "paper-q0": {
+      "voice": "af_heart",
+      "speed": 0.86,
+      "duration": 5.58,
+      "text": "You can write on a sheet of this. It comes from trees. What material is it?",
+      "bytes": 45356
+    },
+    "paper-use0": {
+      "voice": "af_heart",
+      "speed": 0.83,
+      "duration": 3.205,
+      "text": "paper. I drew a bird on the paper.",
+      "bytes": 26348
+    },
+    "paper-q1": {
+      "voice": "af_heart",
+      "speed": 0.86,
+      "duration": 7.955,
+      "text": "I come in a roll. One side is sticky. You can use me to hold two pieces of a broken box together. What am I?",
+      "bytes": 64364
+    },
+    "paper-use1": {
+      "voice": "af_heart",
+      "speed": 0.83,
+      "duration": 3.005,
+      "text": "tape. I fixed the box with tape.",
+      "bytes": 24812
+    },
+    "paper-q2": {
+      "voice": "af_heart",
+      "speed": 0.86,
+      "duration": 6.005,
+      "text": "The power is on. At night the stars do this in the sky. What can the lamp do now?",
+      "bytes": 48812
+    },
+    "paper-use2": {
+      "voice": "af_heart",
+      "speed": 0.83,
+      "duration": 3.305,
+      "text": "shine. The little lights shine in the dark.",
+      "bytes": 27116
+    },
+    "chime-talk": {
+      "voice": "af_heart",
+      "speed": 0.86,
+      "duration": 9.88,
+      "text": "The clock has stopped. Its old power cell is empty. I found two new ones. The long one will not fit inside the lamp. Which should I give you?",
+      "bytes": 79724
+    },
+    "chime-reply": {
+      "voice": "af_heart",
+      "speed": 0.86,
+      "duration": 5.306,
+      "text": "Keep the short one for June. Bring me a dry sheet so I can make the cover.",
+      "bytes": 43244
+    },
+    "chime-wrong": {
+      "voice": "af_heart",
+      "speed": 0.86,
+      "duration": 3.255,
+      "text": "It has to be new, and it has to fit.",
+      "bytes": 26732
+    },
+    "chime-journal": {
+      "voice": "af_heart",
+      "speed": 0.86,
+      "duration": 9.23,
+      "text": "Make two equal sides for the lantern. Keep the sharp tool here. The boat by the bridge has a pair of windows. A pair means two.",
+      "bytes": 74540
+    },
+    "chime-request": {
+      "voice": "af_heart",
+      "speed": 0.86,
+      "duration": 5.705,
+      "text": "I need a thin, dry material that lets light through. Bring it from the other shop.",
+      "bytes": 46316
+    },
+    "chime-q0": {
+      "voice": "af_heart",
+      "speed": 0.86,
+      "duration": 5.655,
+      "text": "I store power. Put me in a toy or a small clock to make it work. What am I?",
+      "bytes": 45932
+    },
+    "chime-use0": {
+      "voice": "af_heart",
+      "speed": 0.83,
+      "duration": 3.43,
+      "text": "battery. The clock needs a new battery.",
+      "bytes": 28076
+    },
+    "chime-q1": {
+      "voice": "af_heart",
+      "speed": 0.86,
+      "duration": 6.755,
+      "text": "I have two blades and two holes for your fingers. I open and close to cut things. What am I?",
+      "bytes": 54764
+    },
+    "chime-use1": {
+      "voice": "af_heart",
+      "speed": 0.83,
+      "duration": 3.83,
+      "text": "scissors. Use the scissors to cut a circle.",
+      "bytes": 31340
+    },
+    "chime-q2": {
+      "voice": "af_heart",
+      "speed": 0.86,
+      "duration": 6.705,
+      "text": "Bring the left edge of the sheet over to meet the right edge. Do not cut it. What do you do to the sheet?",
+      "bytes": 54380
+    },
+    "chime-use2": {
+      "voice": "af_heart",
+      "speed": 0.83,
+      "duration": 3.03,
+      "text": "fold. Fold the letter in half.",
+      "bytes": 25004
+    },
+    "lantern-final": {
+      "voice": "af_heart",
+      "speed": 0.86,
+      "duration": 7.78,
+      "text": "Look, Pip has a light! A little girl on the island is waving at us. She has been waiting all year for this letter.",
+      "bytes": 63020
+    },
+    "lantern-task": {
+      "voice": "af_heart",
+      "speed": 0.86,
+      "duration": 4.73,
+      "text": "Find Pip. Select the flag colour, then the number of windows.",
+      "bytes": 38636
+    },
+    "summit-talk": {
+      "voice": "af_sarah",
+      "speed": 0.905,
+      "duration": 10.305,
+      "text": "The valley lost its weather feed. Our balloon can carry one instrument. We need to know how cold the air is above the clouds. What should we measure?",
+      "bytes": 83180
+    },
+    "summit-reply": {
+      "voice": "af_sarah",
+      "speed": 0.905,
+      "duration": 8.855,
+      "text": "Exactly. The workshop has a protective case. The weather hut has a measuring device. Each team needs a part from the other.",
+      "bytes": 71468
+    },
+    "summit-wrong": {
+      "voice": "af_sarah",
+      "speed": 0.905,
+      "duration": 5.33,
+      "text": "Distance and weight are useful, but neither tells us how cold it is.",
+      "bytes": 43436
+    },
+    "summit-journal": {
+      "voice": "af_sarah",
+      "speed": 0.905,
+      "duration": 14.155,
+      "text": "Launch board. At dawn the wind blows from the west at twelve kilometres per hour. At noon it blows from the east at seven. At dusk it blows from the west at nine. The balloon drifts with the wind.",
+      "bytes": 113900
+    },
+    "summit-q0": {
+      "voice": "af_sarah",
+      "speed": 0.905,
+      "duration": 9.43,
+      "text": "The balloon lies flat. Pump gas into it until it expands. Which verb means to fill something with gas so that it grows in size?",
+      "bytes": 76076
+    },
+    "summit-use0": {
+      "voice": "af_sarah",
+      "speed": 0.875,
+      "duration": 4.43,
+      "text": "inflate. We must inflate the balloon before launch.",
+      "bytes": 36140
+    },
+    "summit-q1": {
+      "voice": "af_sarah",
+      "speed": 0.905,
+      "duration": 10.106,
+      "text": "The case and the instrument are secure. We are ready to ___ the weather balloon into the sky. Which verb also describes sending a rocket into space?",
+      "bytes": 81644
+    },
+    "summit-use1": {
+      "voice": "af_sarah",
+      "speed": 0.875,
+      "duration": 3.93,
+      "text": "launch. They will launch the balloon at sunset.",
+      "bytes": 32108
+    },
+    "loom-talk": {
+      "voice": "af_sarah",
+      "speed": 0.905,
+      "duration": 9.98,
+      "text": "The instrument must stay dry. This thick cloth absorbs water. The thinner fabric keeps rain out, even when stretched. Which one would you choose?",
+      "bytes": 80492
+    },
+    "loom-reply": {
+      "voice": "af_sarah",
+      "speed": 0.905,
+      "duration": 7.155,
+      "text": "Yes. Take the spare fabric to the weather hut. My case still needs the metal fastener stored there.",
+      "bytes": 58028
+    },
+    "loom-wrong": {
+      "voice": "af_sarah",
+      "speed": 0.905,
+      "duration": 4.706,
+      "text": "Thickness alone does not tell us whether rain will get through.",
+      "bytes": 38444
+    },
+    "loom-journal": {
+      "voice": "af_sarah",
+      "speed": 0.905,
+      "duration": 12.105,
+      "text": "The case has passed its wind test at ten kilometres per hour. Any wind stronger than that may tear the fabric. The launch team must choose a speed at or below this limit.",
+      "bytes": 97580
+    },
+    "loom-request": {
+      "voice": "af_sarah",
+      "speed": 0.905,
+      "duration": 6.755,
+      "text": "Choose the metal part that holds the case shut and can be opened again without cutting anything.",
+      "bytes": 54764
+    },
+    "loom-q0": {
+      "voice": "af_sarah",
+      "speed": 0.905,
+      "duration": 9.08,
+      "text": "Water cannot pass through this fabric even in heavy rain. Complete the label with a single adjective. \u201cFully ___ outdoor cover.\u201d",
+      "bytes": 73388
+    },
+    "loom-use0": {
+      "voice": "af_sarah",
+      "speed": 0.875,
+      "duration": 4.28,
+      "text": "waterproof. My hiking jacket is waterproof.",
+      "bytes": 34988
+    },
+    "loom-q1": {
+      "voice": "af_sarah",
+      "speed": 0.905,
+      "duration": 8.38,
+      "text": "This slender metal tool has a tiny opening called an eye. Thread passes through that opening. Name the tool.",
+      "bytes": 67820
+    },
+    "loom-use1": {
+      "voice": "af_sarah",
+      "speed": 0.875,
+      "duration": 4.155,
+      "text": "needle. She pushed the thread through the eye of a needle.",
+      "bytes": 34028
+    },
+    "loom-q2": {
+      "voice": "af_sarah",
+      "speed": 0.905,
+      "duration": 7.905,
+      "text": "Complete the instruction with a verb meaning to secure something firmly. \u201cPlease ___ the safety strap with the metal clip.\u201d",
+      "bytes": 63980
+    },
+    "loom-use2": {
+      "voice": "af_sarah",
+      "speed": 0.875,
+      "duration": 3.58,
+      "text": "fasten. Please fasten your seat belt.",
+      "bytes": 29420
+    },
+    "weather-talk": {
+      "voice": "af_sarah",
+      "speed": 0.905,
+      "duration": 9.955,
+      "text": "I want to compare readings from two instruments. One is in direct sunlight. The other is in the shade. How can we make this a fair comparison?",
+      "bytes": 80300
+    },
+    "weather-reply": {
+      "voice": "af_sarah",
+      "speed": 0.905,
+      "duration": 8.38,
+      "text": "That controls the effect of sunlight. Take this spare clip to Ivy and bring back some fabric to protect the device.",
+      "bytes": 67820
+    },
+    "weather-wrong": {
+      "voice": "af_sarah",
+      "speed": 0.905,
+      "duration": 5.355,
+      "text": "Sunlight changes the reading. Keep the conditions the same for both.",
+      "bytes": 43628
+    },
+    "weather-journal": {
+      "voice": "af_sarah",
+      "speed": 0.905,
+      "duration": 11.555,
+      "text": "The school lies east of the ridge. The balloon must travel towards the school. A west wind starts in the west and carries objects east. An east wind does the reverse.",
+      "bytes": 93164
+    },
+    "weather-request": {
+      "voice": "af_sarah",
+      "speed": 0.905,
+      "duration": 6.08,
+      "text": "Select the material from the workshop that prevents rain from reaching the electronics.",
+      "bytes": 49388
+    },
+    "weather-q0": {
+      "voice": "af_sarah",
+      "speed": 0.905,
+      "duration": 8.33,
+      "text": "This small metal object grips several sheets of paper together. You can remove it without making a hole. What is it?",
+      "bytes": 67436
+    },
+    "weather-use0": {
+      "voice": "af_sarah",
+      "speed": 0.875,
+      "duration": 4.005,
+      "text": "clip. A metal clip holds the notes together.",
+      "bytes": 32684
+    },
+    "weather-q1": {
+      "voice": "af_sarah",
+      "speed": 0.905,
+      "duration": 8.855,
+      "text": "A small electronic component detects changes in temperature and sends a signal to a computer. Name this component.",
+      "bytes": 71468
+    },
+    "weather-use1": {
+      "voice": "af_sarah",
+      "speed": 0.875,
+      "duration": 4.455,
+      "text": "sensor. A sensor detects changes in the air.",
+      "bytes": 36332
+    },
+    "weather-q2": {
+      "voice": "af_sarah",
+      "speed": 0.905,
+      "duration": 8.455,
+      "text": "Complete the instruction. \u201cUse the cover to ___ the device from rain.\u201d Choose a verb that means to keep it safe from damage.",
+      "bytes": 68396
+    },
+    "weather-use2": {
+      "voice": "af_sarah",
+      "speed": 0.875,
+      "duration": 4.63,
+      "text": "protect. Thick gloves protect your hands from the cold.",
+      "bytes": 37676
+    },
+    "ascent-final": {
+      "voice": "af_sarah",
+      "speed": 0.905,
+      "duration": 8.155,
+      "text": "A message from the school! The first reading just arrived. The children can see the balloon above the eastern ridge.",
+      "bytes": 65900
+    },
+    "ascent-task": {
+      "voice": "af_sarah",
+      "speed": 0.905,
+      "duration": 4.88,
+      "text": "Choose a safe departure, then predict the direction of travel.",
+      "bytes": 39788
+    },
+    "sanctuary-talk": {
+      "voice": "af_bella",
+      "speed": 0.95,
+      "duration": 12.506,
+      "text": "Our receiver places the turtle in two bays at once. The tag may be faulty, or another animal may be transmitting on the same channel. What should we do before drawing a conclusion?",
+      "bytes": 100844
+    },
+    "sanctuary-reply": {
+      "voice": "af_bella",
+      "speed": 0.95,
+      "duration": 9.13,
+      "text": "Agreed. The lab needs a field specimen. The field team needs a tracking device from the lab. We should compare both records.",
+      "bytes": 73772
+    },
+    "sanctuary-wrong": {
+      "voice": "af_bella",
+      "speed": 0.95,
+      "duration": 4.706,
+      "text": "We have competing explanations. We need independent checks.",
+      "bytes": 38444
+    },
+    "sanctuary-journal": {
+      "voice": "af_bella",
+      "speed": 0.95,
+      "duration": 14.88,
+      "text": "Passage survey. Kelp has twelve nesting sites and six boats per hour. Opal has ten sites and two boats per hour. Drift has eight sites and one boat per hour. All three passages are open at dawn and dusk.",
+      "bytes": 119660
+    },
+    "sanctuary-q0": {
+      "voice": "af_bella",
+      "speed": 0.95,
+      "duration": 10.605,
+      "text": "The two location reports should agree, yet they differ. Supply a noun for this unexplained difference. \u201cWe need to investigate the ___ between the two reports.\u201d",
+      "bytes": 85484
+    },
+    "sanctuary-use0": {
+      "voice": "af_bella",
+      "speed": 0.9199999999999999,
+      "duration": 4.73,
+      "text": "discrepancy. There was a discrepancy between the two accounts.",
+      "bytes": 38636
+    },
+    "sanctuary-q1": {
+      "voice": "af_bella",
+      "speed": 0.95,
+      "duration": 12.13,
+      "text": "The team helped an injured animal regain the ability to live independently. Which verb describes this work? \u201cThe team worked for months to ___ the turtle before its return to the wild.\u201d",
+      "bytes": 97772
+    },
+    "sanctuary-use1": {
+      "voice": "af_bella",
+      "speed": 0.9199999999999999,
+      "duration": 4.98,
+      "text": "rehabilitate. Volunteers rehabilitate injured seabirds.",
+      "bytes": 40556
+    },
+    "kelp-talk": {
+      "voice": "af_bella",
+      "speed": 0.95,
+      "duration": 10.555,
+      "text": "We surveyed a large meadow for an hour and a small one for ten minutes. The larger meadow yielded more sightings. Does that alone prove a higher density?",
+      "bytes": 85100
+    },
+    "kelp-reply": {
+      "voice": "af_bella",
+      "speed": 0.95,
+      "duration": 8.38,
+      "text": "Exactly. Compare equal areas for equal periods. Take a specimen to the lab, and bring me a working transmitter.",
+      "bytes": 67820
+    },
+    "kelp-wrong": {
+      "voice": "af_bella",
+      "speed": 0.95,
+      "duration": 5.505,
+      "text": "An extra fifty minutes could produce more sightings even at the same density.",
+      "bytes": 44780
+    },
+    "kelp-journal": {
+      "voice": "af_bella",
+      "speed": 0.95,
+      "duration": 12.655,
+      "text": "The nesting team excludes any passage with fewer than ten sites. Among the eligible passages, choose the one with the least traffic. Samples must be compared over equal periods.",
+      "bytes": 101996
+    },
+    "kelp-request": {
+      "voice": "af_bella",
+      "speed": 0.95,
+      "duration": 6.705,
+      "text": "Which item from the lab can broadcast a signal over a distance so that we can follow movement?",
+      "bytes": 54380
+    },
+    "kelp-q0": {
+      "voice": "af_bella",
+      "speed": 0.95,
+      "duration": 11.105,
+      "text": "A single blade of seagrass was collected, labelled and sent for scientific examination. What noun describes this individual object kept for study?",
+      "bytes": 89516
+    },
+    "kelp-use0": {
+      "voice": "af_bella",
+      "speed": 0.9199999999999999,
+      "duration": 5.155,
+      "text": "specimen. Each specimen has its own identification number.",
+      "bytes": 41900
+    },
+    "kelp-q1": {
+      "voice": "af_bella",
+      "speed": 0.95,
+      "duration": 7.68,
+      "text": "A survey counts individuals per square metre. What quantity expresses the number of individuals per unit area?",
+      "bytes": 62060
+    },
+    "kelp-use1": {
+      "voice": "af_bella",
+      "speed": 0.9199999999999999,
+      "duration": 4.13,
+      "text": "density. We measured the density of young plants.",
+      "bytes": 33836
+    },
+    "kelp-q2": {
+      "voice": "af_bella",
+      "speed": 0.95,
+      "duration": 9.73,
+      "text": "\u201cWe will ___ changes in the turtle\u2019s position every hour for a month.\u201d Which verb means to observe and record something systematically over time?",
+      "bytes": 78572
+    },
+    "kelp-use2": {
+      "voice": "af_bella",
+      "speed": 0.9199999999999999,
+      "duration": 4.98,
+      "text": "monitor. Researchers monitor migration throughout the season.",
+      "bytes": 40556
+    },
+    "hydro-talk": {
+      "voice": "af_bella",
+      "speed": 0.95,
+      "duration": 9.855,
+      "text": "A test tag and the turtle\u2019s tag share a channel. We turned off the test tag and the second track vanished. What does that observation support?",
+      "bytes": 79532
+    },
+    "hydro-reply": {
+      "voice": "af_bella",
+      "speed": 0.95,
+      "duration": 9.455,
+      "text": "That explains the duplicate track. Take a spare unit to the meadow. Bring back a labelled plant sample for the independent habitat check.",
+      "bytes": 76268
+    },
+    "hydro-wrong": {
+      "voice": "af_bella",
+      "speed": 0.95,
+      "duration": 5.655,
+      "text": "Only the test equipment was switched off. Which signal changed at the same time?",
+      "bytes": 45932
+    },
+    "hydro-journal": {
+      "voice": "af_bella",
+      "speed": 0.95,
+      "duration": 15.18,
+      "text": "Traffic noise falls below the monitoring threshold only after sunset. Use the first available departure after sunset. The dawn boat leaves just before sunrise, and the dusk boat leaves just after sunset.",
+      "bytes": 122156
+    },
+    "hydro-request": {
+      "voice": "af_bella",
+      "speed": 0.95,
+      "duration": 8.755,
+      "text": "Insert the labelled biological material from the meadow. An electronic component cannot establish which plants grow there.",
+      "bytes": 70700
+    },
+    "hydro-q0": {
+      "voice": "af_bella",
+      "speed": 0.95,
+      "duration": 9.18,
+      "text": "The receiver picks up a radio signal. Name the electronic device at the other end that sends it. Form a noun from transmit.",
+      "bytes": 74156
+    },
+    "hydro-use0": {
+      "voice": "af_bella",
+      "speed": 0.9199999999999999,
+      "duration": 4.655,
+      "text": "transmitter. The transmitter sends a signal every minute.",
+      "bytes": 37868
+    },
+    "hydro-q1": {
+      "voice": "af_bella",
+      "speed": 0.95,
+      "duration": 9.53,
+      "text": "Before taking measurements, we compare the instrument with a known standard and adjust its readings. Which verb describes this procedure?",
+      "bytes": 77036
+    },
+    "hydro-use1": {
+      "voice": "af_bella",
+      "speed": 0.9199999999999999,
+      "duration": 5.306,
+      "text": "calibrate. Technicians calibrate the equipment before each survey.",
+      "bytes": 43244
+    },
+    "hydro-q2": {
+      "voice": "af_bella",
+      "speed": 0.95,
+      "duration": 9.83,
+      "text": "Use an independent sample to establish whether a claim is true. Complete the sentence. \u201cWe must ___ that the plant belongs to this habitat.\u201d",
+      "bytes": 79340
+    },
+    "hydro-use2": {
+      "voice": "af_bella",
+      "speed": 0.9199999999999999,
+      "duration": 4.38,
+      "text": "verify. We need to verify the origin of the sample.",
+      "bytes": 35756
+    },
+    "haven-final": {
+      "voice": "af_bella",
+      "speed": 0.95,
+      "duration": 8.83,
+      "text": "The turtle is on her way. We have one clear signal now. A week later, a single trail of flipper marks appeared on the beach.",
+      "bytes": 71276
+    },
+    "haven-task": {
+      "voice": "af_bella",
+      "speed": 0.95,
+      "duration": 6.506,
+      "text": "Select the eligible passage with the least traffic, then the first departure after sunset.",
+      "bytes": 52844
     }
   }
 }
