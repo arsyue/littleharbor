@@ -1,7 +1,9 @@
 {
-  "success": false,
+  "success": true,
   "shots": [
     "desktop",
+    "share",
+    "profiles",
     "desktop-play",
     "desktop-clue",
     "small",
@@ -18,6 +20,8 @@
     "portrait-quiz",
     "fallback",
     "phone",
+    "scan",
+    "mobile-profiles",
     "route0",
     "intro",
     "post",
@@ -27,15 +31,53 @@
     "feedback",
     "loot",
     "order",
+    "post-trail",
+    "companion0",
+    "party0",
     "gate",
     "reward",
     "creek",
     "dock",
+    "market",
+    "market-trail",
+    "grotto",
+    "grotto-gate",
     "beacon",
+    "beacon-gate",
     "ending0",
     "wordbook",
     "map",
-    "failure"
+    "route1",
+    "archive",
+    "archive-question",
+    "archive-trail",
+    "companion1",
+    "party1",
+    "garden",
+    "garden-gate",
+    "tram",
+    "wind",
+    "wind-trail",
+    "clock",
+    "clock-gate",
+    "dome",
+    "ending1",
+    "route2",
+    "airlock",
+    "airlock-question",
+    "airlock-trail",
+    "companion2",
+    "party2",
+    "power",
+    "power-gate",
+    "sonar",
+    "sonar-gate",
+    "reef",
+    "reef-trail",
+    "vent",
+    "vault",
+    "vault-gate",
+    "ending2"
   ],
   "events": [
     {
@@ -103,7 +145,15 @@
       "issue": []
     },
     {
+      "screen": "post.trail",
+      "issue": []
+    },
+    {
       "screen": "creek",
+      "issue": []
+    },
+    {
+      "screen": "creek.trail",
       "issue": []
     },
     {
@@ -111,13 +161,143 @@
       "issue": []
     },
     {
+      "screen": "dock.trail",
+      "issue": []
+    },
+    {
+      "screen": "market",
+      "issue": []
+    },
+    {
+      "screen": "market.trail",
+      "issue": []
+    },
+    {
+      "screen": "grotto",
+      "issue": []
+    },
+    {
+      "screen": "grotto.trail",
+      "issue": []
+    },
+    {
       "screen": "beacon",
+      "issue": []
+    },
+    {
+      "screen": "beacon.trail",
+      "issue": []
+    },
+    {
+      "screen": "archive",
+      "issue": []
+    },
+    {
+      "screen": "archive-question",
+      "issue": []
+    },
+    {
+      "screen": "archive.trail",
+      "issue": []
+    },
+    {
+      "screen": "garden",
+      "issue": []
+    },
+    {
+      "screen": "garden.trail",
+      "issue": []
+    },
+    {
+      "screen": "tram",
+      "issue": []
+    },
+    {
+      "screen": "tram.trail",
+      "issue": []
+    },
+    {
+      "screen": "wind",
+      "issue": []
+    },
+    {
+      "screen": "wind.trail",
+      "issue": []
+    },
+    {
+      "screen": "clock",
+      "issue": []
+    },
+    {
+      "screen": "clock.trail",
+      "issue": []
+    },
+    {
+      "screen": "dome",
+      "issue": []
+    },
+    {
+      "screen": "dome.trail",
+      "issue": []
+    },
+    {
+      "screen": "airlock",
+      "issue": []
+    },
+    {
+      "screen": "airlock-question",
+      "issue": []
+    },
+    {
+      "screen": "airlock.trail",
+      "issue": []
+    },
+    {
+      "screen": "power",
+      "issue": []
+    },
+    {
+      "screen": "power.trail",
+      "issue": []
+    },
+    {
+      "screen": "sonar",
+      "issue": []
+    },
+    {
+      "screen": "sonar.trail",
+      "issue": []
+    },
+    {
+      "screen": "reef",
+      "issue": []
+    },
+    {
+      "screen": "reef.trail",
+      "issue": []
+    },
+    {
+      "screen": "vent",
+      "issue": []
+    },
+    {
+      "screen": "vent.trail",
+      "issue": []
+    },
+    {
+      "screen": "vault",
+      "issue": []
+    },
+    {
+      "screen": "vault.trail",
       "issue": []
     }
   ],
   "errors": [],
   "routes": [
-    "harbor"
+    "harbor",
+    "ridge",
+    "ocean"
   ],
   "sizes": [
     {
@@ -170,6 +350,6 @@
       ]
     }
   ],
-  "failure": "TimeoutError: locator.tap: Timeout 11000ms exceeded.\nCall log:\n  - waiting for locator('[data-act=\"home\"]').filter({ visible: true }).first()\n    - locator resolved to <button title=\"选择路线\" type=\"button\" class=\"circle\" data-act=\"home\" aria-label=\"选择路线\">…</button>\n  - attempting tap action\n    2 × waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <section id=\"panel\" role=\"dialog\" aria-modal=\"true\" aria-label=\"雾港来信\" class=\"map-panel\">…</section> from <div id=\"veil\">…</div> subtree intercepts pointer events\n    - retrying tap action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <section id=\"panel\" role=\"dialog\" aria-modal=\"true\" aria-label=\"雾港来信\" class=\"map-panel\">…</section> from <div id=\"veil\">…</div> subtree intercepts pointer events\n    - retrying tap action\n      - waiting 100ms\n    20 × waiting for element to be visible, enabled and stable\n       - element is visible, enabled and stable\n       - scrolling into view if needed\n       - done scrolling\n       - <section id=\"panel\" role=\"dialog\" aria-modal=\"true\" aria-label=\"雾港来信\" class=\"map-panel\">…</section> from <div id=\"veil\">…</div> subtree intercepts pointer events\n     - retrying tap action\n       - waiting 500ms\n",
-  "at": "home "
+  "missions": 18,
+  "profiles": true
 }
