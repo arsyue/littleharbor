@@ -15,6 +15,48 @@
       "text": "The last mail boat is lost in the fog. I put a letter from the captain in one of our three boxes. From left to right, the boxes are red, green and blue. Bring it to the lighthouse. ,  Mira",
       "bytes": 111596
     },
+    "post-order": {
+      "voice": "af_heart",
+      "speed": 0.86,
+      "duration": 5.63,
+      "text": "Thread the loose end through the hook. Then attach the tool that attracts iron.",
+      "bytes": 45740
+    },
+    "post-gate": {
+      "voice": "af_heart",
+      "speed": 0.86,
+      "duration": 3.605,
+      "text": "Which box did Mira mean? Pick its colour.",
+      "bytes": 29612
+    },
+    "post-trail0": {
+      "voice": "af_heart",
+      "speed": 0.86,
+      "duration": 3.33,
+      "text": "A , blank,  holds my photo on the fridge.",
+      "bytes": 27308
+    },
+    "post-trail1": {
+      "voice": "af_heart",
+      "speed": 0.86,
+      "duration": 3.38,
+      "text": "The climber tied a , blank,  around the tree.",
+      "bytes": 27692
+    },
+    "post-trail2": {
+      "voice": "af_heart",
+      "speed": 0.86,
+      "duration": 2.98,
+      "text": "Please , blank,  the door towards you.",
+      "bytes": 24620
+    },
+    "post-trail3": {
+      "voice": "af_heart",
+      "speed": 0.86,
+      "duration": 2.68,
+      "text": "Each postcard needs a , blank, .",
+      "bytes": 22124
+    },
     "post-q0": {
       "voice": "af_heart",
       "speed": 0.86,
@@ -84,6 +126,48 @@
       "duration": 11.43,
       "text": "Three paths go down the hill. The north path has two trees. The west path has one tree. The east path has only stones. The tide is coming in fast.",
       "bytes": 92204
+    },
+    "creek-order": {
+      "voice": "af_heart",
+      "speed": 0.86,
+      "duration": 5.58,
+      "text": "Lay the material across the gap. Then use the tool to drive the nails in.",
+      "bytes": 45356
+    },
+    "creek-gate": {
+      "voice": "af_heart",
+      "speed": 0.86,
+      "duration": 4.455,
+      "text": "Which path matches both the letter and the radio message?",
+      "bytes": 36332
+    },
+    "creek-trail0": {
+      "voice": "af_heart",
+      "speed": 0.86,
+      "duration": 4.355,
+      "text": "This desk is made of , blank, . It came from an old tree.",
+      "bytes": 35564
+    },
+    "creek-trail1": {
+      "voice": "af_heart",
+      "speed": 0.86,
+      "duration": 2.83,
+      "text": "Use a , blank,  to hit the nail.",
+      "bytes": 23276
+    },
+    "creek-trail2": {
+      "voice": "af_heart",
+      "speed": 0.86,
+      "duration": 2.805,
+      "text": "Can you , blank,  my broken bike?",
+      "bytes": 23084
+    },
+    "creek-trail3": {
+      "voice": "af_heart",
+      "speed": 0.86,
+      "duration": 3.205,
+      "text": "One yellow , blank,  fell from the tree.",
+      "bytes": 26348
     },
     "creek-q0": {
       "voice": "af_heart",
@@ -155,6 +239,48 @@
       "text": "There are three marks on the captain\u2019s chart. The white buoy is between the bell and the rocks. Pass all three before you head out to sea.",
       "bytes": 72620
     },
+    "dock-order": {
+      "voice": "af_heart",
+      "speed": 0.86,
+      "duration": 4.455,
+      "text": "Check which way is north before you put anything into the water.",
+      "bytes": 36332
+    },
+    "dock-gate": {
+      "voice": "af_heart",
+      "speed": 0.86,
+      "duration": 3.13,
+      "text": "Tap the three marks in sailing order.",
+      "bytes": 25772
+    },
+    "dock-trail0": {
+      "voice": "af_heart",
+      "speed": 0.86,
+      "duration": 5.005,
+      "text": "My boat has lost one , blank, . I can only paddle on one side.",
+      "bytes": 40748
+    },
+    "dock-trail1": {
+      "voice": "af_heart",
+      "speed": 0.86,
+      "duration": 3.105,
+      "text": "The needle of a , blank,  points north.",
+      "bytes": 25580
+    },
+    "dock-trail2": {
+      "voice": "af_heart",
+      "speed": 0.86,
+      "duration": 3.83,
+      "text": "We can , blank,  across the lake in this small boat.",
+      "bytes": 31340
+    },
+    "dock-trail3": {
+      "voice": "af_heart",
+      "speed": 0.86,
+      "duration": 4.08,
+      "text": "A large , blank,  hit the beach and covered my feet.",
+      "bytes": 33260
+    },
     "dock-q0": {
       "voice": "af_heart",
       "speed": 0.86,
@@ -224,6 +350,48 @@
       "duration": 12.555,
       "text": "Three birds live above my shop. Snow has a blue bell. Salt has a red bell. Pepper has a red hat, but no bell. Please leave the food by the small boat. ,  The baker",
       "bytes": 101228
+    },
+    "market-order": {
+      "voice": "af_heart",
+      "speed": 0.86,
+      "duration": 5.08,
+      "text": "Put down the woven container. Then fill it with food from the baker.",
+      "bytes": 41324
+    },
+    "market-gate": {
+      "voice": "af_heart",
+      "speed": 0.86,
+      "duration": 2.906,
+      "text": "Whose bell will guide you through the cave?",
+      "bytes": 24044
+    },
+    "market-trail0": {
+      "voice": "af_heart",
+      "speed": 0.86,
+      "duration": 4.18,
+      "text": "Put the picnic food in this , blank,  and hold the handle.",
+      "bytes": 34220
+    },
+    "market-trail1": {
+      "voice": "af_heart",
+      "speed": 0.86,
+      "duration": 3.63,
+      "text": "We need two slices of , blank,  for a sandwich.",
+      "bytes": 29804
+    },
+    "market-trail2": {
+      "voice": "af_heart",
+      "speed": 0.86,
+      "duration": 4.53,
+      "text": "Please , blank,  the cat before school. Her bowl is empty.",
+      "bytes": 36908
+    },
+    "market-trail3": {
+      "voice": "af_heart",
+      "speed": 0.86,
+      "duration": 3.105,
+      "text": "The plane has a light on each , blank, .",
+      "bytes": 25580
     },
     "market-q0": {
       "voice": "af_heart",
@@ -295,6 +463,48 @@
       "text": "The signs in the cave change after dark. Tonight a star means left. A fish means straight ahead. A moon means right. You need three moves to reach the lift.",
       "bytes": 93356
     },
+    "grotto-order": {
+      "voice": "af_heart",
+      "speed": 0.86,
+      "duration": 3.305,
+      "text": "Switch on the light before studying the route.",
+      "bytes": 27116
+    },
+    "grotto-gate": {
+      "voice": "af_heart",
+      "speed": 0.86,
+      "duration": 3.255,
+      "text": "Choose the three moves that lead to the lift.",
+      "bytes": 26732
+    },
+    "grotto-trail0": {
+      "voice": "af_heart",
+      "speed": 0.86,
+      "duration": 4.106,
+      "text": "Take a , blank,  with fresh batteries into the dark tent.",
+      "bytes": 33644
+    },
+    "grotto-trail1": {
+      "voice": "af_heart",
+      "speed": 0.86,
+      "duration": 2.93,
+      "text": "Find our street on this city , blank, .",
+      "bytes": 24236
+    },
+    "grotto-trail2": {
+      "voice": "af_heart",
+      "speed": 0.86,
+      "duration": 2.98,
+      "text": "At the next corner, , blank,  right.",
+      "bytes": 24620
+    },
+    "grotto-trail3": {
+      "voice": "af_heart",
+      "speed": 0.86,
+      "duration": 3.63,
+      "text": "At sunset, my , blank,  is long and dark.",
+      "bytes": 29804
+    },
     "grotto-q0": {
       "voice": "af_heart",
       "speed": 0.86,
@@ -364,6 +574,55 @@
       "duration": 12.28,
       "text": "Signal book. A short flash lasts one second. A long flash lasts three. The captain once told me, \u201cEvery letter is a little light. Never let the last one go out.\u201d",
       "bytes": 98924
+    },
+    "beacon-order": {
+      "voice": "af_heart",
+      "speed": 0.86,
+      "duration": 5.355,
+      "text": "Install the part that reflects light. Fill the empty tank afterwards.",
+      "bytes": 43628
+    },
+    "beacon-gate": {
+      "voice": "af_heart",
+      "speed": 0.86,
+      "duration": 4.13,
+      "text": "Send the night signal. You can use a key more than once.",
+      "bytes": 33836
+    },
+    "beacon-ending": {
+      "voice": "af_heart",
+      "speed": 0.86,
+      "duration": 4.305,
+      "text": "A letter with your name on it. Thank you for bringing us home.",
+      "bytes": 35180
+    },
+    "beacon-trail0": {
+      "voice": "af_heart",
+      "speed": 0.86,
+      "duration": 3.705,
+      "text": "A drop of , blank,  will help the old wheel move.",
+      "bytes": 30380
+    },
+    "beacon-trail1": {
+      "voice": "af_heart",
+      "speed": 0.86,
+      "duration": 2.68,
+      "text": "I saw my face in the , blank, .",
+      "bytes": 22124
+    },
+    "beacon-trail2": {
+      "voice": "af_heart",
+      "speed": 0.86,
+      "duration": 3.855,
+      "text": "It is getting dark. Please , blank,  the candle.",
+      "bytes": 31532
+    },
+    "beacon-trail3": {
+      "voice": "af_heart",
+      "speed": 0.86,
+      "duration": 3.43,
+      "text": "I found a soft white , blank,  from a bird.",
+      "bytes": 28076
     },
     "beacon-q0": {
       "voice": "af_heart",
@@ -435,6 +694,48 @@
       "text": "Cabinet inventory, top to bottom. A holds old portraits. B holds maps. C holds letters. D holds nothing. The missing chart is thin enough to hide inside a letter.",
       "bytes": 99884
     },
+    "archive-order": {
+      "voice": "af_sarah",
+      "speed": 0.905,
+      "duration": 5.08,
+      "text": "Find the correct page number before examining its tiny marks.",
+      "bytes": 41324
+    },
+    "archive-gate": {
+      "voice": "af_sarah",
+      "speed": 0.905,
+      "duration": 2.98,
+      "text": "Which drawer contains the letter?",
+      "bytes": 24620
+    },
+    "archive-trail0": {
+      "voice": "af_sarah",
+      "speed": 0.905,
+      "duration": 5.005,
+      "text": "The , blank,  at the back of the book lists topics alphabetically.",
+      "bytes": 40748
+    },
+    "archive-trail1": {
+      "voice": "af_sarah",
+      "speed": 0.905,
+      "duration": 4.455,
+      "text": "Clean the camera , blank,  before taking a photograph.",
+      "bytes": 36332
+    },
+    "archive-trail2": {
+      "voice": "af_sarah",
+      "speed": 0.905,
+      "duration": 4.43,
+      "text": "If we , blank,  both teams, we will have ten players.",
+      "bytes": 36140
+    },
+    "archive-trail3": {
+      "voice": "af_sarah",
+      "speed": 0.905,
+      "duration": 3.905,
+      "text": "Leave a wide , blank,  on the left for comments.",
+      "bytes": 31916
+    },
     "archive-q0": {
       "voice": "af_sarah",
       "speed": 0.905,
@@ -504,6 +805,48 @@
       "duration": 12.055,
       "text": "Care card. Water settings are low, medium and high. The plant survives at temperatures from eight to sixteen degrees. Its blue petals carry the code for the cable car.",
       "bytes": 97196
+    },
+    "garden-order": {
+      "voice": "af_sarah",
+      "speed": 0.905,
+      "duration": 6.03,
+      "text": "First read the air in degrees. Only then check how much water the soil holds.",
+      "bytes": 49004
+    },
+    "garden-gate": {
+      "voice": "af_sarah",
+      "speed": 0.905,
+      "duration": 3.605,
+      "text": "Set the water first, then the temperature.",
+      "bytes": 29612
+    },
+    "garden-trail0": {
+      "voice": "af_sarah",
+      "speed": 0.905,
+      "duration": 3.83,
+      "text": "The dry air draws , blank,  out of the soil.",
+      "bytes": 31340
+    },
+    "garden-trail1": {
+      "voice": "af_sarah",
+      "speed": 0.905,
+      "duration": 5.405,
+      "text": "The water freezes when its , blank,  falls to zero degrees Celsius.",
+      "bytes": 44012
+    },
+    "garden-trail2": {
+      "voice": "af_sarah",
+      "speed": 0.905,
+      "duration": 3.63,
+      "text": "Open both windows to , blank,  the room.",
+      "bytes": 29804
+    },
+    "garden-trail3": {
+      "voice": "af_sarah",
+      "speed": 0.905,
+      "duration": 4.83,
+      "text": "A dry towel can , blank,  a surprising amount of water.",
+      "bytes": 39404
     },
     "garden-q0": {
       "voice": "af_sarah",
@@ -575,6 +918,48 @@
       "text": "Maintenance report. The last three cars leave at six o\u2019clock, six fifteen and six twenty. A loose cable triggered the emergency brake. Inspect both ends before departure.",
       "bytes": 100268
     },
+    "tram-order": {
+      "voice": "af_sarah",
+      "speed": 0.905,
+      "duration": 4.53,
+      "text": "Fit the grooved wheel before testing the force on the cable.",
+      "bytes": 36908
+    },
+    "tram-gate": {
+      "voice": "af_sarah",
+      "speed": 0.905,
+      "duration": 4.305,
+      "text": "Choose the latest departure that gets you there safely.",
+      "bytes": 35180
+    },
+    "tram-trail0": {
+      "voice": "af_sarah",
+      "speed": 0.905,
+      "duration": 4.005,
+      "text": "Run the rope over a , blank,  to raise the flag.",
+      "bytes": 32684
+    },
+    "tram-trail1": {
+      "voice": "af_sarah",
+      "speed": 0.905,
+      "duration": 4.305,
+      "text": "The strings of a guitar must be under the right , blank, .",
+      "bytes": 35180
+    },
+    "tram-trail2": {
+      "voice": "af_sarah",
+      "speed": 0.905,
+      "duration": 3.73,
+      "text": "Press this button to , blank,  the door lock.",
+      "bytes": 30572
+    },
+    "tram-trail3": {
+      "voice": "af_sarah",
+      "speed": 0.905,
+      "duration": 4.455,
+      "text": "At high , blank,  there is less oxygen in each breath.",
+      "bytes": 36332
+    },
     "tram-q0": {
       "voice": "af_sarah",
       "speed": 0.905,
@@ -644,6 +1029,48 @@
       "duration": 16.28,
       "text": "Maintenance log. The wind is coming from the northwest. Passage Ash faces northwest and has a new handrail. Birch faces south but its handrail is under repair. Cedar faces east and passed every safety check this morning.",
       "bytes": 130988
+    },
+    "wind-order": {
+      "voice": "af_sarah",
+      "speed": 0.905,
+      "duration": 5.205,
+      "text": "Check how fast the air is moving before you record where it comes from.",
+      "bytes": 42284
+    },
+    "wind-gate": {
+      "voice": "af_sarah",
+      "speed": 0.905,
+      "duration": 3.455,
+      "text": "Which passage meets both conditions?",
+      "bytes": 28268
+    },
+    "wind-trail0": {
+      "voice": "af_sarah",
+      "speed": 0.905,
+      "duration": 3.43,
+      "text": "The arrow shows the , blank,  of travel.",
+      "bytes": 28076
+    },
+    "wind-trail1": {
+      "voice": "af_sarah",
+      "speed": 0.905,
+      "duration": 3.88,
+      "text": "Reduce your , blank,  as you approach the curve.",
+      "bytes": 31724
+    },
+    "wind-trail2": {
+      "voice": "af_sarah",
+      "speed": 0.905,
+      "duration": 3.506,
+      "text": "You can , blank,  the height of this chair.",
+      "bytes": 28844
+    },
+    "wind-trail3": {
+      "voice": "af_sarah",
+      "speed": 0.905,
+      "duration": 4.08,
+      "text": "The weather , blank,  says snow is likely tonight.",
+      "bytes": 33260
     },
     "wind-q0": {
       "voice": "af_sarah",
@@ -715,6 +1142,48 @@
       "text": "There were exactly three observations tonight. The first reading was eight minutes past nine. The second was fifteen minutes past nine. The last was twenty-six minutes past nine. Use the same correction for all three entries.",
       "bytes": 126380
     },
+    "clock-order": {
+      "voice": "af_sarah",
+      "speed": 0.905,
+      "duration": 5.155,
+      "text": "Hang the brass piece first. Then listen for the regular pattern.",
+      "bytes": 41900
+    },
+    "clock-gate": {
+      "voice": "af_sarah",
+      "speed": 0.905,
+      "duration": 4.505,
+      "text": "Set the corrected times in the order Elin requested.",
+      "bytes": 36716
+    },
+    "clock-trail0": {
+      "voice": "af_sarah",
+      "speed": 0.905,
+      "duration": 3.905,
+      "text": "The dancers moved to the , blank,  of the drums.",
+      "bytes": 31916
+    },
+    "clock-trail1": {
+      "voice": "af_sarah",
+      "speed": 0.905,
+      "duration": 4.03,
+      "text": "Check the , blank,  of your luggage in kilograms.",
+      "bytes": 32876
+    },
+    "clock-trail2": {
+      "voice": "af_sarah",
+      "speed": 0.905,
+      "duration": 3.83,
+      "text": "Spread your arms to keep your , blank,  on the ice.",
+      "bytes": 31340
+    },
+    "clock-trail3": {
+      "voice": "af_sarah",
+      "speed": 0.905,
+      "duration": 4.98,
+      "text": "Two tests gave the true distance. The results were , blank, .",
+      "bytes": 40556
+    },
     "clock-q0": {
       "voice": "af_sarah",
       "speed": 0.905,
@@ -784,6 +1253,55 @@
       "duration": 14.83,
       "text": "Observation record. The comet appears near three stars in one minute. Lyra is marked two, Vega is marked one, and Mira is marked five. Our guide names are local code names, not the official star names.",
       "bytes": 119276
+    },
+    "dome-order": {
+      "voice": "af_sarah",
+      "speed": 0.905,
+      "duration": 6.03,
+      "text": "Predict the comet\u2019s path. Then set the direction of the telescope in degrees.",
+      "bytes": 49004
+    },
+    "dome-gate": {
+      "voice": "af_sarah",
+      "speed": 0.905,
+      "duration": 4.055,
+      "text": "Select the three guide marks, faintest first.",
+      "bytes": 33068
+    },
+    "dome-ending": {
+      "voice": "af_sarah",
+      "speed": 0.905,
+      "duration": 5.33,
+      "text": "The next observer will read your notes. Look up. You might see it too.",
+      "bytes": 43436
+    },
+    "dome-trail0": {
+      "voice": "af_sarah",
+      "speed": 0.905,
+      "duration": 3.18,
+      "text": "Two roads meet at a right , blank, .",
+      "bytes": 26156
+    },
+    "dome-trail1": {
+      "voice": "af_sarah",
+      "speed": 0.905,
+      "duration": 4.905,
+      "text": "The satellite completes one , blank,  around Earth each day.",
+      "bytes": 39980
+    },
+    "dome-trail2": {
+      "voice": "af_sarah",
+      "speed": 0.905,
+      "duration": 4.155,
+      "text": "Turn the ring until the image comes into , blank, .",
+      "bytes": 34028
+    },
+    "dome-trail3": {
+      "voice": "af_sarah",
+      "speed": 0.905,
+      "duration": 4.155,
+      "text": "As the fog lifted, the summit became , blank, .",
+      "bytes": 34028
     },
     "dome-q0": {
       "voice": "af_sarah",
@@ -855,6 +1373,48 @@
       "text": "Supply manifest. Alloy A is rigid but resists corrosion. Rubber B is flexible and salt-resistant. Fabric C bends easily but absorbs seawater. The smallest leak could destroy the only surviving recordings of a migrating whale family.",
       "bytes": 146348
     },
+    "airlock-order": {
+      "voice": "af_bella",
+      "speed": 0.95,
+      "duration": 4.48,
+      "text": "Treat the damaged metal before fitting a seal that bends.",
+      "bytes": 36524
+    },
+    "airlock-gate": {
+      "voice": "af_bella",
+      "speed": 0.95,
+      "duration": 4.38,
+      "text": "Which spare satisfies both requirements in the transmission?",
+      "bytes": 35756
+    },
+    "airlock-trail0": {
+      "voice": "af_bella",
+      "speed": 0.95,
+      "duration": 4.53,
+      "text": "Salt spray accelerates the , blank,  of exposed metal.",
+      "bytes": 36908
+    },
+    "airlock-trail1": {
+      "voice": "af_bella",
+      "speed": 0.95,
+      "duration": 4.555,
+      "text": "A , blank,  work schedule allows staff to change their hours.",
+      "bytes": 37100
+    },
+    "airlock-trail2": {
+      "voice": "af_bella",
+      "speed": 0.95,
+      "duration": 4.93,
+      "text": "Extra funds were used to , blank,  access to education.",
+      "bytes": 40172
+    },
+    "airlock-trail3": {
+      "voice": "af_bella",
+      "speed": 0.95,
+      "duration": 4.18,
+      "text": "Without maintenance, the building will gradually , blank, .",
+      "bytes": 34220
+    },
     "airlock-q0": {
       "voice": "af_bella",
       "speed": 0.95,
@@ -924,6 +1484,48 @@
       "duration": 14.205,
       "text": "Power audit. The archive draws four units. The receiver requires five. The lift needs six. Lighting requires two. Any attempt to exceed the available supply shuts down the entire grid.",
       "bytes": 114284
+    },
+    "power-order": {
+      "voice": "af_bella",
+      "speed": 0.95,
+      "duration": 4.88,
+      "text": "Protect the exposed cable before connecting the storage module.",
+      "bytes": 39788
+    },
+    "power-gate": {
+      "voice": "af_bella",
+      "speed": 0.95,
+      "duration": 6.105,
+      "text": "Select the protected system first, then one other. Use exactly nine units.",
+      "bytes": 49580
+    },
+    "power-trail0": {
+      "voice": "af_bella",
+      "speed": 0.95,
+      "duration": 4.106,
+      "text": "The theatre has a seating , blank,  of six hundred.",
+      "bytes": 33644
+    },
+    "power-trail1": {
+      "voice": "af_bella",
+      "speed": 0.95,
+      "duration": 4.18,
+      "text": "Thick wall , blank,  reduces heat loss in winter.",
+      "bytes": 34220
+    },
+    "power-trail2": {
+      "voice": "af_bella",
+      "speed": 0.95,
+      "duration": 4.405,
+      "text": "The committee must , blank,  funds among three projects.",
+      "bytes": 35948
+    },
+    "power-trail3": {
+      "voice": "af_bella",
+      "speed": 0.95,
+      "duration": 4.38,
+      "text": "Automation made several repetitive tasks , blank, .",
+      "bytes": 35756
     },
     "power-q0": {
       "voice": "af_bella",
@@ -995,6 +1597,48 @@
       "text": "Listening log. Channel A, calls at three, nine, fifteen and twenty-one seconds. Channel B, calls at one, seven, thirteen and nineteen seconds. Channel C, calls at two, eight, ten and twenty-three seconds. Each sensor started at the same instant.",
       "bytes": 145004
     },
+    "sonar-order": {
+      "voice": "af_bella",
+      "speed": 0.95,
+      "duration": 5.78,
+      "text": "Suppress the unwanted signals. Then check the number of cycles per second.",
+      "bytes": 46892
+    },
+    "sonar-gate": {
+      "voice": "af_bella",
+      "speed": 0.95,
+      "duration": 4.605,
+      "text": "Identify the original channel, not its delayed copy.",
+      "bytes": 37484
+    },
+    "sonar-trail0": {
+      "voice": "af_bella",
+      "speed": 0.95,
+      "duration": 5.53,
+      "text": "The bus service has increased in , blank,  from two to five trips per hour.",
+      "bytes": 44972
+    },
+    "sonar-trail1": {
+      "voice": "af_bella",
+      "speed": 0.95,
+      "duration": 4.305,
+      "text": "Electrical , blank,  disrupted the live broadcast.",
+      "bytes": 35180
+    },
+    "sonar-trail2": {
+      "voice": "af_bella",
+      "speed": 0.95,
+      "duration": 3.506,
+      "text": "Can you , blank,  a fact from an opinion?",
+      "bytes": 28844
+    },
+    "sonar-trail3": {
+      "voice": "af_bella",
+      "speed": 0.95,
+      "duration": 4.255,
+      "text": "A brief , blank,  separates the two acts of the play.",
+      "bytes": 34796
+    },
     "sonar-q0": {
       "voice": "af_bella",
       "speed": 0.95,
@@ -1064,6 +1708,48 @@
       "duration": 19.405,
       "text": "Each survey used an identical camera for ten minutes. At Amber, the count rose from twelve to twenty-four as the water warmed. At Indigo, it rose from nine to nineteen at a constant temperature. At Coral, it rose from fifteen to twenty-eight with no change in temperature.",
       "bytes": 155948
+    },
+    "reef-order": {
+      "voice": "af_bella",
+      "speed": 0.95,
+      "duration": 5.906,
+      "text": "Establish that conditions are stable before examining how many animals are present.",
+      "bytes": 48044
+    },
+    "reef-gate": {
+      "voice": "af_bella",
+      "speed": 0.95,
+      "duration": 4.08,
+      "text": "Mark the only site that satisfies both criteria.",
+      "bytes": 33260
+    },
+    "reef-trail0": {
+      "voice": "af_bella",
+      "speed": 0.95,
+      "duration": 4.005,
+      "text": "The forest supports an , blank,  of insect life.",
+      "bytes": 32684
+    },
+    "reef-trail1": {
+      "voice": "af_bella",
+      "speed": 0.95,
+      "duration": 4.706,
+      "text": "The engine maintained a , blank,  speed despite the incline.",
+      "bytes": 38444
+    },
+    "reef-trail2": {
+      "voice": "af_bella",
+      "speed": 0.95,
+      "duration": 4.855,
+      "text": "It is difficult to , blank,  the economic cost of lost sleep.",
+      "bytes": 39596
+    },
+    "reef-trail3": {
+      "voice": "af_bella",
+      "speed": 0.95,
+      "duration": 5.455,
+      "text": "The town was remarkably , blank,  after the flood and quickly recovered.",
+      "bytes": 44396
     },
     "reef-q0": {
       "voice": "af_bella",
@@ -1135,6 +1821,48 @@
       "text": "The samples are listed in chronological order. Jade measured ten just before the vent opened. Flint rose to eighteen. Opal fell to twelve. Pearl registered eleven. Quartz returned to ten. Heat from the vent can distort readings.",
       "bytes": 134828
     },
+    "vent-order": {
+      "voice": "af_bella",
+      "speed": 0.95,
+      "duration": 5.63,
+      "text": "Check for impurities before you establish a reference for later comparisons.",
+      "bytes": 45740
+    },
+    "vent-gate": {
+      "voice": "af_bella",
+      "speed": 0.95,
+      "duration": 4.805,
+      "text": "Choose the reference, then the earliest qualifying later sample.",
+      "bytes": 39212
+    },
+    "vent-trail0": {
+      "voice": "af_bella",
+      "speed": 0.95,
+      "duration": 4.055,
+      "text": "Strict hygiene reduces the risk of food , blank, .",
+      "bytes": 33068
+    },
+    "vent-trail1": {
+      "voice": "af_bella",
+      "speed": 0.95,
+      "duration": 4.706,
+      "text": "The initial survey provided a , blank,  for measuring progress.",
+      "bytes": 38444
+    },
+    "vent-trail2": {
+      "voice": "af_bella",
+      "speed": 0.95,
+      "duration": 5.505,
+      "text": "Close the partition to , blank,  the noisy machinery from the audience.",
+      "bytes": 44780
+    },
+    "vent-trail3": {
+      "voice": "af_bella",
+      "speed": 0.95,
+      "duration": 5.306,
+      "text": "One unexplained , blank,  stood out in an otherwise regular pattern.",
+      "bytes": 43244
+    },
     "vent-q0": {
       "voice": "af_bella",
       "speed": 0.95,
@@ -1204,6 +1932,55 @@
       "duration": 17.08,
       "text": "Review protocol. File Delta is the proposed migration route. File Echo is the original sound sample. File Lima contains a separate observation from a surface buoy. A good report distinguishes what we observed from what we inferred.",
       "bytes": 137324
+    },
+    "vault-order": {
+      "voice": "af_bella",
+      "speed": 0.95,
+      "duration": 6.23,
+      "text": "Keep the original sample intact. Only after that should you seek supporting evidence.",
+      "bytes": 50540
+    },
+    "vault-gate": {
+      "voice": "af_bella",
+      "speed": 0.95,
+      "duration": 3.98,
+      "text": "Transmit the three files in the required order.",
+      "bytes": 32492
+    },
+    "vault-ending": {
+      "voice": "af_bella",
+      "speed": 0.95,
+      "duration": 4.355,
+      "text": "The report has reached the surface. Both whales are safe.",
+      "bytes": 35564
+    },
+    "vault-trail0": {
+      "voice": "af_bella",
+      "speed": 0.95,
+      "duration": 4.955,
+      "text": "The museum controls humidity to , blank,  its manuscripts.",
+      "bytes": 40364
+    },
+    "vault-trail1": {
+      "voice": "af_bella",
+      "speed": 0.95,
+      "duration": 5.205,
+      "text": "Two independent witnesses can , blank,  her account of the event.",
+      "bytes": 42284
+    },
+    "vault-trail2": {
+      "voice": "af_bella",
+      "speed": 0.95,
+      "duration": 5.755,
+      "text": "From the muddy footprints, we can , blank,  that someone entered recently.",
+      "bytes": 46700
+    },
+    "vault-trail3": {
+      "voice": "af_bella",
+      "speed": 0.95,
+      "duration": 4.58,
+      "text": "The agreement remains , blank,  until both sides approve it.",
+      "bytes": 37292
     },
     "vault-q0": {
       "voice": "af_bella",
