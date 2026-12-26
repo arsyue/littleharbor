@@ -82,6 +82,7 @@ function advanceMoves(moves,t){
  }
  }
 }
+import {buddy} from './buddy.js'
 export class AdventureStage{
  constructor(container,callbacks,forceCanvas=false){
  this.box=container;this.cb=callbacks;this.c=document.createElement('canvas');this.box.prepend(this.c)
@@ -122,7 +123,7 @@ export class AdventureStage{
  }
  if(this.actor)this.scene.remove(this.actor.g)
  if(this.shadow){this.scene.remove(this.shadow);this.shadow.material.dispose()}
- this.moves=[];this.actor=null;this.path=[];this.action=null;this.shadow=null;this.keys.clear();this.down.clear()
+ this.moves=[];this.buddy=null;this.actor=null;this.path=[];this.action=null;this.shadow=null;this.keys.clear();this.down.clear()
  }
  show(route,chapter=null,progress={},keep=false){
  let previous=this.actor?.g.position.clone(),rot=this.actor?.g.rotation.y
@@ -135,6 +136,8 @@ export class AdventureStage{
  const {root,spots,spawn}=makeRoom(chapter,route,progress);this.world=root;this.spots=spots
  this.grid=gridFor(chapter.id,spots,progress)
  this.actor=makePlayer(route)
+ const rank=this.cb.rank?.()||0
+ if(rank&&progress)this.buddy=buddy(this.actor,route,rank)
  const [x,z]=keep&&previous?[previous.x,previous.z]:spawn
  this.actor.g.position.set(x,.061,z);this.actor.g.rotation.y=keep&&rot!=null?rot:this.yaw+.167
  if(!this.low){
@@ -259,6 +262,7 @@ export class AdventureStage{
  moving=true
  }else if(this.action){
  const handler=this.action;this.action=null
+ this.dirty=true
  if(this.face)this.actor.g.rotation.y=Math.atan2(this.face[0]-pos.x,this.face[1]-pos.z)
  handler()
  }
@@ -266,6 +270,7 @@ export class AdventureStage{
  this.actor.limbs.forEach((l,i)=>l.rotation.x=pace*(i===0||i===3?1:-1)*.581)
  this.actor.torso.position.y=.512+(moving?.042*absval(pace):this.reduced?0:sin(t*2.67)*.015)
  if(this.shadow)this.shadow.position.set(pos.x,.074,pos.z)
+ if(this.buddy)this.buddy.update(t,this.reduced||this.low)
  return moving
  }
  tick(now){

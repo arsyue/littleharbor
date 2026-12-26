@@ -37,7 +37,7 @@ export const transitions={
  vault:'双源录音匣插入档案终端。请检查两个来源，决定能否把航道建议发往海面。'
 }
 export const keyName='wordbound.adventure.1'
-export function newChapter(){return {mask:0,applied:0,secret:false,cleared:false,radio:false,note:false,visits:0,failures:0,hints:{},errors:{},uses:{}}}
+export function newChapter(){return {mask:0,applied:0,secret:false,trail:false,cleared:false,radio:false,note:false,visits:0,failures:0,hints:{},errors:{},uses:{}}}
 export function newGame(){return {ver:1,route:0,settings:{sound:true,slow:false,ambient:true,labels:true},paths:routes.map(r=>({current:0,levels:Object.fromEntries(r.chapters.map(c=>[c.id,newChapter()]))})),reviewed:{},badges:{}}}
 export function restore(raw){
  let dest=newGame()
@@ -54,7 +54,7 @@ export function restore(raw){
  const b=q.levels[chapter.id]
  b.mask=[0,1,2,3,7].includes(a.mask)?a.mask:0
  b.applied=b.mask===7?3:b.mask===3?(a.applied&3):0
- b.secret=!!a.secret;b.cleared=!!a.cleared&&b.mask===7
+ b.secret=!!a.secret;b.trail=a.trail===true&&b.secret&&b.mask===7;b.cleared=!!a.cleared&&b.mask===7
  b.radio=!!a.radio;b.note=!!a.note;b.visits=Number(a.visits)||0;b.failures=Number(a.failures)||0
  for(const s of [...chapter.steps,chapter.bonus]){const w=s.word
  b.hints[w]=Math.min(3,Math.max(0,Number(a.hints?.[w])||0));b.errors[w]=Math.max(0,Number(a.errors?.[w])||0)
@@ -71,7 +71,7 @@ export function restore(raw){
 }
 export function unlocked(game,r,j){return j===0||!!game.paths[r].levels[routes[r].chapters[j-1]?.id]?.cleared}
 export function total(game,ri=game.route){
- let earned=0,completed=0,secret=0,mistakes=0,clean=0,revised=0,xp=0
+ let earned=0,completed=0,bonds=0,secret=0,mistakes=0,clean=0,revised=0,xp=0
  let learned=[]
  const route=routes[ri]
  route.chapters.forEach((c,j)=>{
@@ -86,9 +86,10 @@ export function total(game,ri=game.route){
  }
  if(p.cleared){completed++;xp+=30}
  if(p.secret){secret++;xp+=10}
+ if(p.trail){bonds++;xp+=15}
  mistakes+=Object.values(p.errors).reduce((a,b)=>a+b,0)
  })
- return {earned,completed,secret,mistakes,clean,revised,xp,learned,level:Math.min(15,1+Math.floor(xp/50)),finished:completed===route.chapters.length}
+ return {earned,completed,bonds,secret,mistakes,clean,revised,xp,learned,level:Math.min(17,1+Math.floor(xp/50)),finished:completed===route.chapters.length}
 }
 export const cleanInput=s=>String(s).normalize('NFKC').trim().toLowerCase().replace(/[.?!,。！？]/g,'').replace(/\s+/g,' ')
 export function distance(a,b){

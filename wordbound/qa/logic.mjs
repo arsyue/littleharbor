@@ -1,4 +1,6 @@
 import assert from 'node:assert/strict'
+import {trails,makeTrail} from '../site/trail.js'
+import {buddy} from '../site/buddy.js'
 import * as state from '../site/state.js'
 import {routes} from '../site/quests.js'
 import {gridFor} from '../site/path.js'
@@ -9,8 +11,14 @@ for(const [i,r] of routes.entries()){
  game.route=i
  const hero=makeHero(i);assert(hero.children.length)
  assert(makePlayer(i).g.children.length)
+ for(let rank of [1,3,6]){
+ const a=makePlayer(i),pet=buddy(a,i,rank);pet.update(2.6,false);a.g.updateMatrixWorld()
+ a.g.traverse(n=>assert(n.matrixWorld.elements.every(Number.isFinite)))
+ }
  for(let [j,c] of r.chapters.entries()){
  counts.worlds++
+ assert(trails[c.id].length===4&&trails[c.id].every(([a,b])=>a.includes('___')&&b.length))
+ assert(new Set(makeTrail(c).asked).size===4)
  let p=game.paths[i].levels[c.id]
  assert(state.unlocked(game,i,j))
  if(j<r.chapters.length-1)assert(!state.unlocked(game,i,j+1))
@@ -48,7 +56,7 @@ for(const [i,r] of routes.entries()){
  assert(state.solve(p,c,a,'  '+s.word.toUpperCase()+' ').ok)
  for(const other of s.accept){assert(state.solve({...p,uses:{}},c,a,other).ok);counts.answers++}
  }
- assert(p.secret&&p.mask===7)
+ assert(p.secret&&p.mask===7);p.trail=true
  assert(!state.openLock(p,c,c.lock.order))
  p.radio=p.note=true
  assert(!state.openLock(p,c,['?']))
@@ -58,6 +66,6 @@ for(const [i,r] of routes.entries()){
  assert(game.paths[i].levels[c.id].cleared)
  }
  const report=state.total(game,i)
- assert(report.earned===r.chapters.length*4&&report.finished)
+ assert(report.earned===r.chapters.length*4&&report.finished&&report.bonds===r.chapters.length)
 }
 console.log('PASS',counts)

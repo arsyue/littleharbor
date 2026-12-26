@@ -1,4 +1,5 @@
 const shapes={
+ qr:'<path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/><path d="M7 7h3v3H7zM14 7h3v3h-3zM7 14h3v3H7zM14 13v3h3m0-3v.2M14 18h.2"/>',
  compass:'<circle cx="12" cy="12" r="9"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M16.5 7.5l-2.8 6.2-6.2 2.8 2.8-6.2z"/><circle cx="12" cy="12" r=".65"/>',
  star:'<path d="m12 1 2.7 8.3L23 12l-8.3 2.7L12 23l-2.7-8.3L1 12l8.3-2.7Z"/>',
  book:'<path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14M6 9l3 1m-3 3 3 1m6-4 3-1m-3 5 3-1"/>',
