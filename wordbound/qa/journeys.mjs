@@ -5,7 +5,7 @@ import path from 'node:path'
 import {chromium} from 'playwright'
 import {routes} from '../site/quests.js'
 import {voyages} from '../site/voyages.js'
-import {keyName} from '../site/state.js'
+import {keyName,restore} from '../site/state.js'
 const base=path.resolve('public/wordbound'),dir=path.resolve('wordbound/review')
 fs.mkdirSync(dir,{recursive:true})
 const server=http.createServer((req,res)=>{
@@ -103,7 +103,7 @@ async function expedition(ri){
  await press('audio')
  await start(ri)
  await clickSpot(0);await answer(route.chapters[0].steps[0].word,true);await p.locator('.vocab').waitFor();await press('close');await press('home')
- const origin=(await slot()).paths
+ const origin=restore(JSON.stringify(await slot())).paths
  await press('voyage');await panel(v.opening);await snap('special-'+ri);await press('close')
  await press('map',null,'#tools ');await p.waitForFunction(()=>[...document.querySelectorAll('.trip-cards img')].filter(i=>i.naturalWidth>0).length===3)
  await snap('special-map-'+ri);await press('close')
@@ -176,7 +176,7 @@ async function expedition(ri){
  await press('trip-launch');await panel(v.finale.end);await snap('badge-'+ri)
  const save=await slot()
  assert(save.trips[ri].cleared)
- assert.deepEqual(save.paths,origin)
+ assert.deepEqual(restore(JSON.stringify(save)).paths,origin)
  await press('wordbook');await btn('weak').waitFor()
  await press('weak');await answer(v.places[0].items[0].word,true);await press('next-review');await panel('复习完成')
  await press('close');await press('home');await press('profiles');await press('select-profile',1)
@@ -199,6 +199,8 @@ try{
  await load(640,320,true,'?graphics=basic');await press('voyage');await press('close')
  await checkPos('fallback');await snap('journey-basic')
  assert(!report.errors.length,JSON.stringify(report.errors))
+ const failure=path.join(dir,'journey-failure.jpg')
+ if(fs.existsSync(failure))fs.unlinkSync(failure)
  report.success=true
 }catch(e){
  console.error('FAIL',current,e)
