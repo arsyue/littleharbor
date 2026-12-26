@@ -1,3 +1,5 @@
+import {horizon} from './distance.js'
+import {face,reading} from './devices.js'
 import {companions,trails,makeTrail} from './trail.js'
 import {routes} from './quests.js'
 import {newGame,keyName,restore,total,unlocked,solve,applyObject,openLock,SPECIAL,transitions,cleanInput} from './state.js'
@@ -101,6 +103,7 @@ function sky(){
  sag([[.027,.629],[.049,.543],[.022,.403],[.075,.345],[.102,.225,4]],.24)
  sag([[.476,.113],[.54,.079],[.595,.131,5],[.556,.157],[.523,.267]],.25)
  sag([[.872,.244],[.924,.314,4],[.974,.376],[.953,.5],[.965,.592,6]],.24)
+ if(!isHome())horizon(ctx,w,h,game.route,C().id)
  if(game.route!==2)for(const [x,y,s] of [[.345,.113,57],[.919,.146,93],[.51,.731,49]]){
  const grad=ctx.createLinearGradient(x*w,y*h,x*w+s,y*h-s*.52);grad.addColorStop(0,'#f2d29c98');grad.addColorStop(1,'#a4caec00');ctx.strokeStyle=grad;ctx.beginPath();ctx.moveTo(x*w,y*h);ctx.lineTo(x*w+s,y*h-s*.52);ctx.stroke()
  }
@@ -168,7 +171,7 @@ function toolbar(){
 }
 function home(route=game.route){
  clearRun()
- dismiss(false);game.route=route;selected=null;review=null;game.route=route
+ dismiss(false);game.route=route;selected=null;review=null
  document.body.dataset.screen='home';document.body.dataset.route=route;$('#home').hidden=false;hud.hidden=true;$('#pins').innerHTML='';$('#walkmark').hidden=true
  $('#routes').innerHTML=routes.map((r,i)=>`<button data-act="route" data-i="${i}" class="route ${i===route?'selected':''}" aria-pressed="${i===route}"><span class="sigil">${ic(r.icon)}</span><div><strong>${r.title}</strong><small>${r.level}  ·  ${r.band}</small></div><span class="indicator"></span></button>`).join('')
  const s=total(game)
@@ -238,6 +241,7 @@ function start(j=J(),showIntro=true){
 function syncWorld(){save();stage.show(game.route,C(),P(),true);updateHud()}
 function show(name,html,kind='',exit=null){
  if(trail)endRun(false)
+ stage.endFocus()
  silence();onExit=exit;mode=name;stage.pause=true;stage.keys.clear();stage.path=[];stage.action=null;$('#toast').hidden=true
  panel.className=kind;panel.innerHTML=button('close','','close','circle close','aria-label="关闭"')+html;veil.hidden=false;panel.scrollTop=0
  panel.setAttribute('aria-label',panel.querySelector('h2')?.textContent||'冒险手册')
@@ -445,22 +449,22 @@ function gate(fresh=true){
  `<div class="story bodycopy">${need?'机关还缺少一件关键物品。先完成场景中的三个词汇任务。':'这道机关需要两份线索。先听电台，再读信件。'}</div>${sources}
  ${row(need?button('tasks','查看任务','flag','primary'):button('close','回到场景','compass'))}`);return
  }
- const hues={Red:'#da5e41',Green:'#32a36d',Blue:'#3489c9'}
+
  let slots=c.lock.order.map((v,j)=>`<div class="slot ${lockAttempt[j]?'filled':''}">${lockAttempt[j]||num(j+1)}</div>`).join('')
  show('gate',head('key',c.lock.label,'Last lock · '+c.steps[2].product)+`
  <p class="lang" lang="en">${c.lock.tip}</p>
- <div class="lock-grid">${c.lock.choices.map((v,j)=>button('choice',(hues[v]?`<b style="background:${hues[v]}"></b>`:'')+v,null,'plain'+(lockAttempt.includes(v)?' active':''),`data-i="${j}"`)).join('')}</div>
+ <div class="lock-grid count-${c.lock.choices.length} type-${c.id}">${c.lock.choices.map((v,j)=>button('choice',face(c.id,j,v)+`<span>${v}</span>`,null,'plain'+(lockAttempt.includes(v)?' active':''),`data-i="${j}"`)).join('')}</div>
  <div class="slots">${slots}${button('undo','','backspace','mini','aria-label="撤回一步"')}</div>
- <p class="${msgError?'detector':'sub'}" role="status">${msgError||'对照两份线索，按顺序点选上面的选项。'}</p>
+ <p class="${msgError?'detector':'sub'}" role="status">${msgError||reading(c,lockAttempt)||(c.lock.order.length===1?'对照两份线索，选出符合条件的一项。':'对照两份线索，按顺序点选上面的选项。')}</p>
  <div class="actions">${mini('gate-read','听问题','sound')}${sources}${p.failures>=2?mini('reason','推理提示','lamp'):''}
- ${button('unlock','开启机关','key','primary',lockAttempt.length===c.lock.order.length?'':'disabled')}</div>`)
+ ${button('unlock','开启机关','key','primary',lockAttempt.length===c.lock.order.length?'':'disabled')}</div>`,'lock-panel')
 }
 function tryLock(){
  const p=P(),c=C()
  if(openLock(p,c,lockAttempt)){
  save();sfx('goal');dismiss(false);syncWorld();celebrate(21)
- const token=++celebration
- setTimeout(()=>{if(token===celebration&&veil.hidden&&c===C()&&!isHome())after()},stage.reduced?20:630)
+ const token=++celebration,delay=stage.focusReward()
+ setTimeout(()=>{if(token===celebration&&veil.hidden&&c===C()&&!isHome()){stage.endFocus();after()}},delay)
  }else{
  save();lockAttempt=[];msgError='机关没有打开。再核对电台和信件，之前收集的物品都还在。';gate(false)
  }
@@ -482,7 +486,7 @@ function ending(){
  <p class="sub">Lv. ${s.level}　${s.xp} XP · ${pal().name} ${s.bonds}/6 · ${s.secret===r.chapters.length?'全收藏达成':'可回访补齐收藏'}</p>
  <div class="actions">${button('wordbook','复习词汇','book')+button('map','地图','map')+button('home','切换路线','compass','primary')}</div></div></div>`,'wide')
  celebrate(34)
- if(game.settings.sound)speak(C().id==='beacon'||C().id==='dome'||C().id==='vault'?C().id+'-ending':r.chapters.at(-1).id+'-ending',pal().en)
+ if(game.settings.sound)speak(r.chapters.at(-1).id+'-ending',pal().en)
 }
 
 let trail=null
@@ -640,7 +644,7 @@ document.addEventListener('click',e=>{
  case 'audio':game.settings.sound=!game.settings.sound;if(!game.settings.sound)silence();save();toolbar();toast(game.settings.sound?'声音已开启':'声音已关闭',1100);break
  case 'full':full();break
  case 'start':if(total(game).finished&&isHome()&&mode!=='map'){routeMap();break}start();break
- case 'begin':dismiss();toast('点物件调查，点地面走动，拖动画面转动视角。',2300);break
+ case 'begin':dismiss();if(J()===0)toast('点物件调查，点地面走动，拖动画面转动视角。',2300);break
  case 'begin-radio':dismiss();documentView('radio');break
  case 'chapter':start(Number(b.dataset.j));break
  case 'next':start(J()+1);break

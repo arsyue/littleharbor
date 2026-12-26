@@ -559,3 +559,51 @@ h3{font-size:18px;color:#fbd99e;line-height:1.46;font-weight:600}
  .share-grid .tabs{justify-content:center}
  .tabs button{padding:7px 10px}
 }
+
+/* Instruments on the final lock panel. */
+#panel.lock-panel{width:min(845px,100%)}
+.lock-panel .lock-grid{flex-wrap:nowrap}
+.lock-panel .lock-grid>button{height:auto;min-width:0;min-height:99px;flex-direction:column;gap:9px;padding:10px 4px;font-size:18px;position:relative;background:linear-gradient(150deg,#2a4b6a,#122943);box-shadow:inset 0 -4px 0 #07192a8c}
+.lock-panel .lock-grid>button.active{background:linear-gradient(150deg,#765835,#392a25);color:var(--gold2);border-color:var(--gold);box-shadow:inset 0 2px 4px #07142187}
+.lock-grid .device{width:75px;height:46px;max-width:98%;pointer-events:none;flex:none;filter:drop-shadow(0 2px 3px #080f2054)}
+.lock-grid.type-sonar .device,.lock-grid.type-vault .device{width:110px}
+.lock-grid button.active .device{animation:bloom .21s ease-out}
+@keyframes bloom{0%{transform:scale(.84)}100%{transform:scale(1)}}
+.lock-grid button span{white-space:nowrap;line-height:1.17}
+.lock-panel .actions{margin-top:14px;align-items:center;gap:8px}
+.lock-panel .sub{margin-top:0}
+.lock-panel .inline{gap:8px}
+.lock-panel .slot.filled{background:linear-gradient(135deg,#382b1d,#23334a)}
+@media(orientation:landscape) and (max-height:560px){
+ .lock-panel .lock-grid>button{gap:5px;min-height:60px;padding:5px 3px 7px;font-size:15px}
+ .lock-grid .device{height:30px;width:43px}
+ .lock-panel .actions,.lock-panel .inline{gap:6px;margin-top:7px}
+ .lock-panel .inline{margin-top:0}
+ .lock-panel .mini{padding:5px 9px;font-size:14px;min-height:39px}
+ .lock-panel .lang{margin:6px 0 4px;font-size:clamp(16px,4.7vh,20px);line-height:1.24}
+ .lock-panel .lock-grid{margin-top:9px}
+ .lock-panel .slots{padding:7px 0}
+ .lock-panel .slot{height:38px}
+ .lock-panel .detector{padding:7px 10px;margin:0}
+ .lock-panel .actions .primary{padding:8px 12px}
+}
+@media(orientation:landscape) and (max-height:355px){
+ .lock-panel .lock-grid>button{flex-direction:row;gap:5px;min-height:47px}
+ .lock-grid .device{width:37%;height:28px}
+ .lock-panel .type-sonar .device,.lock-panel .type-vault .device{width:49%}
+ .lock-panel .slot{height:34px}
+}
+@media(orientation:portrait){
+ .lock-panel .lock-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+ .lock-panel .count-4{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .lock-panel .lock-grid>button{min-height:75px;font-size:15px;gap:4px;padding:8px 3px}
+ .lock-grid .device{height:34px}
+ .lock-panel .actions,.lock-panel .inline{justify-content:center;gap:6px}
+ .lock-panel .actions{margin-top:13px}
+ .lock-panel .slot{font-size:14px;padding:0 3px}
+ .lock-panel .mini{padding:7px 9px;font-size:14px}
+}
+
+#stage.revealing #pins{opacity:0;transition:opacity .17s ease;pointer-events:none}
+#stage.revealing #pins button{pointer-events:none}
+#stage.revealing canvas{pointer-events:none}

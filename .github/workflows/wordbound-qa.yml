@@ -56,3 +56,47 @@ jobs:
               git push origin HEAD:wordbound-studio
             fi
           fi
+
+  devices:
+    if: "!contains(github.event.head_commit.message, '[studio]')"
+    runs-on: ubuntu-24.04
+    timeout-minutes: 14
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: wordbound
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Package and decode the share codes
+        run: |
+          npm install --no-save --no-audit --no-fund three@0.180.0 playwright@1.55.0 sharp@0.34.5 jsqr@1.4.0
+          node wordbound/tools/build.mjs
+          node wordbound/qa/qr.mjs
+          python3 - <<'PY'
+          import json, zipfile, pathlib
+          src=pathlib.Path('wordbound/studio/Wordbound-Blender.zip')
+          names={s['name']+'.blend' for s in json.loads(pathlib.Path('public/wordbound/art/manifest.json').read_text())['scenes']}
+          with zipfile.ZipFile(src) as projects:
+              assert names == set(projects.namelist()) and projects.testzip() is None
+              assert all(f.file_size>40000 for f in projects.infolist())
+              print('Blender archive verified',len(names),src.stat().st_size)
+          PY
+      - name: Prepare WebKit and Chromium
+        run: |
+          npx playwright install --with-deps webkit chromium
+          if ! fc-list :lang=zh | grep -q .; then
+            sudo apt-get install --no-install-recommends -y fonts-noto-cjk
+          fi
+      - name: Rotate from portrait to landscape and back with motion enabled
+        run: node wordbound/qa/mobile.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: wordbound-devices
+          path: mobile-review/
+          if-no-files-found: ignore
+          retention-days: 6

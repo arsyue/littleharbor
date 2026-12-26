@@ -24,7 +24,7 @@ await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve))
 const url='http://127.0.0.1:'+server.address().port+'/'
 const browser=await chromium.launch({headless:true,args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']})
 let ctx,p,mobile,current
-const report={success:false,shots:[],events:[],errors:[],routes:[],sizes:[]}
+const report={commit:process.env.GITHUB_SHA,success:false,shots:[],events:[],errors:[],routes:[],sizes:[]}
 const load=async(w,h,phone=true,q='')=>{
  if(ctx)await ctx.close()
  mobile=phone
@@ -193,6 +193,7 @@ try{
  for(let [ri,r] of routes.entries())for(let c of r.chapters)assert(done.paths[ri].levels[c.id].cleared)
  report.profiles=true
  assert(!report.errors.length,JSON.stringify(report.errors))
+ if(fs.existsSync(path.join(dir,'failure.jpg')))fs.unlinkSync(path.join(dir,'failure.jpg'))
  report.success=true
 }catch(e){
  console.error('FAIL',current,e);report.failure=String(e);report.at=current

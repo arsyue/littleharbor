@@ -83,6 +83,24 @@ function advanceMoves(moves,t){
  }
 }
 import {buddy} from './buddy.js'
+function driftingLights(route){
+ let count=route===0?37:route===1?121:61
+ let raw=new Float32Array(count*3)
+ for(let i=0;i<count;i++){raw[i*3]=Math.random()*11.12-5.56;raw[i*3+1]=Math.random()*4.9-.17;raw[i*3+2]=Math.random()*7.95-4.32}
+ const g=new T.BufferGeometry(),p=new T.BufferAttribute(raw,3);g.setAttribute('position',p)
+ const mat=new T.PointsMaterial({map:stamp(),size:route===0?.132:.152,transparent:true,opacity:route===1?.82:.754,depthWrite:false,blending:T.AdditiveBlending,color:[0xffdf91,0xe5f5ff,0x9cffef][route]})
+ const points=new T.Points(g,mat);points.frustumCulled=false;points.renderOrder=6
+ return {points,free(){g.dispose();mat.dispose()},update(dt,t){
+ for(let i=0;i<count;i++){
+ let a=i*3,rate=route===1?-.615:route===0?.116:.41
+ raw[a]+=dt*(route===1?.187:.056)*cos(t*.91+i*91.2)
+ raw[a+1]+=rate*dt*(.62+(i%9)*.071)
+ if(raw[a+1]<-.16)raw[a+1]=4.84
+ if(raw[a+1]>4.86)raw[a+1]=-.14
+ }
+ p.needsUpdate=true
+ }}
+}
 export class AdventureStage{
  constructor(container,callbacks,forceCanvas=false){
  this.box=container;this.cb=callbacks;this.c=document.createElement('canvas');this.box.prepend(this.c)
@@ -116,12 +134,17 @@ export class AdventureStage{
  requestAnimationFrame(t=>this.tick(t))
  }
  disposeWorld(){
+ this.endFocus()
+ if(this.dust){this.scene.remove(this.dust.points);this.dust.free();this.dust=null}
  if(this.merged){for(const m of this.merged.children)m.geometry.dispose();this.scene.remove(this.merged);this.merged=null}
  if(this.world){
  this.world.traverse(o=>{if(o.userData.effect){for(let f of o.children){if(f.isMesh)f.geometry.dispose();f.material.dispose()}}})
  this.scene.remove(this.world)
  }
- if(this.actor)this.scene.remove(this.actor.g)
+ if(this.actor){
+ this.actor.g.traverse(o=>{if(o.isSprite)o.material.dispose()})
+ this.scene.remove(this.actor.g)
+ }
  if(this.shadow){this.scene.remove(this.shadow);this.shadow.material.dispose()}
  this.moves=[];this.buddy=null;this.actor=null;this.path=[];this.action=null;this.shadow=null;this.keys.clear();this.down.clear()
  }
@@ -149,6 +172,7 @@ export class AdventureStage{
  if(!this.low){
  const {result,effects,moves}=compile(this.world);this.merged=result;this.scene.add(result);this.scene.add(this.world);this.moves=moves
  effects.forEach(emitLight);this.r.shadowMap.needsUpdate=true
+ if(!this.hero&&!this.reduced){this.dust=driftingLights(route);this.scene.add(this.dust.points)}
  }
  this.resize();this.dirty=true
  }
@@ -160,6 +184,36 @@ export class AdventureStage{
  else {let q=Math.min(1,1010/w,786/h);this.c.width=Math.round(w*q);this.c.height=Math.round(h*q)}
  this.frameCamera(0);this.dirty=true
  }
+ // Mark the solved mechanism in world space before the chapter summary.
+ focusReward(){
+ if(this.hero||this.reduced||this.low)return 32
+ const spot=this.spots.find(o=>o.i===3)
+ if(!spot)return 40
+ this.endFocus()
+ const duration=1560,group=new T.Group()
+ this.scene.add(group)
+ const mesh=(g,m,x,y,z)=>{const obj=new T.Mesh(g,m);obj.position.set(x,y,z);group.add(obj);return obj}
+ const metal=new T.MeshStandardMaterial({color:0xe6b05b,metalness:.36,roughness:.4})
+ const glow=new T.MeshBasicMaterial({color:0xffe99b})
+ const tint=new T.MeshStandardMaterial({color:[0xb44335,0x3053a7,0x176779][this.route],roughness:.45})
+ mesh(new T.CylinderGeometry(.356,.356,.09,24),tint,0,0,0).rotation.x=Math.PI/2
+ mesh(new T.TorusGeometry(.365,.042,6,32),metal,0,0,0)
+ for(let j=0;j<4;j++){
+ const point=mesh(new T.OctahedronGeometry(1),glow,0,0,.06);point.scale.set(.058,j%2?.189:.294,.047);point.rotation.z=j*PI/4
+ }
+ const halo=new T.Sprite(new T.SpriteMaterial({map:stamp(),color:0xffc355,opacity:.48,transparent:true,depthWrite:false,blending:T.AdditiveBlending}))
+ halo.scale.set(2.77,2.77,1);halo.position.z=-.12;group.add(halo)
+ const target=new T.Vector3(spot.x,spot.h+.104,spot.z)
+ this.focus={group,start:performance.now(),duration,target,materials:[metal,glow,tint,halo.material]}
+ this.box.classList.add('revealing');this.dirty=true
+ return duration+30
+ }
+ endFocus(){
+ if(!this.focus)return
+ const {group,materials}=this.focus;this.focus=null;this.scene.remove(group)
+ for(const a of group.children)if(a.isMesh)a.geometry.dispose()
+ materials.forEach(m=>m.dispose());this.box.classList.remove('revealing');this.dirty=true
+ }
  frameCamera(time){
  const {cam,w,h,hero}=this;if(!w||!h)return
  const shape=w/h
@@ -169,6 +223,20 @@ export class AdventureStage{
  let turn=this.yaw+(hero&&!this.reduced&&!this.low&&!this.down.size?.099*sin(time*.26):0)
  let tx=0,ty=hero?(this.route===2?1.32:1.616):1.05,tz=0
  if(!hero&&this.actor&&this.scale>1){let q=(this.scale-1)*.622;tx=this.actor.g.position.x*q;tz=this.actor.g.position.z*q}
+ if(this.focus){
+ const {group,start,duration,target}=this.focus
+ const a=clamp((performance.now()-start)/duration,0,1)
+ const amp=sin(PI*a)**2
+ const n=clamp(.63*amp,0,1)
+ H/=1+.36*amp
+ Object.assign(cam,{left:-H*shape/2,right:H*shape/2,top:H/2,bottom:-H/2})
+ tx+=(target.x-tx)*n;tz+=(target.z-tz)*n;ty+=(target.y-ty)*n
+ turn+=.137*amp
+ group.position.copy(target);group.position.y+=.62*sin(a*PI)
+ group.scale.setScalar(Math.max(.001,Math.min(1.47,sin(a*PI)*3.69)))
+ group.rotation.set(-.335,this.yaw+PI*2*(1-(1-a)**3),.1)
+ if(a>=1)this.endFocus()
+ }
  cam.position.set(tx+sin(turn)*cos(this.el)*24,ty+sin(this.el)*24,tz+cos(turn)*cos(this.el)*24)
  cam.lookAt(tx,ty,tz);cam.updateProjectionMatrix();cam.updateMatrixWorld(true)
  }
@@ -282,7 +350,8 @@ export class AdventureStage{
  const moved=this.walk(dt,t)
  if(this.low&&!this.dirty&&!moved&&!this.action)return
  if(this.reduced&&!this.dirty&&!moved&&!this.action)return
- if(this.dirty||this.hero||this.scale>1){this.frameCamera(t);this.placeMarkers()}
+ if(this.dirty||this.hero||this.scale>1||this.focus){this.frameCamera(t);this.placeMarkers()}
+ if(this.dust&&!this.pause)this.dust.update(dt,t)
  if(!this.reduced&&!this.low)advanceMoves(this.moves,t)
  if(this.low){
  let {width:w,height:h}=this.c
