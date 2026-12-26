@@ -1,6 +1,7 @@
 /* Generate the same visible geometry for the offline art pipeline. */
 import * as T from '../site/vendor/three.module.js'
 import {makeHero,makeRoom,makePlayer} from '../site/world.js'
+import {voyages,linesFor} from '../site/voyages.js'
 import {routes} from '../site/quests.js'
 import {SPECIAL} from '../site/state.js'
 import {companions,trails} from '../site/trail.js'
@@ -57,5 +58,8 @@ routes.forEach((r,i)=>{
  trails[c.id].forEach(([text],j)=>speak('trail'+j,text))
  ;[...c.steps,c.bonus].forEach((a,j)=>{speak('q'+j,a.prompt);speak('use'+j,a.word+'. '+a.usage)})
  })
+})
+voyages.forEach((voyage, i) => {
+ for (const [key, text] of Object.entries(linesFor(voyage))) lines[key]=[i,text]
 })
 writeFileSync(path.resolve(out,'..','lines.json'),JSON.stringify(lines,null,1))

@@ -10,6 +10,8 @@ on:
       - 'wordbound/site/world.js'
       - 'wordbound/site/quests.js'
       - 'wordbound/site/trail.js'
+      - 'wordbound/site/voyages.js'
+      - 'wordbound/site/places.js'
   workflow_dispatch:
 permissions:
   contents: read
@@ -22,7 +24,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        task: [cycles, english]
+        task: ${{ fromJSON(contains(github.event.head_commit.message, '[art]') && '["cycles"]' || (contains(github.event.head_commit.message, '[voice]') && '["english"]' || '["cycles","english"]')) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
@@ -78,7 +80,7 @@ jobs:
           if-no-files-found: error
           retention-days: 5
   collect:
-    if: always() && !cancelled() && needs.studio.result != 'skipped'
+    if: needs.studio.result == 'success'
     needs: studio
     runs-on: ubuntu-24.04
     permissions:
