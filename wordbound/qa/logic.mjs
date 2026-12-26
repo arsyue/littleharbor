@@ -68,4 +68,11 @@ for(const [i,r] of routes.entries()){
  const report=state.total(game,i)
  assert(report.earned===r.chapters.length*4&&report.finished&&report.bonds===r.chapters.length)
 }
+for(const [key,wrong] of [['temperature','heat'],['moisture','humidity'],['accurate','precise'],['interference','noise'],['infer','imply'],['distinguish','tell']]){
+ const c=routes.flatMap(r=>r.chapters).find(x=>[...x.steps,x.bonus].some(y=>y.word===key))
+ const n=[...c.steps,c.bonus].findIndex(x=>x.word===key),p=state.newChapter()
+ p.applied=3
+ const test=state.solve(p,c,n===3?4:n,wrong)
+ assert(!test.ok&&test.msg.includes(wrong))
+}
 console.log('PASS',counts)

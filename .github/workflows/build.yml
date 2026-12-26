@@ -2,7 +2,7 @@ name: Build and verify Little Harbor
 on:
   push:
     branches: [main]
-    paths: ['godot/**', 'web/**', 'cloud/**', '.github/workflows/build.yml']
+    paths: ['godot/**', 'web/**', 'cloud/**', 'wordbound/site/**', 'wordbound/tools/build.mjs', 'wordbound/qa/live.mjs', '.github/workflows/build.yml']
   workflow_dispatch:
 permissions:
   contents: write
@@ -62,6 +62,8 @@ jobs:
         run: npm install --no-save sharp@0.34.5 three@0.180.0
       - name: Prepare lightweight aquarium in the cloud
         run: bash cloud/build.sh
+      - name: Add the independent Wordbound game at /wordbound/
+        run: node wordbound/tools/build.mjs
       - name: Prepare reliable browser package downloads
         run: |
           if [ -f /etc/apt/apt-mirrors.txt ]; then
@@ -117,3 +119,34 @@ jobs:
       - name: Publish game
         id: deployment
         uses: actions/deploy-pages@v4
+  wordbound-live:
+    name: Check Wordbound on the public Pages site
+    needs: deploy
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: wordbound
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Prepare a phone browser
+        run: |
+          npm install --no-save --no-audit --no-fund playwright@1.55.0
+          npx playwright install chromium
+          if ! fc-list :lang=zh | grep -q .; then
+            sudo apt-get update -qq && sudo apt-get install --no-install-recommends -y fonts-noto-cjk || true
+          fi
+      - name: Visit the three public links and test touch input
+        run: node wordbound/qa/live.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: wordbound-public-check
+          path: mobile-*.jpg
+          if-no-files-found: ignore
+          retention-days: 7

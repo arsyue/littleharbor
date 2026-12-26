@@ -100,6 +100,27 @@ export function distance(a,b){
  }
  return u[a.length][b.length]
 }
+// A near miss can be a vocabulary distinction, even when the spelling is flawless.
+const contrasts={
+ pull:{lift:'lift 是向上提。这里请写出 push 的反义词。',raise:'raise 表示抬高，这里找 push 的反义词。'},
+ oar:{oars:'题目只要一支桨。去掉表示复数的字母。'},
+ index:{catalogue:'目录列出馆藏或商品。这里要找书后按主题列出页码的部分。',directory:'这个词常指名录。想一想书后带页码的主题表。'},
+ lens:{magnifier:'这是整件放大工具，题目要的是里面的弯曲玻璃。','magnifying glass':'放大镜是一件工具，题目问相机和放大镜里共有的玻璃部件。'},
+ moisture:{humidity:'humidity 常指空气湿度，这里说的是土壤中留存的水分。',water:'方向对了。请用一个表示物体含有少量水分的名词。'},
+ temperature:{heat:'heat 表示热量。摄氏度用来衡量冷热程度，试试另一个名词。'},
+ speed:{velocity:'velocity 包含方向信息。这件仪器只测量快慢。'},
+ weight:{mass:'mass 表示质量。这里需要挂在链子上的一块重物。'},
+ accurate:{precise:'precise 强调多次读数彼此接近。题目强调读数符合真实值。'},
+ rhythm:{tempo:'tempo 强调快慢。这里要找的是声音重复的规律。'},
+ corrosion:{rust:'rust 通常指铁锈。题目需要适用于多种金属的上位词。',oxidation:'oxidation 指氧化过程。重点是环境造成的金属损坏。'},
+ insulation:{'insulating material':'意思接近。请把 insulate 变成一个名词。'},
+ interference:{noise:'noise 是噪声，题目需要 interfere 的名词形式。',disturbance:'请按要求用 interfere 的名词形式。'},
+ abundance:{number:'数量的方向对了。这个生态学词还可以表示丰富。',population:'population 指种群。这里要用也表示丰富的数量名词。'},
+ distinguish:{tell:'tell 要和 apart 或 the difference 搭配。请填一个能接 between 的区分动词。'},
+ isolate:{identify:'identify 只是识别。还需要把目标信号单独分离出来。',distinguish:'你已经能分辨信号。现在要把它从噪声中单独取出。'},
+ infer:{imply:'说话者暗示是 imply。听者根据证据推断，用另一个词。'},
+ release:{break:'break 是打破。这里的 brake 指制动器，需要解除制动。'}
+}
 export function solve(progress,chapter,i,text){
  if(![0,1,2,4].includes(i))return {ok:false,msg:'先选择一个可以调查的物件。'}
  if(i===2&&progress.applied!==3)return {ok:false,msg:'先使用两件道具。'}
@@ -110,13 +131,12 @@ export function solve(progress,chapter,i,text){
  progress.errors[word]=(progress.errors[word]||0)+1
  const near=[word,...item.accept].map(w=>[w,distance(answer,w)]).sort((a,b)=>a[1]-b[1])[0]
  let msg='再找找线索里描述的特征，可以听一次慢速。'
- if(near[1]===1){
+ if(Object.hasOwn(contrasts[word]||{},answer))msg=contrasts[word][answer]
+ else if(near[1]===1){
  const w=near[0],at=w.split('').findIndex((x,j)=>answer[j]!==x)
  msg=answer.length<w.length?'还差一个字母，看看第 '+(at+1)+' 位。':answer.length>w.length?'多了一个字母，再检查一下拼写。':'很接近了，检查第 '+(at+1)+' 个字母和前后顺序。'
  }else if(near[1]===2&&answer.length>=4)msg='拼写很接近。还有两处需要调整。'
  else if(chapter.steps.some(s=>s.word===answer))msg='这个词在本关有用，再想想它适合哪件物品。'
- else if(word==='infer'&&answer==='imply')msg='说话者暗示是 imply。听者根据证据推断，用另一个词。'
- else if(word==='release'&&answer==='break')msg='break 是打破。这里的 brake 指制动器，需要解除制动。'
  return {ok:false,msg}
  }
  const already=i===4?progress.secret:!!(progress.mask&(1<<i))
