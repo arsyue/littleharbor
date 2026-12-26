@@ -9,6 +9,7 @@ on:
       - 'wordbound/tools/voices.py'
       - 'wordbound/site/world.js'
       - 'wordbound/site/quests.js'
+      - 'wordbound/site/trail.js'
   workflow_dispatch:
 permissions:
   contents: read
@@ -41,7 +42,7 @@ jobs:
           cp node_modules/three/build/three.{core,module}.js wordbound/site/vendor/
           node wordbound/tools/export.mjs wordbound/build/geometry
       - name: Render all islands and chapter scenes in Blender Cycles
-        if: matrix.task == 'cycles'
+        if: matrix.task == 'cycles' && !contains(github.event.head_commit.message, '[voice]')
         run: |
           python -m pip install --disable-pip-version-check 'numpy<2' bpy==4.3.0
           python -u wordbound/tools/blender.py
@@ -59,6 +60,7 @@ jobs:
           python -m pip install --disable-pip-version-check kokoro==0.9.4 'misaki[en]==0.9.4' soundfile imageio-ffmpeg 'transformers<5'
           python -u wordbound/tools/voices.py
       - name: Stage the processed assets
+        if: matrix.task == 'english' || !contains(github.event.head_commit.message, '[voice]')
         run: |
           mkdir -p transfer/site
           if [ "${{ matrix.task }}" = cycles ]; then
@@ -68,6 +70,7 @@ jobs:
             cp -r wordbound/site/audio transfer/site/
           fi
       - uses: actions/upload-artifact@v4
+        if: matrix.task == 'english' || !contains(github.event.head_commit.message, '[voice]')
         with:
           name: wordbound-${{ matrix.task }}
           path: transfer/

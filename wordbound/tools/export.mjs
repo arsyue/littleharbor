@@ -2,6 +2,8 @@
 import * as T from '../site/vendor/three.module.js'
 import {makeHero,makeRoom,makePlayer} from '../site/world.js'
 import {routes} from '../site/quests.js'
+import {SPECIAL} from '../site/state.js'
+import {companions,trails} from '../site/trail.js'
 import {writeFileSync,mkdirSync} from 'node:fs'
 import {fileURLToPath} from 'node:url'
 import {gzipSync} from 'node:zlib'
@@ -50,6 +52,9 @@ routes.forEach((r,i)=>{
  lines[c.id+'-'+code]=[i,clean]
  }
  speak('radio',c.voice);speak('note',c.diary)
+ speak('order',SPECIAL[c.id][0]);speak('gate',c.lock.tip)
+ if(c===r.chapters.at(-1))speak('ending',companions[i].en)
+ trails[c.id].forEach(([text],j)=>speak('trail'+j,text))
  ;[...c.steps,c.bonus].forEach((a,j)=>{speak('q'+j,a.prompt);speak('use'+j,a.word+'. '+a.usage)})
  })
 })
