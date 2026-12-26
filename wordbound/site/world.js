@@ -1126,7 +1126,7 @@ const layouts={
 }
 export function makeRoom(chapter,route,progress){
  const {id}=chapter
- seed=id.split('').reduce((n,c)=>33*n+c.charCodeAt(0),47)>>>0
+ seedDistrict(id)
  const root=group(null,0,0,0,0,chapter.english),spots=[]
  roomDecor(root,id,route)
  const places=layouts[id]
@@ -1168,3 +1168,10 @@ export function makePlayer(route=0){
  cyl(lamp,0,.031,0,.081,.083,.156,fire,8);cyl(lamp,0,.131,0,.049,.106,.058,C.iron,8);cyl(lamp,0,-.058,0,.093,.091,.037,C.iron,8);shine(lamp,0,.047,.045,.885)
  return {g,limbs,torso}
 }
+
+export function seedDistrict(id){seed=id.split('').reduce((n,c)=>33*n+c.charCodeAt(0),47)>>>0}
+// Reuse the same materials, palette and props in the new districts.
+export { pigment, group, box, cyl, rod, ring, ball, stone, spin, shine, wire, post, pine, grass,
+         fish, coral, bird, barrel, crate, windowPane, table, book, rug, chart, gear,
+         dial, consoleUnit, floorSurface, walls, lab, cottage, vase, pick,
+         C, ice, fire, sun, gold, hot, PI, TAU }

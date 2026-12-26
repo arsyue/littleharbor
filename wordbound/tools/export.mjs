@@ -1,6 +1,7 @@
 /* Generate the same visible geometry for the offline art pipeline. */
 import * as T from '../site/vendor/three.module.js'
 import {makeHero,makeRoom,makePlayer} from '../site/world.js'
+import {makeDistrict} from '../site/places.js'
 import {voyages,linesFor} from '../site/voyages.js'
 import {routes} from '../site/quests.js'
 import {SPECIAL} from '../site/state.js'
@@ -60,6 +61,12 @@ routes.forEach((r,i)=>{
  })
 })
 voyages.forEach((voyage, i) => {
+ voyage.places.forEach((place, index) => {
+   const {root,spawn}=makeDistrict(place,i,{index})
+   const {g}=makePlayer(i)
+   g.position.set(spawn[0],.062,spawn[1]);g.rotation.y=.42;root.add(g)
+   exportScene(root,place.id,i,false,place.english)
+ })
  for (const [key, text] of Object.entries(linesFor(voyage))) lines[key]=[i,text]
 })
 writeFileSync(path.resolve(out,'..','lines.json'),JSON.stringify(lines,null,1))
