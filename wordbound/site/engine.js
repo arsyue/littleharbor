@@ -78,7 +78,7 @@ function advanceMoves(moves,t){
  case 'float':o.position.y=p.y+sin(k)*range;o.rotation.z=r.z+cos(k)*.039;break
  case 'flap':o.rotation.z=r.z+Math.sign(p.x)*sin(t*speed)*range;break
  case 'sail':
-   o.position.x=p.x+5.6*travel;o.position.z=p.z-.33*sin(PI*travel)
+   o.position.x=p.x+5.156*travel;o.position.z=p.z-.991*travel+.028*sin(PI*travel)
    o.position.y=p.y+sin(k*3.1)*range;o.rotation.z=r.z+.042*sin(k*3.1);break
  case 'rise':
    o.position.x=p.x+1.36*travel;o.position.y=p.y+5.66*travel
@@ -364,7 +364,7 @@ export class AdventureStage{
  if(this.reduced&&!this.dirty&&!moved&&!this.action)return
  if(this.dirty||this.hero||this.scale>1||this.focus){this.frameCamera(t);this.placeMarkers()}
  if(this.dust&&!this.pause)this.dust.update(dt,t)
- if(!this.reduced&&!this.low)advanceMoves(this.moves,t)
+ if(!this.reduced&&!this.low){advanceMoves(this.moves,t);if(this.chapter?.journey&&t<3.2&&this.moves.some(m=>['sail','rise','swim'].includes(m.kind)))this.r.shadowMap.needsUpdate=true}
  if(this.low){
  let {width:w,height:h}=this.c
  let pixels=paintWorld(this.world,this.cam,w,h)

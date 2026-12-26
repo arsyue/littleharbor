@@ -74,15 +74,29 @@ function river(g) {
     }
   }
   for(let i=0;i<4;i++) {
-    const holder=spin(group(g,5.15,-.1,i*1.81-2.83,i*.39),'float',1.15,.043)
+    const holder=spin(group(g,5.15,-.1,[-2.86,.05,1.48,2.891][i],i*.39),'float',1.15,.043)
     box(holder,0,.017,0,.578,.115,.556,C.bark)
     cyl(holder,0,.265,0,.183,.173,.463,i%2?fire:sun,6)
     shine(holder,0,.217,0,1.07)
   }
   for(let d of [-1,1]) {
     for(let x of [-3.91,3.91])post(g,x,.021,d*3.1,1.39,.88)
-    fenceRail(g,d*4.02,-2.76,2.76,0)
+    fenceRail(g,d*4.02,d===1?-.12:-2.76,2.76,0)
   }
+  // A mooring cut through the wharf opens onto the water on the right.
+  box(g,2.018,.041,-1.285,7.36,.05,1.89,0x1d668e)
+  for(let j=0;j<22;j++){
+    const z=-1.31+Math.sin(j*2.76)*.728
+    box(g,-1.244+j*.298,.075,z,.157+(j%4)*.058,.012,.028,j%3?0x58afc6:0x99dee6)
+  }
+  for(const d of [-1,1]){
+    box(g,1.14,.094,-1.285+d*.986,5.769,.156,.112,C.wood)
+    for(const x of [-1.614,1.701,3.878]){
+      cyl(g,x,.173,-1.285+d*.987,.112,.123,.361,C.bark,10)
+      cyl(g,x,.338,-1.285+d*.987,.118,.119,.066,C.oak,10)
+    }
+  }
+  box(g,-1.726,.089,-1.285,.114,.173,2.014,C.wood)
   for(let j=0;j<2;j++) {
     cottage(g,-2.32+4.76*j,-.048,-3.58,1.15,j?-.36:.12)
     pine(g,-4.15+j*8.29,0,-3.45,3.13)
@@ -162,7 +176,7 @@ function reef(g, inside) {
   if(inside) {
     walls(g,2)
     for(let side of [-1,1]){
-      consoleUnit(g,side*1.247,-3.16,.848,true)
+      consoleUnit(g,side*1.247,0,-3.012,.848,true)
       for(let j=0;j<6;j++) {
         const x=side*4.651
         box(g,x,.032,j-2.52,.173,.046,.64,j%2?ice:gold)
@@ -217,6 +231,12 @@ function waterGate(g, freed) {
     ball(g,d*.926,.958,1.18,.093,.094,.093,freed?ice:hot)
   }
   box(g,0,.109,-1.25,2.035,.248,.118,C.blu)
+  if(freed){
+    box(g,0,-.014,3.245,1.87,.069,3.994,0x14678a)
+    for(let i=0;i<13;i++){
+      box(g,Math.cos(i*2.81)*.69,.03,1.347+.298*i,.246,.009,.046,0x54deec)
+    }
+  }
   if(!freed)for(let j=0;j<2;j++)box(g,0,.277+j*.393,1.221,1.91,.092,.095,C.gold)
   turtle(g,freed)
 }
@@ -231,7 +251,7 @@ function balloon(g,inflated,ready) {
     if(j%2)rod(lines,[Math.sin(j*TAU/10)*.558,inflated?1.721:.94,Math.cos(j*TAU/10)*.558],[0,.385,0],.012,C.cream,5)
   }
   ring(orb,0,0,0,.951,.025,C.red,'y',32)
-  crate(g,0,.035,0,.724,true)
+  crate(g,0,.035,0,.724,0,true)
   if(ready){
     box(g,0,.42,.296,.388,.268,.061,C.iron)
     box(g,0,.419,.333,.316,.182,.025,ice)
@@ -248,14 +268,14 @@ function shell(g, route, completed) {
     if(completed)hangingLamp(g,0,1.134,.09,.611,true)
     else chart(g,-.007,.86,.059,.95)
   }else if(route===1){
-    consoleUnit(g,0,0,.851,completed,false)
+    consoleUnit(g,0,0,0,1.016,completed,false)
     dial(g,0,1.484,0,.523,completed)
   }else{
     waterGate(g,completed)
   }
 }
 function boat(g,lit,complete){
-  const hull=group(g,0,.033,0,1.109)
+  const hull=group(g,0,.024,0,PI/2+.19)
   if(complete)spin(hull,'sail',1,.05)
   for(let [y,rt,rb,h,c] of [[.172,.641,.39,.341,C.wood],[.35,.665,.652,.081,C.gold],[.394,.596,.567,.053,C.wood2]]){
     const m=cyl(hull,0,y,0,rt,rb,h,c,10)
@@ -295,7 +315,7 @@ function workbench(g,id,idx,done){
     return 1.97
   }
   if(idx===2 && science){
-    consoleUnit(g,0,0,.978,done)
+    consoleUnit(g,0,0,0,.978,done)
     return 2.117
   }
   table(g,0,0,1.613,.925,.837,science)
@@ -404,16 +424,16 @@ export function makeDistrict(p, route, state={}) {
     shine(g,.483,1.347,-.26,.968,route===2?0x5cdcff:0xff9842)
   },state.read)
   if(hub){
-    add(1,.029,-1.129,-.19,route===1&&tasks[0]?3.469:1.692,g=>{
+    add(1,.029,route===0?-1.285:-1.129,-.19,route===1&&tasks[0]?3.469:1.692,g=>{
       if(route===0)boat(g,!!tasks[1],complete)
       if(route===1){balloon(g,!!tasks[0],!!tasks[1]);if(complete)spin(g,'rise',1,.13)}
-      if(route===2)consoleUnit(g,0,0,.819,!!tasks[0])
+      if(route===2)consoleUnit(g,0,0,0,.912,!!tasks[0])
     },tasks[0])
     add(3,2.798,1.298,-.429,route===2?1.36:2.19,g=>shell(g,route,(route!==2&&tasks[1])||complete),complete)
     if(route===0) {
-      canopy(group(root,2.95,0,-1.78,-.16),1.832,C.red)
-      crate(root,3.05,0,-1.697,.988)
-      barrel(root,2.223,0,-1.909,.671)
+      canopy(group(root,2.916,0,1.199,-.429),2.194,C.red)
+      crate(root,3.673,0,2.428,.615)
+      barrel(root,1.789,0,1.67,.684)
     }
     if(route===1) {
       for(let sign of [-1,1]) {

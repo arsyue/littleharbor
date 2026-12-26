@@ -4,6 +4,7 @@ const index=(x,z)=>(x+20)+(z+14)*NX
 function walkable(id,x,z,spots,progress) {
  const trip=progress?.index!=null
  if(trip&&(Math.abs(x)>3.73||z< -2.21||z>2.94))return false
+ if(id==='quay'&&x> -1.82&&z< -.14)return false
  if(trip&&['quay','summit','sanctuary'].includes(id)&&x>1.52&&z<-.704)return false
  if(Math.abs(x)>4.78||Math.abs(z)>3.37)return false
  if(id==='creek'){

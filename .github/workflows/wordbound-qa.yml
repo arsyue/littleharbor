@@ -13,7 +13,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: wordbound-playtest
+  group: ${{ contains(github.event.head_commit.message, '[studio]') && 'wordbound-prep' || 'wordbound-playtest' }}
   cancel-in-progress: true
 jobs:
   playtest:

@@ -46,6 +46,8 @@ jobs:
           node wordbound/tools/export.mjs wordbound/build/geometry
       - name: Render all islands and chapter scenes in Blender Cycles
         if: matrix.task == 'cycles' && !contains(github.event.head_commit.message, '[voice]')
+        env:
+          STUDIO_ONLY: ${{ contains(github.event.head_commit.message, '[districts]') && 'quay,paper,chime,summit,loom,weather,sanctuary,kelp,hydro' || '' }}
         run: |
           python -m pip install --disable-pip-version-check 'numpy<2' bpy==4.3.0
           python -u wordbound/tools/blender.py
@@ -107,5 +109,6 @@ jobs:
           done
           if ! git diff --cached --quiet; then
             git commit -m 'Store Wordbound renders, Blender projects and narration [skip ci]'
+            git pull --rebase origin wordbound-studio
             git push origin HEAD:wordbound-studio
           fi

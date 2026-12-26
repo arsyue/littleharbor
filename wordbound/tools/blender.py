@@ -164,7 +164,23 @@ def run(data):
 if __name__=='__main__':
     jobs=sorted((out/'geometry').glob('*.json.gz'),key=lambda f:(not f.name.startswith('cover'),f.name))
     if os.environ.get('ONE_SCENE'):jobs=[p for p in jobs if p.name.startswith(os.getenv('ONE_SCENE'))]
+    selected=set(filter(None,os.environ.get('STUDIO_ONLY','').split(',')))
     stats=[]
+    if selected:
+        import zipfile
+        previous=json.loads((dest/'manifest.json').read_text())
+        saved={s['name']:s for s in previous['scenes']}
+        assert previous['version']==bpy.app.version_string
+        assert selected <= {f.name.split('.')[0] for f in jobs}
+        with zipfile.ZipFile(base/'studio'/'Wordbound-Blender.zip') as archive:
+            for f in jobs:
+                slug=f.name.split('.')[0]
+                if slug in selected:
+                    continue
+                assert slug.isalnum() and slug in saved and (dest/(slug+'.webp')).is_file()
+                (out/'blend'/(slug+'.blend')).write_bytes(archive.read(slug+'.blend'))
+                stats.append(saved[slug])
+        jobs=[f for f in jobs if f.name.split('.')[0] in selected]
     print('Using Blender',bpy.app.version_string,'for',len(jobs),'scenes',flush=True)
     for f in jobs:
         with gzip.open(f,'rt') as source:
