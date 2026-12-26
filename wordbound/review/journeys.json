@@ -1,0 +1,67 @@
+{
+  "commit": "59a5e30fd2e8c7429ae5098ec1d75f6eef4212ee",
+  "success": false,
+  "shots": [
+    "special-menu-0",
+    "special-0",
+    "special-map-0",
+    "visit-quay",
+    "listen-0",
+    "special-spell-0",
+    "visit-paper",
+    "visit-chime",
+    "trade-chime",
+    "trade-paper",
+    "finish-0",
+    "badge-0",
+    "journey-failure"
+  ],
+  "events": [
+    {
+      "screen": "menu0",
+      "issue": []
+    },
+    {
+      "screen": "quay-enter",
+      "issue": []
+    },
+    {
+      "screen": "quay-met",
+      "issue": []
+    },
+    {
+      "screen": "quiz0",
+      "issue": []
+    },
+    {
+      "screen": "paper-enter",
+      "issue": []
+    },
+    {
+      "screen": "paper-met",
+      "issue": []
+    },
+    {
+      "screen": "chime-enter",
+      "issue": []
+    },
+    {
+      "screen": "chime-met",
+      "issue": []
+    }
+  ],
+  "errors": [],
+  "routes": [],
+  "sizes": [
+    {
+      "webgl": true,
+      "screen": [
+        667,
+        375
+      ]
+    }
+  ],
+  "words": 8,
+  "failure": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n... Skipped lines\n\n  [\n    {\n      current: 0,\n      levels: {\n        beacon: {\n...\n          cleared: false,\n+         errors: {\n+           magnet: 0,\n+           pull: 0,\n+           rope: 0,\n+           stamp: 0\n+         },\n-         errors: {},\n          failures: 0,\n+         hints: {\n+           magnet: 0,\n+           pull: 0,\n+           rope: 0,\n+           stamp: 0\n+         },\n-         hints: {},\n          mask: 1,\n          note: false,\n          radio: false,\n          secret: false,\n          trail: false,\n...\n          cleared: false,\n+         errors: {\n+           combine: 0,\n+           index: 0,\n+           lens: 0,\n+           margin: 0\n+         },\n-         errors: {},\n          failures: 0,\n+         hints: {\n+           combine: 0,\n+           index: 0,\n+           lens: 0,\n+           margin: 0\n+         },\n-         hints: {},\n          mask: 0,\n          note: false,\n          radio: false,\n          secret: false,\n          trail: false,\n...\n          cleared: false,\n+         errors: {\n+           corrosion: 0,\n+           deteriorate: 0,\n+           equalize: 0,\n+           flexible: 0\n+         },\n-         errors: {},\n          failures: 0,\n+         hints: {\n+           corrosion: 0,\n+           deteriorate: 0,\n+           equalize: 0,\n+           flexible: 0\n+         },\n-         hints: {},\n          mask: 0,\n          note: false,\n          radio: false,\n          secret: false,\n          trail: false,\n",
+  "at": "badge-0"
+}
